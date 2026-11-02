@@ -23,12 +23,12 @@ A 2d game made in godot, for Linux and Windows. We're planning to make a dungeon
 
 ### Debug controls:
 * 1: Add 10 hp
-* 2: Removw 10 hp
+* 2: Remove 10 hp
 * 3: Toggle fps counter
 
 ### How to install:
 
-Download the version for you system from the releases page, extract and run the provided executable. No further setup needed :D
+Download the version for you system from the [releases](https://github.com/BananerCatter/untitled-roguelike/releases/latest) page, extract and run the provided executable. No further setup needed :D
 
 ### Screenshots:
 
