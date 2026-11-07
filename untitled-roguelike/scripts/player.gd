@@ -4,9 +4,10 @@ signal on_death
 signal hp_changed(hp_value: float)
 signal stamina_changed(stamina_value:float)
 signal update_inventory
+signal open_chest
 
 @export var stats: Stats
-var inventory:Inventory = Inventory.new()
+@export var inventory:Inventory
 
 
 @export var max_speed: float
@@ -24,17 +25,20 @@ var can_dash:bool = true
 @export var stamina_cooldown: Timer
 @export var stamina_recovery: float
 @export var hitbox_shape: Shape2D
-
+var held_item: HeldWeapon
 
 
 
 
 func _ready() -> void:
+	print(inventory)
 	max_hp=stats.current_max_health
 	@warning_ignore("integer_division")
 	stats.call_deferred("take_damage", 0)
 	hp_changed.emit(100)
 	stamina_changed.emit((stamina*100/max_stamina))
+	inventory.get_slots()
+	
 
 
 func take_damage(damage:int) -> void:
@@ -52,6 +56,10 @@ func _input(event: InputEvent) -> void:
 			heal(10)
 		if event.is_action_pressed("debug_deal_damage"):
 			take_damage(10)
+		if event.is_action_released("interact"):
+			open_chest.emit(inventory)
+			
+
 
 
 func get_input() -> Vector2:
@@ -61,21 +69,37 @@ func get_input() -> Vector2:
 	
 func on_item_picked_up(item: Item):
 	inventory.add_item(item)
-	update_inventory.emit()
 	
 	
 func _on_item_selected(item:Item):
-	if item.type == item.ItemType.CONSUMABLE:
-		stats.use_consumable(item.name)
-		inventory.remove_item(item)
-		update_inventory.emit()
+	if item:
+		if item.item_type== Item.TYPE.consumable_item:
+			stats.use_consumable(item.name)
+			inventory.remove_item(item)
+			update_inventory.emit()
+		if item.item_type == Item.TYPE.weapon_item:
+			held_item = item.held_weapon.instantiate()
+			add_child(held_item)
+			inventory.remove_item(item)
+			update_inventory.emit()
+			
+	
 
+func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
+	if inventory.has_item(key_item):
+		inventory.remove_item(key_item)
+	inventory.get_items_from_dict(item_dict)
 
 func lose_stamina(lost_stamina:float):
 	stamina -= lost_stamina
 	stamina_cooldown.start()
 	stamina_changed.emit((stamina*100/max_stamina))
-	
+
+func weapon_orbit_mouse(delta:float):
+	if not held_item.animation.is_playing():
+		var direction = get_global_mouse_position() - held_item.global_position
+		held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
+
 
 func _physics_process(delta: float) -> void:
 	
@@ -87,6 +111,8 @@ func _physics_process(delta: float) -> void:
 		if(stamina>max_stamina):
 			stamina=max_stamina
 		stamina_changed.emit((stamina*100/max_stamina))
+	if held_item:
+		weapon_orbit_mouse(delta)
 
 	move_and_slide()
 

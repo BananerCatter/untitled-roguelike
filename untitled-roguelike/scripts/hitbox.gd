@@ -1,17 +1,17 @@
 class_name Hitbox extends Area2D
-
-# uncomment this when we have actual stats, for now just use an int for damage
-# var attacker_stats: Stats
 var attacker_stats: Stats
 var hitbox_lifetime: float
 var shape: Shape2D
+var hitlog: Hitlog
 
 
-
-func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D) -> void:
+func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog) -> void:
 	attacker_stats=_attacker_stats
 	hitbox_lifetime=_hitbox_lifetime
 	shape=_shape
+	attacker_stats.current_damage+=_weapon_damage
+	hitlog = _hitlog
+
 func _ready():
 	monitorable= false
 	area_entered.connect(_on_area_entered)
@@ -38,4 +38,13 @@ func _ready():
 func _on_area_entered(area: Area2D):
 	if not area.has_method("receive_hit"):
 		return
+	
+	var hurbox_owner = area.owner
+	if hitlog:
+		if hitlog.has_hit(hurbox_owner):
+			return
+		else:
+			hitlog.log_hit(hurbox_owner)
+	
+	
 	area.receive_hit(attacker_stats.current_damage)
