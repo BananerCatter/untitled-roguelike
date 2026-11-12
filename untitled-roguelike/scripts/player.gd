@@ -25,6 +25,7 @@ var can_dash:bool = true
 @export var stamina_cooldown: Timer
 @export var stamina_recovery: float
 @export var hitbox_shape: Shape2D
+
 var held_item: HeldWeapon
 
 
@@ -77,8 +78,17 @@ func _on_item_selected(item:Item):
 			stats.use_consumable(item.name)
 			inventory.remove_item(item)
 			update_inventory.emit()
+			
 		if item.item_type == Item.TYPE.weapon_item:
+			if held_item:
+				inventory.add_item(held_item.item_from)
+				inventory.remove_item(item)
+				update_inventory.emit()
+				held_item.queue_free()
+
+				
 			held_item = item.held_weapon.instantiate()
+			held_item.item_from = item
 			add_child(held_item)
 			inventory.remove_item(item)
 			update_inventory.emit()
@@ -98,7 +108,8 @@ func lose_stamina(lost_stamina:float):
 func weapon_orbit_mouse(delta:float):
 	if not held_item.animation.is_playing():
 		var direction = get_global_mouse_position() - held_item.global_position
-		held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
+		if direction.length() >8:
+			held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
 
 
 func _physics_process(delta: float) -> void:
