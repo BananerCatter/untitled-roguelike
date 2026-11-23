@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 signal on_death
 signal hp_changed(hp_value: float)
@@ -8,7 +8,7 @@ signal open_chest
 
 @export var stats: Stats
 @export var inventory:Inventory
-
+var facing_direction : Vector2 = Vector2.DOWN
 
 @export var max_speed: float
 @export var speed: float
@@ -19,15 +19,15 @@ var hitbox: Hitbox
 @export var acceleration: float
 @export var timer: Timer 
 @export var dash_cooldown: Timer
+@export var status_handler: StatusHandler
 var can_dash:bool = true
-@export var stamina: float 
-@export var max_stamina: float 
-@export var stamina_cooldown: Timer
-@export var stamina_recovery: float
+
+
 @export var hitbox_shape: Shape2D
 
 var held_item: HeldWeapon
-
+@export var stamina_timer: Timer 
+@export var debug_status: PackedScene
 
 
 
@@ -37,8 +37,16 @@ func _ready() -> void:
 	@warning_ignore("integer_division")
 	stats.call_deferred("take_damage", 0)
 	hp_changed.emit(100)
-	stamina_changed.emit((stamina*100/max_stamina))
+	@warning_ignore("integer_division")
+	stamina_changed.emit((stats.stamina*100/stats.current_stamina))
+	stats.start_stamina_timer.connect(_start_stamina_timer)
 	inventory.get_slots()
+	stamina_timer.set_wait_time(stats.stamina_cooldown)
+	stamina_timer.one_shot = true
+	print(stamina_timer.wait_time)
+	await (get_tree().physics_frame)
+	stats._add_status_effect.emit(debug_status.instantiate())
+
 	
 
 
@@ -65,6 +73,8 @@ func _input(event: InputEvent) -> void:
 
 func get_input() -> Vector2:
 	var direction = Input.get_vector("left", "right", "up", "down")
+	if direction!= Vector2.ZERO:
+		facing_direction = direction
 	return direction
 	
 	
@@ -75,7 +85,7 @@ func on_item_picked_up(item: Item):
 func _on_item_selected(item:Item):
 	if item:
 		if item.item_type== Item.TYPE.consumable_item:
-			stats.use_consumable(item.name)
+			stats.use_consumable(item._on_use())
 			inventory.remove_item(item)
 			update_inventory.emit()
 			
@@ -100,10 +110,8 @@ func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
 		inventory.remove_item(key_item)
 	inventory.get_items_from_dict(item_dict)
 
-func lose_stamina(lost_stamina:float):
-	stamina -= lost_stamina
-	stamina_cooldown.start()
-	stamina_changed.emit((stamina*100/max_stamina))
+func lose_stamina(lost_stamina:int):
+	stats.lose_stamina(lost_stamina)
 
 func weapon_orbit_mouse(delta:float):
 	if not held_item.animation.is_playing():
@@ -117,16 +125,20 @@ func _physics_process(delta: float) -> void:
 	if(stats.health<=0):
 		on_death.emit()
 	
-	if stamina_cooldown.is_stopped() && stamina<max_stamina:
-		stamina+=(stamina_recovery*delta)
-		if(stamina>max_stamina):
-			stamina=max_stamina
-		stamina_changed.emit((stamina*100/max_stamina))
+	if stats.stamina_cooldown_over && stats.stamina <= stats.current_stamina:
+		stats.recover_stamina(delta)
+		
 	if held_item:
 		weapon_orbit_mouse(delta)
-
 	move_and_slide()
 
 
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
+	
+func _start_stamina_timer() -> void:
+	stats.stamina_cooldown_over = false
+	stamina_timer.start()
+	await(stamina_timer.timeout)
+	stats.stamina_cooldown_over = true
+	
