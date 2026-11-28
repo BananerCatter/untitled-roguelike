@@ -7,6 +7,7 @@ enum ATTACK_TYPE{
 	COUNTER_ATTACK,
 }
 var attack_type: ATTACK_TYPE
+# Gotta remember to...actually use this 😭
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
