@@ -15,12 +15,13 @@ var max_item_index: int
 var item_from: Item
 @export var trail_spawn_point: Marker2D
 @export var hitbox_template: CollisionShape2D
-
+var owner_stats: Stats
 var hitbox_position: Vector2
+@export var attack_manager: AttackManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	hitbox_position = to_local(hitbox_template.global_position)
+	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape
 	
 	for anim:String in animation.get_animation_list():
@@ -33,6 +34,8 @@ func _ready() -> void:
 			
 	
 func on_light_attack():
+	attack_manager.attack_type = attack_manager.ATTACK_TYPE.LIGHT_ATTACK
+	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1)
 	animation.play(animation_array[current_anim_index])
 	current_anim_index +=1
 	if current_anim_index >= max_item_index:

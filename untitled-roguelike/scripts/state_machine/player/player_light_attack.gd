@@ -4,8 +4,7 @@ var hitbox: Hitbox
 func enter_state():
 	character.lose_stamina(20)
 	direction=character.get_input()
-	hitbox = Hitbox.new (character.stats, 0.4, character.held_item.hitbox_shape, character.held_item.damage, Hitlog.new(), character.held_item.hitbox_position)
-	character.held_item.sprite.add_child(hitbox)
+	character.held_item.owner_stats = character.stats
 
 func update(delta:float) -> void:
 	if not character.held_item.animation.is_playing():
