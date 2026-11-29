@@ -13,7 +13,7 @@ func _set_health(new_health):
 		tween.tween_property(self, "value", new_health, 0.2).set_trans(Tween.TRANS_LINEAR)
 		timer.start()
 	else:
-		if get_tree():
+		if get_tree() != null:
 			var tween :Tween = get_tree().create_tween()
 			tween.tween_property(self, "value", new_health, float(new_health-prev)/100).set_trans(Tween.TRANS_LINEAR)
 			timer.start()

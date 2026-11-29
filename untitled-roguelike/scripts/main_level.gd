@@ -1,5 +1,4 @@
 extends Node2D
-signal _on_player_death
 var dungeon_test: Node2D
 var test_room: Node2D
 @onready var UI: CanvasLayer= $GameUi
@@ -47,11 +46,7 @@ func init_player() -> void:
 func _process(_delta: float) -> void:
 	pass
 	
-	
 
-
-func _on_player_on_death() -> void:
-	_on_player_death.emit()
 
 
 func _on_dungeon_test_move_player(pos: Vector2) -> void:

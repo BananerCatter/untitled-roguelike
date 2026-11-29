@@ -152,9 +152,10 @@ metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
 shape = SubResource("CircleShape2D_vlovk")
 debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
 
-[node name="StateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("6_j4o54")
 initial_state = NodePath("IDLE")
+character = NodePath("..")
 metadata/_custom_type_script = "uid://dvvx7oyset3k2"
 
 [node name="IDLE" type="Node" parent="StateMachine" unique_id=846488222 node_paths=PackedStringArray("character")]

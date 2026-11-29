@@ -1,6 +1,5 @@
 class_name Player extends CharacterBody2D
 
-signal on_death
 signal hp_changed(hp_value: float)
 signal stamina_changed(stamina_value:float)
 signal update_inventory

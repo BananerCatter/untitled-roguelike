@@ -107,9 +107,10 @@ metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1806957226]
 shape = SubResource("CircleShape2D_qlg0r")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1238702158 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1238702158 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("5_tuyoq")
 initial_state = NodePath("IDLE")
+character = NodePath("..")
 metadata/_custom_type_script = "uid://dvvx7oyset3k2"
 
 [node name="IDLE" type="Node" parent="StateMachine" unique_id=408147637 node_paths=PackedStringArray("character")]
