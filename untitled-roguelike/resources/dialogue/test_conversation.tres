@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="DialogueConversation" format=3 uid="uid://bpwa7885g23fg"]
+
+[ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="1_cdweq"]
+[ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="2_6qwmq"]
+[ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="2_8ev0s"]
+
+[sub_resource type="Resource" id="Resource_8ev0s"]
+script = ExtResource("1_cdweq")
+node_id = "Greeting"
+dialogue_text = "Hello, traveler!"
+next_node_id = "Question"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_s8mx8"]
+script = ExtResource("2_8ev0s")
+choice_text = "Tell me about the village."
+target_node_id = "Village"
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_8af2w"]
+script = ExtResource("2_8ev0s")
+choice_text = "I could help you with something"
+destination_type = 1
+target_state = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_6qwmq"]
+script = ExtResource("2_8ev0s")
+choice_text = "I don't want to talk anymore"
+destination_type = 2
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_xyn1i"]
+script = ExtResource("1_cdweq")
+node_id = "Question"
+dialogue_text = "What would you like to know?"
+choices = Array[ExtResource("2_8ev0s")]([SubResource("Resource_s8mx8"), SubResource("Resource_8af2w"), SubResource("Resource_6qwmq")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_7jcqo"]
+script = ExtResource("1_cdweq")
+node_id = "Village"
+dialogue_text = "This village has stood here for centuries."
+next_node_id = "Village_followup"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_o5oea"]
+script = ExtResource("1_cdweq")
+node_id = "Work"
+dialogue_text = "Actually, I have a favor to ask of you."
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_6xvi5"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup"
+dialogue_text = "Unfortunately, things have become rather dififcult lately."
+next_node_id = "Question"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[resource]
+script = ExtResource("2_6qwmq")
+start_node_id = "Greeting"
+nodes = Array[ExtResource("1_cdweq")]([SubResource("Resource_8ev0s"), SubResource("Resource_xyn1i"), SubResource("Resource_7jcqo"), SubResource("Resource_o5oea"), SubResource("Resource_6xvi5")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
