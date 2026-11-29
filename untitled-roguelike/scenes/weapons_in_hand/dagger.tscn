@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c1c5b4ikmgcuu" path="res://assets/img/animation/dagger_basic.png" id="2_ub7w6"]
 [ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_ub7w6"]
 [ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_72jd1"]
+[ext_resource type="Script" uid="uid://c4cbdrxvup733" path="res://scenes/weapons_in_hand/animation_manager.gd" id="5_g5ps3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
 radius = 4.0
@@ -304,57 +305,52 @@ animation = &"LightAttack2"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_msy8k"]
 animation = &"LightAttack3"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_diuo8"]
-min_space = Vector2(-3, -1)
-max_space = Vector2(3, 1)
-blend_mode = 1
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_diuo8"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_0hfqq")
-blend_point_0/pos = Vector2(1, -0.3)
+blend_point_0/pos = 0.0
 blend_point_0/name = &"LightAttack1"
 blend_point_1/node = SubResource("AnimationNodeAnimation_wvlji")
-blend_point_1/pos = Vector2(2, 0.6)
+blend_point_1/pos = 0.1
 blend_point_1/name = &"LightAttack2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_msy8k")
-blend_point_2/pos = Vector2(3, -0.1)
+blend_point_2/pos = 0.2
 blend_point_2/name = &"LightAttack3"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63bi6"]
 animation = &"RESET"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msy8k"]
-advance_mode = 2
 advance_condition = &"is_done_charging"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0hfqq"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wvlji"]
-advance_mode = 2
+advance_condition = &"charge"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_diuo8"]
-advance_mode = 2
-advance_condition = &"is_done_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r67np"]
 advance_mode = 2
 advance_condition = &"is_done_attacking"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ufb4k"]
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r67np"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_py0n8"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
 states/Charge/node = SubResource("AnimationNodeAnimation_72jd1")
-states/Charge/position = Vector2(226, 347.33334)
+states/Charge/position = Vector2(271.33334, 274.6667)
 states/End/position = Vector2(892, 144.37038)
 states/HeavyAttack1/node = SubResource("AnimationNodeAnimation_g5ps3")
-states/HeavyAttack1/position = Vector2(656.6667, 261.7778)
-states/LightAttack/node = SubResource("AnimationNodeBlendSpace2D_diuo8")
-states/LightAttack/position = Vector2(458.00003, 116.888885)
+states/HeavyAttack1/position = Vector2(656, 260.4445)
+states/LightAttack/node = SubResource("AnimationNodeBlendSpace1D_diuo8")
+states/LightAttack/position = Vector2(331.6667, 162)
 states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
-states/RESET/position = Vector2(81.333336, 183.41151)
-states/Start/position = Vector2(-156.66669, 183.28395)
-transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_0hfqq"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_r67np"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k")]
-graph_offset = Vector2(-125, 56)
+states/RESET/position = Vector2(45.333332, 205.99315)
+states/Start/position = Vector2(-156.66669, 183.09009)
+transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8")]
+graph_offset = Vector2(-423, 120)
 
 [node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree")]
 script = ExtResource("1_n2p8t")
@@ -401,9 +397,20 @@ weapon = NodePath("..")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=798000752]
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
-parameters/conditions/is_done_attacking = false
-parameters/conditions/is_done_charging = false
-parameters/LightAttack/blend_position = Vector2(-0.31052434, -0.4067278)
+parameters/conditions/charge = true
+parameters/conditions/is_done_attacking = true
+parameters/conditions/is_done_charging = true
+parameters/LightAttack/blend_position = 0.0
+
+[node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon", "charge_timer")]
+script = ExtResource("5_g5ps3")
+animation_tree = NodePath("../AnimationTree")
+animation_player = NodePath("../AnimationPlayer")
+weapon = NodePath("..")
+charge_timer = NodePath("ChargeTimer")
+
+[node name="ChargeTimer" type="Timer" parent="AnimationManager" unique_id=1988517868]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
+[connection signal="send_charged_attack" from="AnimationManager" to="AttackManager" method="_on_animation_manager_send_charged_attack"]

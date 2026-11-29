@@ -21,13 +21,14 @@ var owner_stats: Stats
 var hitbox_position: Vector2
 @export var attack_manager: AttackManager
 @export var animation_tree: AnimationTree
-# Called when the node enters the scene tree for the first time.
+var state_machine: AnimationNodeStateMachinePlayback
+@onready var animation_manager: Node = $AnimationManager
 
 
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape
-	
+
 	for anim:String in animation.get_animation_list():
 		if anim.begins_with("LightAttack"):
 			light_attack_animation_array.append(anim)
@@ -38,16 +39,12 @@ func _ready() -> void:
 			charge_attack_animation_array.append(anim)
 
 
-			
-	
+
 func on_light_attack():
 	attack_manager.attack_type = attack_manager.ATTACK_TYPE.LIGHT_ATTACK
 	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1)
-	animation.play(light_attack_animation_array[current_anim_index])
-	current_anim_index +=1
-	if current_anim_index >= max_item_index:
-		current_anim_index =0
-
+	animation_manager._on_light_attack()
+	
 func on_heavy_attack_charge():
 	pass
 	
@@ -67,12 +64,10 @@ func _physics_process(_delta: float) -> void:
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name in light_attack_animation_array:
-		sprite.texture = base_texture
-
 		await (get_tree().create_timer(0.5).timeout)
 		if not animation.is_playing():
 			current_anim_index=0
-	
+		animation_manager._on_attack_over()
 
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
