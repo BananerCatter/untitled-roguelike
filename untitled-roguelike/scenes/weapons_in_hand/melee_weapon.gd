@@ -20,8 +20,10 @@ var item_from: Item
 var owner_stats: Stats
 var hitbox_position: Vector2
 @export var attack_manager: AttackManager
-
+@export var animation_tree: AnimationTree
 # Called when the node enters the scene tree for the first time.
+
+
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape

@@ -58,6 +58,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_0hfqq"]
 resource_name = "HeavyAttack1"
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -65,10 +66,10 @@ tracks/0/path = NodePath("PivotPoint:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.39420915, 0.52759576, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.15412338, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(6, 6), Vector2(16, 0), Vector2(16, 0), Vector2(16, 0)]
+"values": [Vector2(6, 6), Vector2(16, 0), Vector2(16, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -77,7 +78,7 @@ tracks/1/path = NodePath("PivotPoint:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.38449472, 0.5206568, 1),
+"times": PackedFloat32Array(0, 0.21518567, 0.33747002, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [2.181661564992912, 0.0, -2.1816616, 0.0]
@@ -288,6 +289,12 @@ _data = {
 &"RESET": SubResource("Animation_72jd1")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_72jd1"]
+animation = &"Charge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5ps3"]
+animation = &"HeavyAttack1"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0hfqq"]
 animation = &"LightAttack1"
 
@@ -298,25 +305,58 @@ animation = &"LightAttack2"
 animation = &"LightAttack3"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_diuo8"]
+min_space = Vector2(-3, -1)
+max_space = Vector2(3, 1)
 blend_mode = 1
-sync_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_0hfqq")
-blend_point_0/pos = Vector2(-0.3, -0.3)
+blend_point_0/pos = Vector2(1, -0.3)
 blend_point_0/name = &"LightAttack1"
 blend_point_1/node = SubResource("AnimationNodeAnimation_wvlji")
-blend_point_1/pos = Vector2(0, 0.6)
+blend_point_1/pos = Vector2(2, 0.6)
 blend_point_1/name = &"LightAttack2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_msy8k")
-blend_point_2/pos = Vector2(0.3, -0.1)
+blend_point_2/pos = Vector2(3, -0.1)
 blend_point_2/name = &"LightAttack3"
 
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
-states/End/position = Vector2(892, 144.37038)
-states/LightAttack/node = SubResource("AnimationNodeBlendSpace2D_diuo8")
-states/LightAttack/position = Vector2(438.00003, 142.88889)
-states/Start/position = Vector2(120, 142.66667)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63bi6"]
+animation = &"RESET"
 
-[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager")]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msy8k"]
+advance_mode = 2
+advance_condition = &"is_done_charging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0hfqq"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wvlji"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_diuo8"]
+advance_mode = 2
+advance_condition = &"is_done_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r67np"]
+advance_mode = 2
+advance_condition = &"is_done_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ufb4k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
+states/Charge/node = SubResource("AnimationNodeAnimation_72jd1")
+states/Charge/position = Vector2(226, 347.33334)
+states/End/position = Vector2(892, 144.37038)
+states/HeavyAttack1/node = SubResource("AnimationNodeAnimation_g5ps3")
+states/HeavyAttack1/position = Vector2(656.6667, 261.7778)
+states/LightAttack/node = SubResource("AnimationNodeBlendSpace2D_diuo8")
+states/LightAttack/position = Vector2(458.00003, 116.888885)
+states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
+states/RESET/position = Vector2(81.333336, 183.41151)
+states/Start/position = Vector2(-156.66669, 183.28395)
+transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_0hfqq"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_r67np"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k")]
+graph_offset = Vector2(-125, 56)
+
+[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree")]
 script = ExtResource("1_n2p8t")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -330,6 +370,7 @@ weapon_trail_handler = NodePath("WeaponTrailHandler")
 trail_spawn_point = NodePath("PivotPoint/WeaponSprite/TrailSpawnPoint")
 hitbox_template = NodePath("PivotPoint/WeaponSprite/Area2D/HitboxTemplate")
 attack_manager = NodePath("AttackManager")
+animation_tree = NodePath("AnimationTree")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
@@ -360,7 +401,9 @@ weapon = NodePath("..")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=798000752]
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
-parameters/LightAttack/blend_position = Vector2(0, 0)
+parameters/conditions/is_done_attacking = false
+parameters/conditions/is_done_charging = false
+parameters/LightAttack/blend_position = Vector2(-0.31052434, -0.4067278)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
