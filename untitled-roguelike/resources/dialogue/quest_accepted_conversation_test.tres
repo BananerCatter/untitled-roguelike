@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueConversation" format=3 uid="uid://dgw2u08aq3nrj"]
+
+[ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="1_tgmti"]
+[ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="2_e2cem"]
+[ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="2_v6sd0"]
+
+[sub_resource type="Resource" id="Resource_jm5o0"]
+script = ExtResource("1_tgmti")
+node_id = "quest_intro"
+dialogue_text = "Excellent. I have a task for you."
+next_node_id = "quest_details"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_l2sfq"]
+script = ExtResource("1_tgmti")
+node_id = "quest_details"
+dialogue_text = "Meet me outside the village tomorrow"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[resource]
+script = ExtResource("2_v6sd0")
+start_node_id = "quest_intro"
+nodes = Array[ExtResource("1_tgmti")]([SubResource("Resource_jm5o0"), SubResource("Resource_l2sfq")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"

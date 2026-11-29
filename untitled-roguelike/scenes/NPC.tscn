@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bf7ochexhkjp3"]
+
+[ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="1_mhefn"]
+[ext_resource type="Resource" uid="uid://bpwa7885g23fg" path="res://resources/dialogue/test_conversation.tres" id="2_6xvi5"]
+[ext_resource type="Resource" uid="uid://dgw2u08aq3nrj" path="res://resources/dialogue/quest_accepted_conversation_test.tres" id="3_ktgr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxf2m"]
+size = Vector2(24, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ctap"]
+size = Vector2(40, 78)
+
+[node name="Npc" type="Node2D" unique_id=1775890083]
+
+[node name="Body" type="Polygon2D" parent="." unique_id=1378272356]
+color = Color(0.98802453, 0.7547116, 0.39860487, 1)
+polygon = PackedVector2Array(-12, -20, 12, -20, 12, 20, -12, 20)
+
+[node name="Head" type="Polygon2D" parent="." unique_id=1926949823]
+position = Vector2(0, -25)
+color = Color(0.99326545, 0.8162172, 0.5582326, 1)
+polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[node name="Face" type="Polygon2D" parent="." unique_id=1164801680]
+position = Vector2(0, 3)
+color = Color(0.18449518, 0.12664282, 0.08230776, 1)
+polygon = PackedVector2Array(-5, -25, 5, -25, 0, -21)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1335411587]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1199184477]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1551298016]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_xxf2m")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1392438127]
+script = ExtResource("1_mhefn")
+character_name = "Stranger"
+default_conversation = ExtResource("2_6xvi5")
+quest_accepted_conversation = ExtResource("3_ktgr7")
+dialogue_choices = Array[String](["Who are you?", "What is this place?", "See ya"])
+choice_responses = Array[String](["You're not ready to know that...yet.", "What? You don't even know where you are? How did you even get here? Whatever..", ""])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=848485116]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_0ctap")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdys774a07pvm" path="res://scenes/weapons_in_hand/melee_weapon.gd" id="1_n2p8t"]
 [ext_resource type="Texture2D" uid="uid://c1c5b4ikmgcuu" path="res://assets/img/animation/dagger_basic.png" id="2_ub7w6"]
 [ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_ub7w6"]
+[ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_72jd1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
 radius = 4.0
@@ -22,6 +23,10 @@ load_path = "res://.godot/imported/dagger_basic.png-b70e3360f3a54e7f07211d2bb2fb
 [sub_resource type="AtlasTexture" id="AtlasTexture_n2p8t"]
 atlas = SubResource("CompressedTexture2D_c258t")
 region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lpp5k"]
+radius = 4.0
+height = 14.0
 
 [sub_resource type="Animation" id="Animation_ub7w6"]
 resource_name = "LightAttack1"
@@ -226,7 +231,7 @@ _data = {
 &"RESET": SubResource("Animation_72jd1")
 }
 
-[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point")]
+[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager")]
 script = ExtResource("1_n2p8t")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -238,6 +243,8 @@ base_texture = SubResource("AtlasTexture_c258t")
 swing_texture = SubResource("AtlasTexture_ub7w6")
 weapon_trail_handler = NodePath("WeaponTrailHandler")
 trail_spawn_point = NodePath("PivotPoint/WeaponSprite/TrailSpawnPoint")
+hitbox_template = NodePath("PivotPoint/WeaponSprite/Area2D/HitboxTemplate")
+attack_manager = NodePath("AttackManager")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
@@ -249,9 +256,21 @@ texture = SubResource("AtlasTexture_n2p8t")
 [node name="TrailSpawnPoint" type="Marker2D" parent="PivotPoint/WeaponSprite" unique_id=628229960]
 position = Vector2(-3.059797e-07, -7)
 
+[node name="Area2D" type="Area2D" parent="PivotPoint/WeaponSprite" unique_id=1225242167]
+
+[node name="HitboxTemplate" type="CollisionShape2D" parent="PivotPoint/WeaponSprite/Area2D" unique_id=2004372711]
+position = Vector2(-8.742279e-08, -2)
+shape = SubResource("CapsuleShape2D_lpp5k")
+
 [node name="WeaponTrailHandler" parent="." unique_id=151786550 instance=ExtResource("3_ub7w6")]
-rotation = 0.0
 max_trail_size = 300
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=156080567]
 libraries/ = SubResource("AnimationLibrary_g5ps3")
+
+[node name="AttackManager" type="Node" parent="." unique_id=51463535 node_paths=PackedStringArray("weapon")]
+script = ExtResource("4_72jd1")
+weapon = NodePath("..")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

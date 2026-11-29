@@ -1,36 +1,45 @@
 extends Node
 
-var current_interactable: Area2D = null
+var current_interactable: Interactable = null
+var active_interactable: Interactable = null
+
 var dialogue_box: DialogueBox = null
 
-var dialogue_lines: Array[String] = []
-var current_line_index : int = 0
+var current_conversation: DialogueConversation = null
+var current_node: DialogueNode = null
+
 var dialogue_open: bool = false
+var waiting_for_choice: bool = false
 
 func setup(box: DialogueBox) -> void:
 	dialogue_box = box
 	dialogue_box.hide()
+
+	if not dialogue_box.choice_selected.is_connected(_on_choice_selected):
+		dialogue_box.choice_selected.connect(_on_choice_selected)
 
 func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed("dialogue_interact") or event.is_echo():
 		return
 
 	if dialogue_open:
-		advance_dialogue()
+		if not waiting_for_choice:
+			advance_dialogue()
 		return
 
 	if current_interactable == null:
-		return 
-	
+		return
+
 	if not is_instance_valid(current_interactable):
 		current_interactable = null
 		return
-		
+
 	if current_interactable.is_player_facing_object():
 		start_dialogue(current_interactable)
 
 func set_interactable(interactable: Area2D) -> void:
-	current_interactable = interactable
+	if interactable is Interactable:
+		current_interactable = interactable
 
 func clear_interactable(interactable: Area2D) -> void:
 	if current_interactable == interactable:
@@ -40,34 +49,152 @@ func start_dialogue(interactable: Area2D) -> void:
 	if dialogue_box == null:
 		push_warning("DialogueBox has not been initialized!")
 		return
+
+	active_interactable = interactable
+	current_conversation = active_interactable.get_current_conversation()
 	
-	if interactable.dialogue.is_empty():
+	if current_conversation == null:
+		push_warning("This NPC has no conversation asigned for the current state are you stupid")
 		return
 	
-	dialogue_lines = interactable.dialogue
-	current_line_index = 0
 	dialogue_open = true
+	waiting_for_choice = false
 	
-	show_current_line(interactable)
-
-func show_current_line(interactable: Area2D) -> void:
-	dialogue_box.display_dialogue(
-		interactable.character_name,
-		dialogue_lines[current_line_index]
-	)
-
-func advance_dialogue() -> void:
-	current_line_index += 1
-	
-	if current_line_index >= dialogue_lines.size():
+	var start_id := current_conversation.start_node_id
+	if start_id.is_empty():
+		push_warning("The conversation doesnt have a start node ID")
 		close_dialogue()
 		return
 	
-	if is_instance_valid(current_interactable):
-		show_current_line(current_interactable)
+	go_to_node(start_id)
+
+func find_node(node_id: String) -> DialogueNode:
+	if current_conversation == null:
+		return null
+	
+	for node in current_conversation.nodes:
+		if node != null and node.node_id == node_id:
+			return node
+	
+	return null
+
+func go_to_node(node_id: String) -> void:
+	var found_node := find_node(node_id)
+	
+	if found_node == null:
+		push_warning("DIalogue node not found: "+ node_id)
+		close_dialogue()
+		return
+	
+	current_node = found_node
+	waiting_for_choice = false
+	
+	display_current_node()
+
+func display_current_node() -> void:
+	if current_node == null or not is_instance_valid(active_interactable):
+		close_dialogue()
+		return
+	
+	dialogue_box.display_dialogue(
+		active_interactable.character_name,
+		current_node.dialogue_text
+	)
+	
+	if current_node.choices.is_empty():
+		return
+	
+	var choice_labels: Array[String] = []
+	for choice in current_node.choices:
+		if choice!= null:
+			choice_labels.append(choice.choice_text)
+	
+	if choice_labels.is_empty():
+		return
+	
+	waiting_for_choice = true
+	dialogue_box.display_choices(choice_labels)
+
+func advance_dialogue() -> void:
+	if waiting_for_choice or current_node == null:
+		return
+
+	if current_node.next_node_id.is_empty():
+		close_dialogue()
+		return
+
+	go_to_node(current_node.next_node_id)
+
+
+func _on_choice_selected(index: int) -> void:
+	if not waiting_for_choice:
+		return
+
+	if current_node == null:
+		return
+
+	if index < 0 or index >= current_node.choices.size():
+		return
+
+	var selected_choice: DialogueChoice = current_node.choices[index]
+
+	if selected_choice == null:
+		return
+
+	waiting_for_choice = false
+
+	match selected_choice.destination_type:
+		DialogueChoice.DestinationType.NODE:
+			if selected_choice.target_node_id.is_empty():
+				close_dialogue()
+			else:
+				go_to_node(selected_choice.target_node_id)
+
+		DialogueChoice.DestinationType.CHANGE_STATE:
+			change_dialogue_state(selected_choice)
+
+		DialogueChoice.DestinationType.END:
+			close_dialogue()
+
+
+func change_dialogue_state(choice: DialogueChoice) -> void:
+	if not is_instance_valid(active_interactable):
+		close_dialogue()
+		return
+
+	active_interactable.set_dialogue_state(choice.target_state)
+
+	current_conversation = active_interactable.get_current_conversation()
+
+	if current_conversation == null:
+		push_warning("The target dialogue state has no conversation assigned.")
+		close_dialogue()
+		return
+
+	var destination_id := choice.target_state_node_id
+
+	if destination_id.is_empty():
+		destination_id = current_conversation.start_node_id
+
+	if destination_id.is_empty():
+		push_warning("The target conversation has no start node ID.")
+		close_dialogue()
+		return
+
+	go_to_node(destination_id)
+
 
 func close_dialogue() -> void:
+	if is_instance_valid(active_interactable):
+		if active_interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
+			active_interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
+
 	dialogue_open = false
-	dialogue_lines.clear()
-	current_line_index = 0
-	dialogue_box.close_dialogue()
+	waiting_for_choice = false
+
+	current_conversation = null
+	current_node = null
+	active_interactable = null
+
+	if dialogue_box != null:
+		dialogue_box.close_dialogue()
