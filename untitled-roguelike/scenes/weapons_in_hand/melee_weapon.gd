@@ -50,7 +50,7 @@ func on_light_attack():
 	animation_manager._on_light_attack()
 	
 func on_heavy_attack_charge():
-	animation_manager._on_charge_let_go()
+	animation_manager._on_charge()
 	
 
 func on_heavy_attack():
