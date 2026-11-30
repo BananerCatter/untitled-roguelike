@@ -50,6 +50,5 @@ func _process(_delta: float) -> void:
 
 
 func _on_dungeon_test_move_player(pos: Vector2) -> void:
-	
 	player.global_position = pos
 	print ("should_move")
