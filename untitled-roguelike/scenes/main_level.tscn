@@ -13,5 +13,3 @@ top_level = true
 position = Vector2(709, 350)
 
 [node name="GameUi" parent="." unique_id=1748888889 instance=ExtResource("4_jyhfs")]
-
-[connection signal="on_death" from="Player" to="." method="_on_player_on_death"]

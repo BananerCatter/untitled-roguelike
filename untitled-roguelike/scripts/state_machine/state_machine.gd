@@ -1,5 +1,6 @@
 class_name StateMachine extends Node
 @export var initial_state: State
+@export var character: CharacterBody2D
 var current_state: State
 var current_state_name: String
 var state_dict: Dictionary = {}
@@ -7,6 +8,7 @@ var state_dict: Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for child_state:State in get_children():
+		child_state.character = character
 		state_dict[child_state.name.to_lower()]= child_state
 		child_state.change_state.connect(_on_change_state)
 	if initial_state:

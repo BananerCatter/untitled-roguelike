@@ -1,4 +1,6 @@
 class_name HeldWeapon extends Node2D
+signal animation_over
+
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -8,7 +10,9 @@ class_name HeldWeapon extends Node2D
 @export var damage: int
 @export var base_texture: Texture2D
 @export var swing_texture: Texture2D
-var animation_array: Array[String] =[]
+var light_attack_animation_array: Array[String] =[]
+var heavy_attack_animation_array: Array[String] =[]
+var charge_attack_animation_array: Array[String] =[]
 @export var weapon_trail_handler: WeaponTrailHandler
 var current_anim_index: int =0
 var max_item_index: int 
@@ -18,29 +22,40 @@ var item_from: Item
 var owner_stats: Stats
 var hitbox_position: Vector2
 @export var attack_manager: AttackManager
+@export var animation_tree: AnimationTree
+var state_machine: AnimationNodeStateMachinePlayback
+@export var animation_manager: Node
 
-# Called when the node enters the scene tree for the first time.
+
+
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape
-	
+
 	for anim:String in animation.get_animation_list():
 		if anim.begins_with("LightAttack"):
-			animation_array.append(anim)
+			light_attack_animation_array.append(anim)
 			max_item_index+=1
-			
+		if anim.begins_with("HeavyAttack"):
+			heavy_attack_animation_array.append(anim)
+		if anim.begins_with("Charge"):
+			charge_attack_animation_array.append(anim)
+		animation_manager.max_anim_index = max_item_index
 
 
-			
-	
+
 func on_light_attack():
 	attack_manager.attack_type = attack_manager.ATTACK_TYPE.LIGHT_ATTACK
 	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1)
-	animation.play(animation_array[current_anim_index])
-	current_anim_index +=1
-	if current_anim_index >= max_item_index:
-		current_anim_index =0
+	animation_manager._on_light_attack()
+	
+func on_heavy_attack_charge():
+	animation_manager._on_charge()
+	
 
+func on_heavy_attack():
+	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1)
+	animation_manager._on_charge_let_go()
 
 func _physics_process(_delta: float) -> void:
 		if weapon_trail_handler:
@@ -52,16 +67,10 @@ func _physics_process(_delta: float) -> void:
 
 
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name in animation_array:
-		sprite.texture = base_texture
 
-		await (get_tree().create_timer(0.5).timeout)
-		if not animation.is_playing():
-			current_anim_index=0
-	
+
 
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
-	if anim_name in animation_array:
+	if anim_name in light_attack_animation_array:
 		sprite.texture = swing_texture

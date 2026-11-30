@@ -1,0 +1,68 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://7iyybtx52no2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_72jd1"]
+animation = &"Charge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5ps3"]
+animation = &"HeavyAttack1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0hfqq"]
+animation = &"LightAttack1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wvlji"]
+animation = &"LightAttack2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_msy8k"]
+animation = &"LightAttack3"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_diuo8"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_0hfqq")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"LightAttack1"
+blend_point_1/node = SubResource("AnimationNodeAnimation_wvlji")
+blend_point_1/pos = 0.1
+blend_point_1/name = &"LightAttack2"
+blend_point_2/node = SubResource("AnimationNodeAnimation_msy8k")
+blend_point_2/pos = 0.2
+blend_point_2/name = &"LightAttack3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63bi6"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msy8k"]
+advance_mode = 2
+advance_condition = &"is_done_charging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wvlji"]
+advance_mode = 2
+advance_condition = &"charge"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_diuo8"]
+advance_mode = 2
+advance_condition = &"reset_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ufb4k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r67np"]
+advance_mode = 2
+advance_condition = &"light_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_py0n8"]
+advance_mode = 2
+advance_condition = &"reset_attack"
+
+[resource]
+states/Charge/node = SubResource("AnimationNodeAnimation_72jd1")
+states/Charge/position = Vector2(271.33334, 274.6667)
+states/End/position = Vector2(892, 144.37038)
+states/HeavyAttack1/node = SubResource("AnimationNodeAnimation_g5ps3")
+states/HeavyAttack1/position = Vector2(656, 260.4445)
+states/LightAttack/node = SubResource("AnimationNodeBlendSpace1D_diuo8")
+states/LightAttack/position = Vector2(331.6667, 162)
+states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
+states/RESET/position = Vector2(45.333332, 205.99315)
+states/Start/position = Vector2(-156.66669, 183.09009)
+transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8")]
+graph_offset = Vector2(-423, 120)

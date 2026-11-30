@@ -13,15 +13,10 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func update_trail( point_position: Vector2)->void:
 	if can_update_trail:
 		if trail.points.size()>=max_trail_size:
 			trail.remove_point(0)
-
 		trail.add_point(to_local(point_position))
 	else:
 		trail.clear_points()
