@@ -1,3 +1,4 @@
+
 extends Node
 
 var current_interactable: Interactable = null
@@ -45,27 +46,27 @@ func clear_interactable(interactable: Area2D) -> void:
 	if current_interactable == interactable:
 		current_interactable = null
 
-func start_dialogue(interactable: Area2D) -> void:
+func start_dialogue(interactable: Interactable) -> void:
 	if dialogue_box == null:
 		push_warning("DialogueBox has not been initialized!")
 		return
 
 	active_interactable = interactable
 	current_conversation = active_interactable.get_current_conversation()
-	
+
 	if current_conversation == null:
-		push_warning("This NPC has no conversation asigned for the current state are you stupid")
+		push_warning("This interactable has no conversation assigned for its current state.")
 		return
-	
+
 	dialogue_open = true
 	waiting_for_choice = false
-	
+
 	var start_id := current_conversation.start_node_id
 	if start_id.is_empty():
-		push_warning("The conversation doesnt have a start node ID")
+		push_warning("The conversation has no start node ID.")
 		close_dialogue()
 		return
-	
+
 	go_to_node(start_id)
 
 func find_node(node_id: String) -> DialogueNode:
@@ -106,7 +107,7 @@ func display_current_node() -> void:
 	
 	var choice_labels: Array[String] = []
 	for choice in current_node.choices:
-		if choice!= null:
+		if choice != null:
 			choice_labels.append(choice.choice_text)
 	
 	if choice_labels.is_empty():
@@ -124,7 +125,6 @@ func advance_dialogue() -> void:
 		return
 
 	go_to_node(current_node.next_node_id)
-
 
 func _on_choice_selected(index: int) -> void:
 	if not waiting_for_choice:
@@ -156,7 +156,6 @@ func _on_choice_selected(index: int) -> void:
 		DialogueChoice.DestinationType.END:
 			close_dialogue()
 
-
 func change_dialogue_state(choice: DialogueChoice) -> void:
 	if not is_instance_valid(active_interactable):
 		close_dialogue()
@@ -182,7 +181,6 @@ func change_dialogue_state(choice: DialogueChoice) -> void:
 		return
 
 	go_to_node(destination_id)
-
 
 func close_dialogue() -> void:
 	if is_instance_valid(active_interactable):

@@ -1,6 +1,13 @@
 class_name Interactable
 extends Area2D
 
+enum InteractionType{
+	NPC,
+	OBJECT
+}
+
+@export var interaction_type: InteractionType = InteractionType.NPC
+
 enum DialogueState{
 	DEFAULT,
 	FIRST_MEETING,
@@ -21,11 +28,15 @@ enum DialogueState{
 
 @export var dialogue_state: DialogueState= DialogueState.DEFAULT
 
-@export var dialogue_choices: Array[String] = []
-@export_multiline var choice_responses: Array[String] = []
-
 var player_in_range: bool = false
 var player: Player = null
+
+@export_group("object Settings")
+
+@export var loot_table: Dictionary[Item, int]
+@export var key_item: Item
+
+var object_opened: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -74,3 +85,18 @@ func get_current_conversation() -> DialogueConversation:
 
 func set_dialogue_state(new_state: int) -> void:
 	dialogue_state = new_state as DialogueState
+
+func interact(interacting_player: Player) -> void:
+	if interaction_type != InteractionType.OBJECT:
+		return
+
+	if object_opened:
+		return
+
+	if key_item != null and not interacting_player.inventory.has_item(key_item):
+		print("Get a key first")
+		return
+
+	interacting_player.get_items_from_chest(loot_table, key_item)
+	object_opened = true
+	print("Chest opened!")

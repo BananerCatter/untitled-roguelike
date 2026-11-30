@@ -39,8 +39,6 @@ script = ExtResource("1_mhefn")
 character_name = "Stranger"
 default_conversation = ExtResource("2_6xvi5")
 quest_accepted_conversation = ExtResource("3_ktgr7")
-dialogue_choices = Array[String](["Who are you?", "What is this place?", "See ya"])
-choice_responses = Array[String](["You're not ready to know that...yet.", "What? You don't even know where you are? How did you even get here? Whatever..", ""])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=848485116]
 position = Vector2(0, -7)

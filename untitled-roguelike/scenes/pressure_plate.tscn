@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://diucqhfygfnp2"]
+
+[ext_resource type="Script" uid="uid://bjdo38lfbapr7" path="res://scenes/pressure_plate.gd" id="1_ct5vs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxf2m"]
+size = Vector2(26, 26)
+
+[node name="PressurePlate" type="Area2D" unique_id=825021059]
+script = ExtResource("1_ct5vs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309001649]
+shape = SubResource("RectangleShape2D_xxf2m")

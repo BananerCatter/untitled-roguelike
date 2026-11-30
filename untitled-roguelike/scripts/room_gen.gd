@@ -1495,12 +1495,6 @@ func create_minimap() -> void:
 	minimap_button.text = "Hide Map"
 	canvas_layer.add_child(minimap_button)
 	
-	encounter_button = Button.new()
-	encounter_button.text = "Open Room"
-	encounter_button.visible = false
-	encounter_button.position = minimap_button.position + Vector2(0, minimap_button.size.y + 8)
-	canvas_layer.add_child(encounter_button)
-	
 	minimap_button.pressed.connect(func():
 		minimap.visible = not minimap.visible
 		if minimap.visible:
@@ -1515,10 +1509,6 @@ func create_minimap() -> void:
 	minimap.room_discovered.connect(_on_room_discovered)
 	for room in spawned_rooms.values():
 		room.room_entered.connect(_on_room_entered)
-	encounter_button.pressed.connect(_on_encounter_button_pressed)
-	print("Minimap position: ",minimap.position)
-	print("Minimap size: ", minimap.size)
-	print("canvas Layer: ", canvas_layer)
 
 func spawn_player() -> void:
 	var start_room = spawned_rooms[start_cell]
@@ -1543,12 +1533,10 @@ func _on_room_entered(room: Node2D) -> void:
 
 	active_encounter_room = room
 	room.start_encounter()
-	encounter_button.visible = true
 
-func _on_encounter_button_pressed() -> void:
+func open_active_room() -> void:
 	if active_encounter_room == null:
 		return
 
 	active_encounter_room.open_doors()
 	active_encounter_room = null
-	encounter_button.hide()

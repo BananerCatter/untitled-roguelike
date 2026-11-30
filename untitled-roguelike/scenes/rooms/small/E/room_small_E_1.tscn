@@ -1,11 +1,23 @@
 [gd_scene format=4 uid="uid://dvuuwj2wj06am"]
 
 [ext_resource type="Script" uid="uid://gopl7k1ahm5l" path="res://scenes/rooms/room.gd" id="1_4gmkk"]
-[ext_resource type="Texture2D" uid="uid://cwgguhtilirrv" path="res://assets/img/tiles/tileset3.png" id="1_dqjch"]
+[ext_resource type="Texture2D" uid="uid://clpsqs3sg2x28" path="res://assets/img/tiles/tileset4.png" id="2_6l2ho"]
 [ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="3_o086m"]
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+[ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="4_rsr0n"]
+=======
+[ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="4_0tbeh"]
+[ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="4_rsr0n"]
+[ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="5_34pk3"]
+[ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="6_6l2ho"]
+[ext_resource type="PackedScene" uid="uid://diucqhfygfnp2" path="res://scenes/pressure_plate.tscn" id="9_oejaf"]
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4gmkk"]
-texture = ExtResource("1_dqjch")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ds7e"]
+texture = ExtResource("2_6l2ho")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -15,6 +27,7 @@ texture_region_size = Vector2i(32, 32)
 5:0/0 = 0
 6:0/0 = 0
 7:0/0 = 0
+8:0/0 = 0
 9:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
@@ -45,9 +58,7 @@ texture_region_size = Vector2i(32, 32)
 6:3/0 = 0
 7:3/0 = 0
 8:3/0 = 0
-8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, -16, 16, -16, -16)
 9:3/0 = 0
-9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
 0:4/0 = 0
 1:4/0 = 0
 2:4/0 = 0
@@ -57,9 +68,7 @@ texture_region_size = Vector2i(32, 32)
 6:4/0 = 0
 7:4/0 = 0
 8:4/0 = 0
-8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
 9:4/0 = 0
-9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
 0:5/0 = 0
 1:5/0 = 0
 2:5/0 = 0
@@ -67,103 +76,83 @@ texture_region_size = Vector2i(32, 32)
 4:5/0 = 0
 5:5/0 = 0
 6:5/0 = 0
-6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 0, 16, 0, 16, 16, 0, 16)
 7:5/0 = 0
-7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 0, 0, 0, 16, -16, 16)
 8:5/0 = 0
-8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 0, -16, 0, 16, -16, 16)
 9:5/0 = 0
-9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
 0:6/0 = 0
-0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:6/0 = 0
-1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:6/0 = 0
-2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:6/0 = 0
-3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:6/0 = 0
-4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:6/0 = 0
-5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:6/0 = 0
-6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 0, 16, 0, 16, -16)
 7:6/0 = 0
-7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 0, 0, 0, -16, -16, -16)
 8:6/0 = 0
-8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 0, -16, 0, 16, -16, 16)
 9:6/0 = 0
-9:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
 0:7/0 = 0
-0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:7/0 = 0
-1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:7/0 = 0
-2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:7/0 = 0
-3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:7/0 = 0
-4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:7/0 = 0
-5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:7/0 = 0
 7:7/0 = 0
 8:7/0 = 0
 9:7/0 = 0
 0:8/0 = 0
-0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:8/0 = 0
-1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:8/0 = 0
-2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:8/0 = 0
-3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:8/0 = 0
-4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:8/0 = 0
-5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:8/0 = 0
 7:8/0 = 0
 8:8/0 = 0
 9:8/0 = 0
 0:9/0 = 0
-0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, -0.0078125, 0, 0, 0, 16, -16, 16)
 1:9/0 = 0
-1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, 0, 16, 0, 0, -16, 0)
 2:9/0 = 0
-2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, 0, 0, 0, 16, -16, 16)
 3:9/0 = 0
-3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, 0, 16, 0, 0, -16, 0)
 4:9/0 = 0
-4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, 0, 0, 0, 16, -16, 16)
 5:9/0 = 0
-5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, 0, 16, 0, 0, -16, 0)
 6:9/0 = 0
-7:9/0 = 0
-8:9/0 = 0
-9:9/0 = 0
 0:10/0 = 0
-0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, 0, 0, 0, 0, -16)
 1:10/0 = 0
-1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 0, -16, 0, -16, 16, 16, 16, 16, -16)
 2:10/0 = 0
-2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, 0, 0, 0, 0, -16)
 3:10/0 = 0
-3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 0, 0, 0, -16, 16, -16, 16, 16, -16, 16)
 4:10/0 = 0
-4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 0, -16, 0, 0, 16, 0, 16, 16, -16, 16)
 5:10/0 = 0
-5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 0, 0, 0, -16, 16, -16, 16, 16, -16, 16)
-6:10/0 = 0
-7:10/0 = 0
-8:10/0 = 0
-9:10/0 = 0
-8:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_o086m"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_4gmkk")
+sources/0 = SubResource("TileSetAtlasSource_0ds7e")
+
+[sub_resource type="Resource" id="Resource_npe2j"]
+script = ExtResource("4_0tbeh")
+node_id = "start"
+dialogue_text = "The chest has a pretty purple glow to it"
+next_node_id = "next"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_54hdh"]
+script = ExtResource("4_0tbeh")
+node_id = "next"
+dialogue_text = "You wonder what could be inside of it and why it's even here?"
+next_node_id = "last"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_0tex6"]
+script = ExtResource("4_0tbeh")
+node_id = "last"
+dialogue_text = "Such a beautiful chest in such a miserable place..."
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_e3gg3"]
+script = ExtResource("6_6l2ho")
+start_node_id = "start"
+nodes = Array[ExtResource("4_0tbeh")]([SubResource("Resource_npe2j"), SubResource("Resource_54hdh"), SubResource("Resource_0tex6")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxf2m"]
 radius = 40.0
@@ -174,7 +163,7 @@ room_width = 11
 room_height = 8
 
 [node name="tilemap" type="TileMapLayer" parent="." unique_id=328808520]
-tile_map_data = PackedByteArray("AAAAAAAAAAAGAAUAAAABAAAAAAAIAAMAAGACAAAAAAAIAAMAAGAEAAAAAAAIAAMAAGAFAAAAAAAIAAMAAGAGAAAAAAAIAAMAAGAHAAAAAAAIAAMAAGAIAAAAAAAIAAMAAGAJAAAAAAAIAAMAAGAKAAAAAAAIAAMAAGALAAAAAAAHAAUAAAALAAEAAAAIAAQAAAALAAMAAAAEAAoAAAALAAUAAAAEAAoAAFALAAYAAAAIAAQAAAALAAcAAAAIAAQAAAALAAgAAAAHAAYAAAAKAAgAAAAIAAUAAFAJAAgAAAAIAAQAAFAHAAgAAAAIAAYAAFAGAAgAAAAIAAMAAFAFAAgAAAAIAAYAAFAEAAgAAAAIAAMAAFADAAgAAAAIAAMAAFACAAgAAAAIAAUAAFABAAgAAAAIAAMAAFAAAAgAAAAGAAYAAAAAAAcAAAAIAAQAADAAAAUAAAAIAAQAADAAAAQAAAAIAAQAADAAAAMAAAAIAAQAADAAAAIAAAAIAAQAADAAAAEAAAAIAAQAADACAAUAAAAFAAEAAAAFAAMAAAAFAAEAAAAIAAYAAAAFAAEAAAAEAAUAAAAIAAEAAAAJAAQAAAAFAAEAAAAEAAcAAAAEAAEAAAAHAAQAAAAEAAEAAGACAAQAAAAEAAEAAFADAAIAAAAEAAEAAAAKAAcAAAAEAAEAAGADAAYAAAADAAEAAAAGAAQAAAADAAEAAAADAAMAAAADAAEAAAAHAAMAAAADAAEAAAAIAAUAAAADAAEAAAAGAAYAAAADAAEAAAAFAAUAAAADAAEAAAABAAcAAAADAAEAAAADAAQAAAAEAAAAAGAIAAMAAAAEAAAAAFAKAAUAAAAEAAAAAAAHAAcAAAAEAAAAAGAHAAUAAAAEAAAAADAEAAQAAAAEAAAAAFABAAMAAAAEAAAAAAADAAEAAAAEAAcAAAAEAAYAAAAEAAAAAAAIAAQAAAAHAAAAAAAJAAcAAAAJAAIAAAAFAAQAAAAEAAAAAAAEAAMAAAAGAAQAAAACAAcAAAAEAAEAAAAJAAMAAAAEAAAAAAACAAMAAAAJAAAAAGABAAQAAAADAAEAAAABAAUAAAAEAAEAAAAHAAYAAAAHAAQAAAAGAAMAAAAEAAAAAAAFAAYAAAAFAAAAAGADAAUAAAAFAAAAADABAAYAAAAFAAAAAFAFAAcAAAAFAAAAAAADAAcAAAADAAEAAAACAAYAAAADAAEAAAAGAAUAAAADAAEAAAAGAAcAAAADAAEAAAAIAAcAAAADAAEAAAAJAAYAAAADAAEAAAAJAAUAAAADAAEAAAAKAAYAAAADAAEAAAAKAAQAAAADAAEAAAAKAAMAAAADAAEAAAACAAIAAAAFAAAAAAABAAIAAAAFAAAAAGAEAAIAAAADAAEAAAAIAAIAAAADAAEAAAAGAAIAAAAFAAEAAGAFAAIAAAAFAAEAADAHAAIAAAAFAAEAAFAKAAIAAAAEAAEAAGAJAAIAAAAFAAAAAAACAAEAAAABAAcAAAAEAAEAAAADAAcAAAAFAAEAAAABAAcAAAAGAAEAAAACAAcAAAAHAAEAAAADAAcAAAAIAAEAAAAEAAcAAAAKAAEAAAAFAAcAAAAJAAEAAAACAAcAAAABAAEAAAAAAAcAAAADAAAAAAAIAAUAAGALAAIAAAAIAAMAAAAAAAYAAAAIAAMAADAIAAgAAAAIAAMAAFALAAQAAAADAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAUAAAABAAAAAAAIAAMAAGACAAAAAAAIAAMAAGAEAAAAAAAIAAMAAGAFAAAAAAAIAAMAAGAGAAAAAAAIAAMAAGAHAAAAAAAIAAMAAGAIAAAAAAAIAAMAAGAJAAAAAAAIAAMAAGAKAAAAAAAIAAMAAGALAAAAAAAHAAUAAAALAAEAAAAIAAQAAAALAAMAAAAEAAoAAAALAAUAAAAEAAoAAFALAAYAAAAIAAQAAAALAAcAAAAIAAQAAAALAAgAAAAHAAYAAAAKAAgAAAAIAAUAAFAJAAgAAAAIAAQAAFAHAAgAAAAIAAYAAFAGAAgAAAAIAAMAAFAFAAgAAAAIAAYAAFAEAAgAAAAIAAMAAFADAAgAAAAIAAMAAFACAAgAAAAIAAUAAFABAAgAAAAIAAMAAFAAAAgAAAAGAAYAAAAAAAcAAAAIAAQAADAAAAUAAAAIAAQAADAAAAQAAAAIAAQAADAAAAMAAAAIAAQAADAAAAIAAAAIAAQAADAAAAEAAAAIAAQAADACAAUAAAAFAAEAAAAFAAMAAAAFAAEAAAAIAAYAAAAFAAEAAAAEAAUAAAAIAAEAAAAJAAQAAAAFAAEAAAAEAAcAAAAEAAEAAAAHAAQAAAAEAAEAAGACAAQAAAAEAAEAAFADAAIAAAAEAAEAAAAKAAcAAAAEAAEAAGADAAYAAAADAAEAAAAGAAQAAAADAAEAAAADAAMAAAADAAEAAAAHAAMAAAAGAAgAAAAIAAUAAAADAAEAAAAGAAYAAAADAAEAAAAFAAUAAAADAAEAAAABAAcAAAADAAEAAAADAAQAAAAEAAAAAGAIAAMAAAAEAAAAAFAKAAUAAAAEAAAAAAAHAAcAAAAEAAAAAGAHAAUAAAAEAAAAADAEAAQAAAAEAAAAAFABAAMAAAAEAAAAAAADAAEAAAAEAAcAAAAEAAYAAAAEAAAAAAAIAAQAAAAHAAAAAAAJAAcAAAAJAAIAAAAFAAQAAAAEAAAAAAAEAAMAAAAGAAQAAAACAAcAAAAEAAEAAAAJAAMAAAAEAAAAAAACAAMAAAAJAAAAAGABAAQAAAADAAEAAAABAAUAAAAEAAEAAAAHAAYAAAAHAAQAAAAGAAMAAAAEAAAAAAAFAAYAAAAFAAAAAGADAAUAAAAFAAAAADABAAYAAAAFAAAAAFAFAAcAAAAFAAAAAAADAAcAAAADAAEAAAACAAYAAAADAAEAAAAGAAUAAAADAAEAAAAGAAcAAAADAAEAAAAIAAcAAAADAAEAAAAJAAYAAAADAAEAAAAJAAUAAAADAAEAAAAKAAYAAAADAAEAAAAKAAQAAAADAAEAAAAKAAMAAAADAAEAAAACAAIAAAAFAAAAAAABAAIAAAAFAAAAAGAEAAIAAAADAAEAAAAIAAIAAAADAAEAAAAGAAIAAAAFAAEAAGAFAAIAAAAFAAEAADAHAAIAAAAFAAEAAFAKAAIAAAAEAAEAAGAJAAIAAAAFAAAAAAACAAEAAAABAAcAAAAEAAEAAAADAAcAAAAFAAEAAAABAAcAAAAGAAEAAAACAAcAAAAHAAEAAAADAAcAAAAIAAEAAAAEAAcAAAAKAAEAAAAFAAcAAAAJAAEAAAACAAcAAAABAAEAAAAAAAcAAAADAAAAAAAIAAUAAGALAAIAAAAIAAMAAAAAAAYAAAAIAAMAADAIAAgAAAAIAAMAAFALAAQAAAADAAEAAAA=")
 tile_set = SubResource("TileSet_o086m")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
@@ -182,11 +171,25 @@ physics_quadrant_size = 32
 [node name="ChestInteractable" type="Area2D" parent="." unique_id=391694485]
 position = Vector2(144, 112)
 script = ExtResource("3_o086m")
-character_name = "Old Chest"
-dialogue = Array[String](["You see a well-preserved chest right in the middle of the room, you ask yourself what it could possibly hold inside, knowing that inmates get nothing more than food in here.", "You start to acknowledge the smell coming from inside...now you're even more curious.", "You try opening it, but to no one's surprised, the chest is locked.", "Might want to note down the room it is in, should you happen to find a key."])
+interaction_type = 1
+character_name = "Chest"
+default_conversation = SubResource("Resource_e3gg3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChestInteractable" unique_id=16413925]
 shape = SubResource("CircleShape2D_xxf2m")
 
 [node name="EastH" type="Marker2D" parent="." unique_id=2125041995]
 position = Vector2(400, 144)
+<<<<<<< Updated upstream
+=======
+
+[node name="Npc" parent="." unique_id=1775890083 instance=ExtResource("4_rsr0n")]
+<<<<<<< Updated upstream
+position = Vector2(67, 215)
+=======
+position = Vector2(69, 207)
+
+[node name="PressurePlate" parent="." unique_id=825021059 instance=ExtResource("9_oejaf")]
+position = Vector2(240, 112)
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
