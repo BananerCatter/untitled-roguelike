@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://citdmimjycefb" path="res://scripts/state_machine/player/player_dash_state.gd" id="8_ur7pv"]
 [ext_resource type="Script" uid="uid://du6gbmxal54yt" path="res://scripts/state_machine/player/player_light_attack.gd" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://capf7a020fngu" path="res://scripts/status_effects/status_handler.gd" id="14_f1ej7"]
+[ext_resource type="Script" uid="uid://xx1ecgqxoq76" path="res://scripts/state_machine/player/player_heavy_attack.gd" id="15_qfm1y"]
+[ext_resource type="Script" uid="uid://8h1xdd7eq3g" path="res://scripts/state_machine/player/player_charge.gd" id="16_fulsm"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
 script = ExtResource("2_jej6c")
@@ -130,6 +132,16 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [node name="LIGHT_ATTACK" type="Node" parent="StateMachine" unique_id=2046043144 node_paths=PackedStringArray("character")]
 script = ExtResource("9_ur7pv")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="HEAVY_ATTACK" type="Node" parent="StateMachine" unique_id=70044018 node_paths=PackedStringArray("character")]
+script = ExtResource("15_qfm1y")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="CHARGE" type="Node" parent="StateMachine" unique_id=1453584791 node_paths=PackedStringArray("character")]
+script = ExtResource("16_fulsm")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 

@@ -1,4 +1,6 @@
 class_name HeldWeapon extends Node2D
+signal animation_over
+
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -22,7 +24,8 @@ var hitbox_position: Vector2
 @export var attack_manager: AttackManager
 @export var animation_tree: AnimationTree
 var state_machine: AnimationNodeStateMachinePlayback
-@onready var animation_manager: Node = $AnimationManager
+@export var animation_manager: Node
+
 
 
 func _ready() -> void:
@@ -37,6 +40,7 @@ func _ready() -> void:
 			heavy_attack_animation_array.append(anim)
 		if anim.begins_with("Charge"):
 			charge_attack_animation_array.append(anim)
+		animation_manager.max_anim_index = max_item_index
 
 
 
@@ -46,11 +50,12 @@ func on_light_attack():
 	animation_manager._on_light_attack()
 	
 func on_heavy_attack_charge():
-	pass
+	animation_manager._on_charge_let_go()
 	
 
 func on_heavy_attack():
-	pass
+	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1)
+	animation_manager._on_charge_let_go()
 
 func _physics_process(_delta: float) -> void:
 		if weapon_trail_handler:
@@ -62,12 +67,8 @@ func _physics_process(_delta: float) -> void:
 
 
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name in light_attack_animation_array:
-		await (get_tree().create_timer(0.5).timeout)
-		if not animation.is_playing():
-			current_anim_index=0
-		animation_manager._on_attack_over()
+
+
 
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:

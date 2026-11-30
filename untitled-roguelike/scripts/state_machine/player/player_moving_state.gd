@@ -25,3 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if character.held_item and not character.held_item.animation.is_playing():
 				change_state.emit("light_attack")
 	
+	if event.is_action_released("heavy_attack")  && character.stats.stamina >0:
+		if character.held_item and not character.held_item.animation.is_playing():
+				change_state.emit("charge")
