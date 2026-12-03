@@ -414,7 +414,7 @@ states/Start/position = Vector2(-156.66669, 183.09009)
 transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8")]
 graph_offset = Vector2(-423, 120)
 
-[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager")]
+[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
 script = ExtResource("1_n2p8t")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -430,6 +430,8 @@ hitbox_template = NodePath("PivotPoint/WeaponSprite/Area2D/HitboxTemplate")
 attack_manager = NodePath("AttackManager")
 animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
+heavy_mult = 3.0
+charge_timer = NodePath("ChargeTimer")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
@@ -471,11 +473,11 @@ script = ExtResource("5_g5ps3")
 animation_tree = NodePath("../AnimationTree")
 animation_player = NodePath("../AnimationPlayer")
 weapon = NodePath("..")
-charge_timer = NodePath("ChargeTimer")
+charge_timer = NodePath("../ChargeTimer")
 
-[node name="ChargeTimer" type="Timer" parent="AnimationManager" unique_id=1988517868]
+[node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
 [connection signal="send_charged_attack" from="AnimationManager" to="AttackManager" method="_on_animation_manager_send_charged_attack"]
-[connection signal="timeout" from="AnimationManager/ChargeTimer" to="AnimationManager" method="_on_charge_timer_timeout"]
+[connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]

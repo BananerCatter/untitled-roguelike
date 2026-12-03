@@ -18,12 +18,7 @@ func _ready() -> void:
 
 	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if !charge_timer.is_stopped():
-		total_charge+=delta
-		if total_charge>=60.0:
-			_on_charge()
+
 
 
 func _on_light_attack():
@@ -37,10 +32,11 @@ func _on_light_attack():
 
 
 func _on_charge():
+	animation_tree.set("parameters/conditions/light_attack", false)
 	animation_tree.set("parameters/conditions/reset_attack",false)
 	animation_tree.set("parameters/conditions/charge",true)
 
-	charge_timer.start()
+
 	
 func _on_charge_let_go():
 	animation_tree.set("parameters/conditions/reset_attack",false)
@@ -61,6 +57,3 @@ func _on_attack_over():
 	await (get_tree().create_timer(0.5).timeout)
 	if state_machine.get_current_node().to_lower() == "reset":
 		current_anim_index = 0
-
-func _on_charge_timer_timeout() -> void:
-	_on_charge_let_go()

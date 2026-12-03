@@ -4,7 +4,7 @@ func enter_state():
 
 	direction=character.get_input()
 	character.held_item.owner_stats = character.stats
-	character.held_item.on_light_attack()
+	character.held_item.on_heavy_attack_charge()
 
 
 func physics_update(delta:float) -> void:
@@ -13,5 +13,10 @@ func physics_update(delta:float) -> void:
 
 		
 		
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("heavy_attack")  && character.stats.stamina  >0:
+		if character.held_item and not character.held_item.animation.is_playing():
+				change_state.emit("heavy_attack")
+				
 func exit_state():
 	character.dash_cooldown.start()
