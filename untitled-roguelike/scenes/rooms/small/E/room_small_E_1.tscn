@@ -3,18 +3,11 @@
 [ext_resource type="Script" uid="uid://gopl7k1ahm5l" path="res://scenes/rooms/room.gd" id="1_4gmkk"]
 [ext_resource type="Texture2D" uid="uid://clpsqs3sg2x28" path="res://assets/img/tiles/tileset4.png" id="2_6l2ho"]
 [ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="3_o086m"]
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-[ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="4_rsr0n"]
-=======
 [ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="4_0tbeh"]
 [ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="4_rsr0n"]
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="5_34pk3"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="6_6l2ho"]
 [ext_resource type="PackedScene" uid="uid://diucqhfygfnp2" path="res://scenes/pressure_plate.tscn" id="9_oejaf"]
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ds7e"]
 texture = ExtResource("2_6l2ho")
@@ -58,7 +51,9 @@ texture_region_size = Vector2i(32, 32)
 6:3/0 = 0
 7:3/0 = 0
 8:3/0 = 0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
 9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 16, 0, 16, -16)
 0:4/0 = 0
 1:4/0 = 0
 2:4/0 = 0
@@ -68,7 +63,9 @@ texture_region_size = Vector2i(32, 32)
 6:4/0 = 0
 7:4/0 = 0
 8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
 9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 16, 0, 16, -16)
 0:5/0 = 0
 1:5/0 = 0
 2:5/0 = 0
@@ -76,52 +73,90 @@ texture_region_size = Vector2i(32, 32)
 4:5/0 = 0
 5:5/0 = 0
 6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 0, 0, 16, 16, 16, 16, 0)
 7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 0, 16, 0, 0)
 8:5/0 = 0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
 9:5/0 = 0
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 16, 0, 16, -16)
 0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 0, 16, 0, 16, -16)
 7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 0, 0, 0, -16)
 8:6/0 = 0
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
 9:6/0 = 0
+9:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 16, 0, 16, -16)
 0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:7/0 = 0
 7:7/0 = 0
 8:7/0 = 0
 9:7/0 = 0
 0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:8/0 = 0
 7:8/0 = 0
 8:8/0 = 0
 9:8/0 = 0
 0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, 0, 16, 0, 16, -16)
 1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 0, 0, 0, 16, 16, 16, 16, -16)
 2:9/0 = 0
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, 0, 16, 0, 16, -16)
 3:9/0 = 0
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 0, 0, 0, 16, 16, 16, 16, -16)
 4:9/0 = 0
+4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, 0, 16, 0, 16, -16)
 5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 0, 0, 0, 0, 16, 16, 16, 16, -16)
 6:9/0 = 0
 0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 0, -16, 0, 0, 16, 0, 16, 16, -16, 16)
 1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 0, -16, 0, -16, 16, 16, 16, 16, -16)
 2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, 0, 0, 0, 0, -16)
 3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, 16, 16, 16, -16, 0, -16, 0, 0, -16, 0)
 4:10/0 = 0
+4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, 0, 0, 0, 0, -16)
 5:10/0 = 0
+5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 16, 16, 16, -16, 0, -16, 0, 0)
 
 [sub_resource type="TileSet" id="TileSet_o086m"]
 tile_size = Vector2i(32, 32)
@@ -180,13 +215,9 @@ shape = SubResource("CircleShape2D_xxf2m")
 
 [node name="EastH" type="Marker2D" parent="." unique_id=2125041995]
 position = Vector2(400, 144)
-<<<<<<< Updated upstream
-=======
 
 [node name="Npc" parent="." unique_id=1775890083 instance=ExtResource("4_rsr0n")]
 position = Vector2(69, 207)
 
 [node name="PressurePlate" parent="." unique_id=825021059 instance=ExtResource("9_oejaf")]
 position = Vector2(240, 112)
->>>>>>> Stashed changes
->>>>>>> Stashed changes

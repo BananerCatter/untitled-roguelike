@@ -43,7 +43,6 @@ func _ready() -> void:
 		animation_manager.max_anim_index = max_item_index
 
 
-
 func on_light_attack():
 	attack_manager.attack_type = attack_manager.ATTACK_TYPE.LIGHT_ATTACK
 	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1)
