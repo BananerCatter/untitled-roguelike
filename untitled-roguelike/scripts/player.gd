@@ -120,7 +120,7 @@ func lose_stamina(lost_stamina:int):
 	stats.lose_stamina(lost_stamina)
 
 func weapon_orbit_mouse(delta:float):
-	if not held_item.animation.is_playing():
+	if held_item.animation_manager.state_machine.get_current_node().to_lower() == "reset":
 		var direction = get_global_mouse_position() - held_item.global_position
 		if direction.length() >8:
 			held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)

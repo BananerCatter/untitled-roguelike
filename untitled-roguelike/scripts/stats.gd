@@ -52,7 +52,8 @@ func add_buff(buff: StatBuff) -> void:
 	
 
 func remove_buff(buff: StatBuff) -> void:
-	stat_buffs.erase(buff)
+	if stat_buffs.has(buff):
+		stat_buffs.erase(buff)
 	recalculate_stats.call_deferred()
 
 
@@ -119,8 +120,8 @@ func recalculate_stats() ->void:
 					stat_mults[stat_name] = 1.0
 				stat_mults[stat_name] *= buff.buff_amount
 				
-				if stat_mults[stat_name] <0.0:
-					stat_mults[stat_name] = 0.0
+				if stat_mults[stat_name] <=0.0:
+					stat_mults[stat_name] = 1.0
 	
 	
 	
@@ -136,6 +137,7 @@ func recalculate_stats() ->void:
 	for stat_name:String in stat_mults:
 		var current_property_name: String = str("current_"+stat_name)
 		set(current_property_name, get(current_property_name) * stat_mults[stat_name]) 
+		print ("added")
 	for stat_name:String in stat_adds:
 		var current_property_name: String = str("current_"+stat_name)
 		set(current_property_name, get(current_property_name) + stat_mults[stat_name]) 

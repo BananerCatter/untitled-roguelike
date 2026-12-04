@@ -26,6 +26,5 @@ func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damag
 	
 
 
-func _on_animation_manager_send_charged_attack(buff_amout: float) -> void:
-	var total_hitbox_mult: float = (buff_amout+1.0)*heavy_multiplier
+
 	

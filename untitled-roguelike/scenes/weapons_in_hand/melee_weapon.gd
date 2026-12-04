@@ -25,7 +25,8 @@ var hitbox_position: Vector2
 @export var animation_tree: AnimationTree
 var state_machine: AnimationNodeStateMachinePlayback
 @export var animation_manager: Node
-
+@export var heavy_mult: float
+@export var charge_timer: Timer
 
 
 func _ready() -> void:
@@ -53,9 +54,14 @@ func on_heavy_attack_charge():
 	
 
 func on_heavy_attack():
-	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1)
+	var heavy_buff: StatBuff = StatBuff.new(Stats.buffable_stats.DAMAGE, heavy_mult, StatBuff.BuffType.MULTIPLY)
+	
+	owner_stats.add_buff(heavy_buff)
+	print (owner_stats.current_damage)
+	attack_manager._generate_hitbox.call_deferred(owner_stats, 0.5, 0.1)
 	animation_manager._on_charge_let_go()
-
+	
+	
 func _physics_process(_delta: float) -> void:
 		if weapon_trail_handler:
 			weapon_trail_handler.update_trail(trail_spawn_point.global_position)
@@ -73,3 +79,7 @@ func _physics_process(_delta: float) -> void:
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
 	if anim_name in light_attack_animation_array:
 		sprite.texture = swing_texture
+
+
+func _on_charge_timer_timeout() -> void:
+	pass # Replace with function body.
