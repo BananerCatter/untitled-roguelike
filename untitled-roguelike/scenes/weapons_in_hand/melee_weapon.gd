@@ -27,7 +27,7 @@ var state_machine: AnimationNodeStateMachinePlayback
 @export var animation_manager: Node
 @export var heavy_mult: float
 @export var charge_timer: Timer
-
+var heavy_buff: StatBuff
 
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
@@ -51,16 +51,19 @@ func on_light_attack():
 	animation_manager._on_light_attack()
 	
 func on_heavy_attack_charge():
+	
 	animation_manager._on_charge()
 	
 
 func on_heavy_attack():
-	var heavy_buff: StatBuff = StatBuff.new(Stats.buffable_stats.DAMAGE, heavy_mult, StatBuff.BuffType.MULTIPLY)
-	
-	owner_stats.add_buff(heavy_buff)
-	print (owner_stats.current_damage)
-	attack_manager._generate_hitbox.call_deferred(owner_stats, 0.5, 0.1)
+
+	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult)
 	animation_manager._on_charge_let_go()
+
+	
+
+
+	
 	
 	
 func _physics_process(_delta: float) -> void:
@@ -84,3 +87,6 @@ func _on_animation_player_animation_started(anim_name: StringName) -> void:
 
 func _on_charge_timer_timeout() -> void:
 	pass # Replace with function body.
+
+
+	

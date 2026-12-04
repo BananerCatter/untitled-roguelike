@@ -1,6 +1,7 @@
 class_name AttackManager extends Node
 @export var weapon: HeldWeapon
 @export var heavy_multiplier: float
+var character_stats: Stats
 
 enum ATTACK_TYPE{
 	LIGHT_ATTACK,
@@ -18,12 +19,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damage_buff = 1.0):
-	
-	await  get_tree().create_timer(delay).timeout
+func _generate_hitbox(_character_stats: Stats, duration:float, delay:float, damage_buff:float = 1.0):
+	character_stats = _character_stats
+
 	var hitbox:Hitbox = Hitbox.new (character_stats, duration, weapon.hitbox_shape, weapon.damage, Hitlog.new(), weapon.hitbox_position)
 	weapon.sprite.add_child(hitbox)
-	
+	hitbox.total_damage*=damage_buff
+
 
 
 
