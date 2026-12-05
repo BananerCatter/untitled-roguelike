@@ -98,6 +98,18 @@ tracks/2/keys = {
 "method": &"_on_attack_over"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WeaponTrailHandler:can_update_trail")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1554627, 0.334517, 0.34782508),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
 
 [sub_resource type="Animation" id="Animation_ub7w6"]
 resource_name = "LightAttack1"
