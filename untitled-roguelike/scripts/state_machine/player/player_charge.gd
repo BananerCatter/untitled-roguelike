@@ -1,7 +1,7 @@
 extends State
 var direction: Vector2
 func enter_state():
-
+	print("huh")
 	direction=character.get_input()
 	character.held_item.owner_stats = character.stats
 	character.held_item.on_heavy_attack_charge()
