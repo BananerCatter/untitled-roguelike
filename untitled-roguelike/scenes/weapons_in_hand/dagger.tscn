@@ -430,7 +430,7 @@ hitbox_template = NodePath("PivotPoint/WeaponSprite/Area2D/HitboxTemplate")
 attack_manager = NodePath("AttackManager")
 animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
-heavy_mult = 3.0
+heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]

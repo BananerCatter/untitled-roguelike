@@ -5,6 +5,7 @@ var shape: Shape2D
 var hitlog: Hitlog
 var weapon_damage: float
 var hitbox_position: Vector2
+var total_damage: float
 
 func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog, _position: Vector2 = Vector2.ZERO) -> void:
 	attacker_stats=_attacker_stats
@@ -14,10 +15,11 @@ func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _we
 	hitlog = _hitlog
 	hitbox_position = _position
 
+
 func _ready():
 	monitorable= false
 	area_entered.connect(_on_area_entered)
-
+	total_damage = attacker_stats.current_damage+weapon_damage
 	if hitbox_lifetime > 0.0:
 		var new_timer = Timer.new()
 		add_child(new_timer)
@@ -50,4 +52,4 @@ func _on_area_entered(area: Area2D):
 			hitlog.log_hit(hurbox_owner)
 	
 	
-	area.receive_hit(attacker_stats.current_damage+weapon_damage)
+	area.receive_hit(total_damage)

@@ -12,5 +12,5 @@ enum BuffType{
 
 func _init(_stat : Stats.buffable_stats = Stats.buffable_stats.MAX_HEALTH, _buff_amount: float = 1.0, _buff_type: BuffType = BuffType.MULTIPLY) -> void:
 	stat = _stat
-	buff_amount = buff_amount
-	buff_type = buff_type
+	buff_amount = _buff_amount
+	buff_type = _buff_type
