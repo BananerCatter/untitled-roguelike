@@ -1,7 +1,9 @@
 extends State
 var direction: Vector2
 var hitbox: Hitbox
+
 func enter_state():
+	print("huh")
 	character.lose_stamina(20)
 	direction=character.get_input()
 	character.held_item.owner_stats = character.stats
@@ -11,11 +13,9 @@ func update(delta:float) -> void:
 		
 	if character.held_item.animation_manager:
 		await character.held_item.animation_manager.anim_over
-	change_state.emit("idle")
+	change_state.emit("reset")
 
-func physics_update(delta:float) -> void:
-	character.speed = move_toward(character.speed, 0, character.acceleration*delta)
-	character.velocity = character.get_input()*character.speed
+
 
 		
 		

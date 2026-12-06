@@ -2,6 +2,7 @@ extends State
 var direction: Vector2
 
 func enter_state():
+	
 	character.timer.start()
 	character.can_dash=false
 	character.lose_stamina(20)

@@ -1,10 +1,12 @@
 extends State
 var direction: Vector2
 func enter_state():
-
+	print("huh")
 	direction=character.get_input()
 	character.held_item.owner_stats = character.stats
 	character.held_item.on_heavy_attack_charge()
+	if not character.held_item.charge_over.is_connected:
+		character.held_item.charge_over.connect(_charge_over)
 
 
 func physics_update(delta:float) -> void:
@@ -18,5 +20,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if character.held_item and not character.held_item.animation.is_playing():
 				change_state.emit("heavy_attack")
 				
+func _charge_over() -> void:
+	change_state.emit("heavy_attack")
+
 func exit_state():
 	character.dash_cooldown.start()

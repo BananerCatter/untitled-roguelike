@@ -1,6 +1,6 @@
 class_name HeldWeapon extends Node2D
 signal animation_over
-
+signal charge_over
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -28,6 +28,8 @@ var state_machine: AnimationNodeStateMachinePlayback
 @export var heavy_mult: float
 @export var charge_timer: Timer
 var heavy_buff: StatBuff
+var charge_mult: float = 0
+
 
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
@@ -50,34 +52,22 @@ func on_light_attack():
 	animation_manager._on_light_attack()
 	
 func on_heavy_attack_charge():
-	
+	charge_mult = 0.0
+	charge_timer.start()
 	animation_manager._on_charge()
 	
 
 func on_heavy_attack():
-
-	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult)
+	charge_mult = ((charge_timer.wait_time-charge_timer.time_left))/charge_timer.wait_time
+	charge_timer.stop()
+	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult+charge_mult)
 	animation_manager._on_charge_let_go()
 
-	
-
-
-	
-	
 	
 func _physics_process(_delta: float) -> void:
 		if weapon_trail_handler:
 			weapon_trail_handler.update_trail(trail_spawn_point.global_position)
 		
-
-		
-
-
-
-
-
-
-
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
 	if anim_name in light_attack_animation_array:
@@ -85,7 +75,7 @@ func _on_animation_player_animation_started(anim_name: StringName) -> void:
 
 
 func _on_charge_timer_timeout() -> void:
-	pass # Replace with function body.
+	charge_over.emit()
 
 
 	
