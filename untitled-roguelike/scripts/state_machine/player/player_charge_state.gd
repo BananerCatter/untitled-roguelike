@@ -1,13 +1,14 @@
 extends State
 var direction: Vector2
 func enter_state():
-	print("huh")
 	direction=character.get_input()
 	character.held_item.owner_stats = character.stats
 	character.held_item.on_heavy_attack_charge()
-	if not character.held_item.charge_over.is_connected:
+	if not character.held_item.charge_over.is_connected(_charge_over):
 		character.held_item.charge_over.connect(_charge_over)
-
+	character.hurtbox.enabled= false
+	await get_tree().create_timer(0.5).timeout
+	character.hurtbox.enabled= true
 
 func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed, 0, character.acceleration*delta)
@@ -17,11 +18,11 @@ func physics_update(delta:float) -> void:
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("heavy_attack")  && character.stats.stamina  >0:
-		if character.held_item and not character.held_item.animation.is_playing():
+		if character.held_item and character.can_heavy:
+				character.can_heavy = false
 				change_state.emit("heavy_attack")
 				
 func _charge_over() -> void:
-	change_state.emit("heavy_attack")
-
-func exit_state():
-	character.dash_cooldown.start()
+	character.can_heavy = false
+	if character.held_item and not character.held_item.animation.is_playing():
+			change_state.emit("heavy_attack")

@@ -2,6 +2,7 @@ class_name HotbarIcon extends PanelContainer
 signal item_clicked(item:Item, index:int)
 var displayed_item:Item
 var index: int =0
+var count:int 
 @onready var amount_label: Label = $Label
 @onready var texture_rect: TextureRect = $TextureRect
 
@@ -9,7 +10,7 @@ func display(slot:ItemSlot):
 	if slot.item:	
 		texture_rect.texture = slot.item.icon
 		displayed_item=slot.item
-		var count:int =slot.amount
+		count =slot.amount
 		amount_label.text = str(count)
 		if amount_label.text.to_int() >slot.amount:
 			amount_label.text = str(count)

@@ -4,7 +4,7 @@ class_name StateMachine extends Node
 var current_state: State
 var current_state_name: String
 var state_dict: Dictionary = {}
-
+signal changed_state(state_name: String)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for child_state:State in get_children():
@@ -33,6 +33,7 @@ func _on_change_state(new_state_name: String, reset_state: bool = false) ->void:
 	
 	if current_state:
 		current_state.enter_state()
+		changed_state.emit(current_state_name)
 		
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.

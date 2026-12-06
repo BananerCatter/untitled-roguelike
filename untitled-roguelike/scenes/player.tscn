@@ -14,9 +14,9 @@
 [ext_resource type="Script" uid="uid://citdmimjycefb" path="res://scripts/state_machine/player/player_dash_state.gd" id="8_ur7pv"]
 [ext_resource type="Script" uid="uid://du6gbmxal54yt" path="res://scripts/state_machine/player/player_light_attack.gd" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://capf7a020fngu" path="res://scripts/status_effects/status_handler.gd" id="14_f1ej7"]
-[ext_resource type="Script" uid="uid://dld27gkwkoy7k" path="res://scripts/state_machine/player_no_attack.gd" id="14_qfm1y"]
-[ext_resource type="Script" uid="uid://xx1ecgqxoq76" path="res://scripts/state_machine/player/player_heavy_attack.gd" id="15_qfm1y"]
-[ext_resource type="Script" uid="uid://8h1xdd7eq3g" path="res://scripts/state_machine/player/player_charge.gd" id="16_fulsm"]
+[ext_resource type="Script" uid="uid://dld27gkwkoy7k" path="res://scripts/state_machine/player/player_reset_state.gd" id="14_qfm1y"]
+[ext_resource type="Script" uid="uid://xx1ecgqxoq76" path="res://scripts/state_machine/player/player_heavy_attack_state.gd" id="15_qfm1y"]
+[ext_resource type="Script" uid="uid://8h1xdd7eq3g" path="res://scripts/state_machine/player/player_charge_state.gd" id="16_fulsm"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
 script = ExtResource("2_jej6c")
@@ -162,5 +162,10 @@ script = ExtResource("14_f1ej7")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://capf7a020fngu"
 
+[node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=2108368383]
+one_shot = true
+
 [connection signal="timeout" from="DashTime" to="." method="_on_dash_time_timeout"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
+[connection signal="hit_received" from="Hurtbox" to="." method="_on_hurtbox_hit_received"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

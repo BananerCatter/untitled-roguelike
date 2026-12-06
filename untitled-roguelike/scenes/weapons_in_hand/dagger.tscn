@@ -480,14 +480,14 @@ parameters/conditions/light_attack = false
 parameters/conditions/reset_attack = false
 parameters/LightAttack/blend_position = 0.14598799
 
-[node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon", "charge_timer")]
+[node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon")]
 script = ExtResource("5_g5ps3")
 animation_tree = NodePath("../AnimationTree")
 animation_player = NodePath("../AnimationPlayer")
 weapon = NodePath("..")
-charge_timer = NodePath("../ChargeTimer")
 
 [node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
+one_shot = true
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
