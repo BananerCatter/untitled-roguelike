@@ -31,6 +31,10 @@ var can_dash:bool = true
 var held_item: HeldWeapon
 @export var stamina_timer: Timer 
 @export var debug_status: PackedScene
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var invulnerability_timer: Timer = $InvulnerabilityTimer
+
+
 
 func _ready() -> void:
 	print(inventory)
@@ -156,3 +160,13 @@ func spend_currency(amount: int) -> bool:
 	currency -= amount
 	currency_changed.emit(currency)
 	return true
+
+
+
+func _on_hurtbox_hit_received(_damage: float) -> void:
+	hurtbox.enabled = false
+	invulnerability_timer.start()
+
+
+func _on_invulnerability_timer_timeout() -> void:
+	hurtbox.enabled = true

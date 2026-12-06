@@ -162,5 +162,10 @@ script = ExtResource("14_f1ej7")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://capf7a020fngu"
 
+[node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=2108368383]
+one_shot = true
+
 [connection signal="timeout" from="DashTime" to="." method="_on_dash_time_timeout"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
+[connection signal="hit_received" from="Hurtbox" to="." method="_on_hurtbox_hit_received"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

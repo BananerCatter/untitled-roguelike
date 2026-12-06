@@ -36,16 +36,36 @@ var dash_direction: Vector2
 var player_found: bool =false
 var stop: bool = false
 var can_attack: bool = false
+const COIN_DROP_SCENE = preload("uid://bydp2ju16k206")
+@export var min_money_drops:int 
+@export var max_money_drops:int
 
 func _ready() -> void:
 	stats._init()
 	stats.health_changed.connect(damage_bar._get_value)
-	stats.on_death.connect(queue_free)
+	stats.on_death.connect(on_death)
 	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
 	held_item = item.held_weapon.instantiate()
 	add_child(held_item)
 
+
+func spawn_money() -> void:
+	var coin_count := randi_range(min_money_drops, max_money_drops)
+
+	for i in range(coin_count):
+		var coin = COIN_DROP_SCENE.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position
+
+		var spread_per_drop := randf_range(12.0, 20.0)
+		var spread := spread_per_drop * sqrt(float(min_money_drops))
+		var angle := randf_range(0.0,TAU)
+		var direction := Vector2.RIGHT.rotated(angle)
+		var offset := direction * randf_range(spread * 0.4, spread)
+
+		coin.play_animation(offset)
+		coin.global_position.y += offset.y
 
 func _physics_process(_delta: float) -> void:
 		move_and_slide()
@@ -85,3 +105,8 @@ func _on_attack_range_body_entered(body: Node2D) -> void:
 func _on_attack_range_body_exited(body: Node2D) -> void:
 	if body == player:
 		can_attack = false
+		
+func on_death() ->void:
+	spawn_money()
+	queue_free()
+	
