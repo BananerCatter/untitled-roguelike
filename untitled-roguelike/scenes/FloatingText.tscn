@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wpic6cmm3kcc"]
 
 [ext_resource type="Script" uid="uid://si5uxvgh0mcp" path="res://scenes/floating_text.gd" id="1_iwtc3"]
+[ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="2_fc4js"]
 
 [node name="FloatingText" type="Node2D" unique_id=2054614631]
 script = ExtResource("1_iwtc3")
@@ -15,3 +16,4 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 3
 theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("2_fc4js")

@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="5_34pk3"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="6_6l2ho"]
 [ext_resource type="PackedScene" uid="uid://diucqhfygfnp2" path="res://scenes/pressure_plate.tscn" id="9_oejaf"]
+[ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="10_oejaf"]
+[ext_resource type="Resource" uid="uid://dnopc3ao3cui7" path="res://resources/items/key.tres" id="11_0ds7e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ds7e"]
 texture = ExtResource("2_6l2ho")
@@ -166,7 +168,7 @@ sources/0 = SubResource("TileSetAtlasSource_0ds7e")
 [sub_resource type="Resource" id="Resource_npe2j"]
 script = ExtResource("4_0tbeh")
 node_id = "start"
-dialogue_text = "The chest has a pretty purple glow to it"
+dialogue_text = "The chest has a pretty glow to it."
 next_node_id = "next"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
@@ -174,19 +176,73 @@ metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 script = ExtResource("4_0tbeh")
 node_id = "next"
 dialogue_text = "You wonder what could be inside of it and why it's even here?"
-next_node_id = "last"
+next_node_id = "next 2"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_0tex6"]
 script = ExtResource("4_0tbeh")
-node_id = "last"
+node_id = "next 2"
 dialogue_text = "Such a beautiful chest in such a miserable place..."
+next_node_id = "ask"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_6afbr"]
+script = ExtResource("4_0tbeh")
+node_id = "ask"
+use_item_condition = true
+required_item = ExtResource("11_0ds7e")
+condition_pass_node_id = "key"
+condition_fail_node_id = "keynot"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_nv3up"]
+script = ExtResource("5_34pk3")
+choice_text = "Yes"
+destination_type = 2
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_4rdgs"]
+script = ExtResource("5_34pk3")
+choice_text = "No"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_oejaf"]
+script = ExtResource("4_0tbeh")
+node_id = "key"
+dialogue_text = "You have a [purple]purple[/purple] key.[pause=0.6] Open the chest?"
+choices = Array[ExtResource("5_34pk3")]([SubResource("Resource_nv3up"), SubResource("Resource_4rdgs")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_0ds7e"]
+script = ExtResource("4_0tbeh")
+node_id = "keynot"
+dialogue_text = "You don't have any[purple] purple[/purple] keys."
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_e3gg3"]
 script = ExtResource("6_6l2ho")
 start_node_id = "start"
-nodes = Array[ExtResource("4_0tbeh")]([SubResource("Resource_npe2j"), SubResource("Resource_54hdh"), SubResource("Resource_0tex6")])
+nodes = Array[ExtResource("4_0tbeh")]([SubResource("Resource_npe2j"), SubResource("Resource_54hdh"), SubResource("Resource_0tex6"), SubResource("Resource_6afbr"), SubResource("Resource_oejaf"), SubResource("Resource_0ds7e")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
+
+[sub_resource type="Resource" id="Resource_ggoq5"]
+script = ExtResource("5_34pk3")
+choice_text = "Leave"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_1gp5x"]
+script = ExtResource("4_0tbeh")
+node_id = "chest_opened"
+dialogue_text = "You already opened it. Nothing about the chest interests you anymore."
+choices = Array[ExtResource("5_34pk3")]([SubResource("Resource_ggoq5")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_16hs5"]
+script = ExtResource("6_6l2ho")
+start_node_id = "chest_opened"
+nodes = Array[ExtResource("4_0tbeh")]([SubResource("Resource_1gp5x")])
 metadata/_custom_type_script = "uid://c4mukunk1jmvk"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxf2m"]
@@ -198,7 +254,7 @@ room_width = 11
 room_height = 8
 
 [node name="tilemap" type="TileMapLayer" parent="." unique_id=328808520]
-tile_map_data = PackedByteArray("AAAAAAAAAAAGAAUAAAABAAAAAAAIAAMAAGACAAAAAAAIAAMAAGAEAAAAAAAIAAMAAGAFAAAAAAAIAAMAAGAGAAAAAAAIAAMAAGAHAAAAAAAIAAMAAGAIAAAAAAAIAAMAAGAJAAAAAAAIAAMAAGAKAAAAAAAIAAMAAGALAAAAAAAHAAUAAAALAAEAAAAIAAQAAAALAAMAAAAEAAoAAAALAAUAAAAEAAoAAFALAAYAAAAIAAQAAAALAAcAAAAIAAQAAAALAAgAAAAHAAYAAAAKAAgAAAAIAAUAAFAJAAgAAAAIAAQAAFAHAAgAAAAIAAYAAFAGAAgAAAAIAAMAAFAFAAgAAAAIAAYAAFAEAAgAAAAIAAMAAFADAAgAAAAIAAMAAFACAAgAAAAIAAUAAFABAAgAAAAIAAMAAFAAAAgAAAAGAAYAAAAAAAcAAAAIAAQAADAAAAUAAAAIAAQAADAAAAQAAAAIAAQAADAAAAMAAAAIAAQAADAAAAIAAAAIAAQAADAAAAEAAAAIAAQAADACAAUAAAAFAAEAAAAFAAMAAAAFAAEAAAAIAAYAAAAFAAEAAAAEAAUAAAAIAAEAAAAJAAQAAAAFAAEAAAAEAAcAAAAEAAEAAAAHAAQAAAAEAAEAAGACAAQAAAAEAAEAAFADAAIAAAAEAAEAAAAKAAcAAAAEAAEAAGADAAYAAAADAAEAAAAGAAQAAAADAAEAAAADAAMAAAADAAEAAAAHAAMAAAAGAAgAAAAIAAUAAAADAAEAAAAGAAYAAAADAAEAAAAFAAUAAAADAAEAAAABAAcAAAADAAEAAAADAAQAAAAEAAAAAGAIAAMAAAAEAAAAAFAKAAUAAAAEAAAAAAAHAAcAAAAEAAAAAGAHAAUAAAAEAAAAADAEAAQAAAAEAAAAAFABAAMAAAAEAAAAAAADAAEAAAAEAAcAAAAEAAYAAAAEAAAAAAAIAAQAAAAHAAAAAAAJAAcAAAAJAAIAAAAFAAQAAAAEAAAAAAAEAAMAAAAGAAQAAAACAAcAAAAEAAEAAAAJAAMAAAAEAAAAAAACAAMAAAAJAAAAAGABAAQAAAADAAEAAAABAAUAAAAEAAEAAAAHAAYAAAAHAAQAAAAGAAMAAAAEAAAAAAAFAAYAAAAFAAAAAGADAAUAAAAFAAAAADABAAYAAAAFAAAAAFAFAAcAAAAFAAAAAAADAAcAAAADAAEAAAACAAYAAAADAAEAAAAGAAUAAAADAAEAAAAGAAcAAAADAAEAAAAIAAcAAAADAAEAAAAJAAYAAAADAAEAAAAJAAUAAAADAAEAAAAKAAYAAAADAAEAAAAKAAQAAAADAAEAAAAKAAMAAAADAAEAAAACAAIAAAAFAAAAAAABAAIAAAAFAAAAAGAEAAIAAAADAAEAAAAIAAIAAAADAAEAAAAGAAIAAAAFAAEAAGAFAAIAAAAFAAEAADAHAAIAAAAFAAEAAFAKAAIAAAAEAAEAAGAJAAIAAAAFAAAAAAACAAEAAAABAAcAAAAEAAEAAAADAAcAAAAFAAEAAAABAAcAAAAGAAEAAAACAAcAAAAHAAEAAAADAAcAAAAIAAEAAAAEAAcAAAAKAAEAAAAFAAcAAAAJAAEAAAACAAcAAAABAAEAAAAAAAcAAAADAAAAAAAIAAUAAGALAAIAAAAIAAMAAAAAAAYAAAAIAAMAADAIAAgAAAAIAAMAAFALAAQAAAADAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAUAAAABAAAAAAAIAAMAAGACAAAAAAAIAAMAAGAEAAAAAAAIAAMAAGAFAAAAAAAIAAMAAGAGAAAAAAAIAAMAAGAHAAAAAAAIAAMAAGAIAAAAAAAIAAMAAGAJAAAAAAAIAAMAAGAKAAAAAAAIAAMAAGALAAAAAAAHAAUAAAALAAEAAAAIAAQAAAALAAMAAAAEAAoAAAALAAUAAAAEAAoAAFALAAYAAAAIAAQAAAALAAcAAAAIAAQAAAALAAgAAAAHAAYAAAAKAAgAAAAIAAUAAFAJAAgAAAAIAAQAAFAHAAgAAAAIAAYAAFAGAAgAAAAIAAMAAFAFAAgAAAAIAAYAAFAEAAgAAAAIAAMAAFADAAgAAAAIAAMAAFACAAgAAAAIAAUAAFABAAgAAAAIAAMAAFAAAAgAAAAGAAYAAAAAAAcAAAAIAAQAADAAAAUAAAAIAAQAADAAAAQAAAAIAAQAADAAAAMAAAAIAAQAADAAAAIAAAAIAAQAADAAAAEAAAAIAAQAADACAAUAAAAFAAEAAAAFAAMAAAAFAAEAAAAIAAYAAAAFAAEAAAAEAAUAAAAIAAEAAAAJAAQAAAAFAAEAAAAEAAcAAAAEAAEAAAAHAAQAAAAEAAEAAGACAAQAAAAEAAEAAFADAAIAAAAEAAEAAAAKAAcAAAAEAAEAAGADAAYAAAADAAEAAAAGAAQAAAADAAEAAAADAAMAAAADAAEAAAAHAAMAAAAGAAgAAAAIAAUAAAADAAEAAAAGAAYAAAADAAEAAAAFAAUAAAADAAEAAAABAAcAAAADAAEAAAADAAQAAAAEAAAAAGAIAAMAAAAEAAAAAFAKAAUAAAAEAAAAAAAHAAcAAAAEAAAAAGAHAAUAAAAEAAAAADAEAAQAAAAEAAAAAFABAAMAAAAEAAAAAAADAAEAAAAEAAcAAAAEAAYAAAAEAAAAAAAIAAQAAAAHAAAAAAAJAAcAAAAJAAIAAAAFAAQAAAAEAAAAAAAEAAMAAAAGAAQAAAACAAcAAAAEAAEAAAAJAAMAAAAEAAAAAAACAAMAAAAJAAAAAGABAAQAAAADAAEAAAABAAUAAAAEAAEAAAAHAAYAAAAFAAEAAAAGAAMAAAAEAAAAAAAFAAYAAAAFAAAAAGADAAUAAAAFAAAAADABAAYAAAAFAAAAAFAFAAcAAAAFAAAAAAADAAcAAAADAAEAAAACAAYAAAADAAEAAAAGAAUAAAADAAEAAAAGAAcAAAADAAEAAAAIAAcAAAADAAEAAAAJAAYAAAADAAEAAAAJAAUAAAADAAEAAAAKAAYAAAADAAEAAAAKAAQAAAADAAEAAAAKAAMAAAADAAEAAAACAAIAAAAFAAAAAAABAAIAAAAFAAAAAGAEAAIAAAADAAEAAAAIAAIAAAADAAEAAAAGAAIAAAAFAAEAAGAFAAIAAAAFAAEAADAHAAIAAAAFAAEAAFAKAAIAAAAEAAEAAGAJAAIAAAAFAAAAAAACAAEAAAABAAcAAAAEAAEAAAADAAcAAAAFAAEAAAABAAcAAAAGAAEAAAACAAcAAAAHAAEAAAADAAcAAAAIAAEAAAAEAAcAAAAKAAEAAAAFAAcAAAAJAAEAAAACAAcAAAABAAEAAAAAAAcAAAADAAAAAAAIAAUAAGALAAIAAAAIAAMAAAAAAAYAAAAIAAMAADAIAAgAAAAIAAMAAFALAAQAAAADAAEAAAA=")
 tile_set = SubResource("TileSet_o086m")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
@@ -209,6 +265,8 @@ script = ExtResource("3_o086m")
 interaction_type = 1
 character_name = "Chest"
 default_conversation = SubResource("Resource_e3gg3")
+quest_completed_conversation = SubResource("Resource_16hs5")
+key_item = ExtResource("11_0ds7e")
 min_money_drops = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChestInteractable" unique_id=16413925]
@@ -222,3 +280,7 @@ position = Vector2(69, 207)
 
 [node name="PressurePlate" parent="." unique_id=825021059 instance=ExtResource("9_oejaf")]
 position = Vector2(240, 112)
+
+[node name="KeyPickup" parent="." unique_id=1457663686 instance=ExtResource("10_oejaf")]
+position = Vector2(208, 176)
+item = ExtResource("11_0ds7e")

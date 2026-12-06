@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://be0rdn0ddopxy"]
 
 [ext_resource type="Script" uid="uid://bx1i5ryg0wuov" path="res://scripts/dialogue_box.gd" id="1_2c88n"]
+[ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="2_ggoq5"]
 
 [node name="DialogueBox" type="Control" unique_id=1808179620]
 layout_mode = 3
@@ -31,6 +32,8 @@ offset_left = 25.0
 offset_top = 15.0
 offset_right = 325.0
 offset_bottom = 45.0
+theme_override_fonts/font = ExtResource("2_ggoq5")
+theme_override_font_sizes/font_size = 30
 
 [node name="DialogueText" type="RichTextLabel" parent="Background" unique_id=1369837699]
 layout_mode = 0
@@ -38,23 +41,38 @@ offset_left = 25.0
 offset_top = 50.0
 offset_right = 1815.0
 offset_bottom = 115.0
-theme_override_font_sizes/normal_font_size = 18
+theme_override_fonts/normal_font = ExtResource("2_ggoq5")
+theme_override_fonts/bold_font = ExtResource("2_ggoq5")
+theme_override_fonts/bold_italics_font = ExtResource("2_ggoq5")
+theme_override_fonts/italics_font = ExtResource("2_ggoq5")
+theme_override_fonts/mono_font = ExtResource("2_ggoq5")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 34
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 24
 
 [node name="ContinueLabel" type="Label" parent="Background" unique_id=1740928627]
 layout_mode = 0
-offset_left = 1650.0
+offset_left = 1640.0
 offset_top = 125.0
-offset_right = 1800.0
+offset_right = 1824.0
 offset_bottom = 150.0
+theme_override_fonts/font = ExtResource("2_ggoq5")
+theme_override_font_sizes/font_size = 26
 text = "Press \"F\" to Continue"
 
 [node name="ChoicesContainer" type="VBoxContainer" parent="Background" unique_id=720727049]
-visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1575.0
+offset_top = -279.0
+offset_right = -95.0
+offset_bottom = -167.785
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 8
+alignment = 2

@@ -4,6 +4,7 @@ extends Resource
 enum DestinationType {
 	NODE,
 	CHANGE_STATE,
+	INTERACT,
 	END
 }
 

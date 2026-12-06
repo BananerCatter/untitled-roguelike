@@ -6,11 +6,15 @@ extends CanvasLayer
 @onready var label: Label = $Label
 @onready var currency_label: Label = $CurrencyLabel
 
+var displayed_currency: float = 0.0
+var currency_tween: Tween
+
 func init_player(current_player:Player) -> void:
 	player = current_player
 	player.inventory.update_inventory.connect(_on_update_inventory)
 	player.status_handler.update.connect(status_effects._update_icons)
 	player.currency_changed.connect(_on_currency_changed)
+	displayed_currency = player.currency
 	_on_currency_changed(player.currency)
 
 func _on_hp_changed(hp_value:float, max_hp_value:float) -> void:
@@ -32,4 +36,21 @@ func _process(_delta: float) -> void:
 	label.text = ("current damage: " +  str(player.stats.current_damage))
 
 func _on_currency_changed(amount: int) -> void:
-	currency_label.text = "Coins: " + str(amount)
+	if currency_tween and currency_tween.is_running():
+		currency_tween.kill()
+
+	var difference := absf(float(amount) - displayed_currency)
+	var duration := clampf(difference * 0.035, 0.25, 0.8)
+
+	currency_tween = create_tween()
+
+	currency_tween.tween_method(
+		_update_currency_display,
+		displayed_currency,
+		float(amount),
+		duration
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func _update_currency_display(value: float) -> void:
+	displayed_currency = value
+	currency_label.text = "Coins: " + str(roundi(value))

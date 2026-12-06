@@ -9,6 +9,7 @@ script = ExtResource("1_cdweq")
 node_id = "Greeting"
 dialogue_text = "Hello, traveler!"
 next_node_id = "Question"
+typing_speed = 15.0
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_s8mx8"]
@@ -27,7 +28,7 @@ metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 [sub_resource type="Resource" id="Resource_6qwmq"]
 script = ExtResource("2_8ev0s")
 choice_text = "I don't want to talk anymore"
-destination_type = 2
+destination_type = 3
 metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 
 [sub_resource type="Resource" id="Resource_xyn1i"]
@@ -48,12 +49,13 @@ metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 script = ExtResource("1_cdweq")
 node_id = "Work"
 dialogue_text = "Actually, I have a favor to ask of you."
+typing_speed = 15.0
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_6xvi5"]
 script = ExtResource("1_cdweq")
 node_id = "Village_followup"
-dialogue_text = "Unfortunately, things have become rather dififcult lately."
+dialogue_text = "Unfortunately,[pause=0.5] things have become [gold]rather dififcult[/gold] lately."
 next_node_id = "Question"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 

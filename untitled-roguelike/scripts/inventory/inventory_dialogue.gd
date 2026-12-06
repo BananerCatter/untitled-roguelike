@@ -11,8 +11,6 @@ var selected_item:Item
 @onready var grid_container: GridContainer = %GridContainer
 var player_inventory: Inventory
 	
-	
-	
 func _init_inventory(size:int) ->void :
 	if !initialized:
 		for child:HotbarIcon in grid_container.get_children():

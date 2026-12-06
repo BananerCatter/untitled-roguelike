@@ -24,8 +24,13 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if dialogue_open:
+		if dialogue_box.is_typing:
+			dialogue_box.finish_typing()
+			return
+
 		if not waiting_for_choice:
 			advance_dialogue()
+
 		return
 
 	if current_interactable == null:
@@ -80,40 +85,93 @@ func find_node(node_id: String) -> DialogueNode:
 	return null
 
 func go_to_node(node_id: String) -> void:
-	var found_node := find_node(node_id)
-	
-	if found_node == null:
-		push_warning("DIalogue node not found: "+ node_id)
-		close_dialogue()
-		return
-	
+	var visited_node_ids: Array[String] = []
+	var found_node: DialogueNode = null
+
+	while true:
+		found_node = find_node(node_id)
+
+		if found_node == null:
+			push_warning("Dialogue node not found: " + node_id)
+			close_dialogue()
+			return
+
+		if not found_node.use_item_condition:
+			break
+
+		if not is_instance_valid(active_interactable):
+			close_dialogue()
+			return
+
+		if not is_instance_valid(active_interactable.player):
+			push_warning("Player is unavailable for inventory condition.")
+			close_dialogue()
+			return
+
+		if found_node.required_item == null:
+			push_warning("Dialogue node has an item condition but no required item assigned: " + node_id)
+			close_dialogue()
+			return
+
+		if visited_node_ids.has(node_id):
+			push_warning("Circular conditional dialogue routing detected: " + node_id)
+			close_dialogue()
+			return
+
+		visited_node_ids.append(node_id)
+
+		var has_item := active_interactable.player.inventory.has_item(found_node.required_item)
+
+		if found_node.invert_item_condition:
+			has_item = not has_item
+
+		if has_item:
+			node_id = found_node.condition_pass_node_id
+		else:
+			node_id = found_node.condition_fail_node_id
+
+		if node_id.is_empty():
+			push_warning("Conditional dialogue node has no destination assigned.")
+			close_dialogue()
+			return
+
 	current_node = found_node
 	waiting_for_choice = false
-	
 	display_current_node()
 
 func display_current_node() -> void:
 	if current_node == null or not is_instance_valid(active_interactable):
 		close_dialogue()
 		return
-	
+
+	var displayed_node := current_node
+
 	dialogue_box.display_dialogue(
 		active_interactable.character_name,
-		current_node.dialogue_text
+		current_node.dialogue_text,
+		current_node.typing_speed
 	)
-	
+
 	if current_node.choices.is_empty():
 		return
-	
+
 	var choice_labels: Array[String] = []
+
 	for choice in current_node.choices:
 		if choice != null:
 			choice_labels.append(choice.choice_text)
-	
+
 	if choice_labels.is_empty():
 		return
-	
+
 	waiting_for_choice = true
+
+	if dialogue_box.is_typing:
+		await dialogue_box.typing_completed
+
+	if current_node != displayed_node or not dialogue_open:
+		return
+
 	dialogue_box.display_choices(choice_labels)
 
 func advance_dialogue() -> void:
@@ -129,15 +187,12 @@ func advance_dialogue() -> void:
 func _on_choice_selected(index: int) -> void:
 	if not waiting_for_choice:
 		return
-
 	if current_node == null:
 		return
-
 	if index < 0 or index >= current_node.choices.size():
 		return
 
 	var selected_choice: DialogueChoice = current_node.choices[index]
-
 	if selected_choice == null:
 		return
 
@@ -152,6 +207,13 @@ func _on_choice_selected(index: int) -> void:
 
 		DialogueChoice.DestinationType.CHANGE_STATE:
 			change_dialogue_state(selected_choice)
+
+		DialogueChoice.DestinationType.INTERACT:
+			if is_instance_valid(active_interactable):
+				if active_interactable.player != null:
+					active_interactable.interact(active_interactable.player)
+					active_interactable.set_dialogue_state(Interactable.DialogueState.QUEST_COMPLETED)
+			close_dialogue()
 
 		DialogueChoice.DestinationType.END:
 			close_dialogue()
@@ -186,16 +248,11 @@ func close_dialogue() -> void:
 	var interactable := active_interactable
 
 	if is_instance_valid(interactable):
-		if interactable.interaction_type == Interactable.InteractionType.OBJECT:
-			if interactable.player != null:
-				interactable.interact(interactable.player)
-
 		if interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
 			interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
 
 	dialogue_open = false
 	waiting_for_choice = false
-
 	current_conversation = null
 	current_node = null
 	active_interactable = null
