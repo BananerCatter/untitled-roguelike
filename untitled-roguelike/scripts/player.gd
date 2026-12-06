@@ -1,4 +1,3 @@
-
 class_name Player extends CharacterBody2D
 
 
@@ -6,6 +5,8 @@ signal hp_changed(hp_value: float)
 signal stamina_changed(stamina_value:float)
 signal update_inventory
 signal open_chest
+signal currency_changed(amount: int)
+var currency: int = 0
 
 @export var stats: Stats
 @export var inventory:Inventory
@@ -31,8 +32,6 @@ var held_item: HeldWeapon
 @export var stamina_timer: Timer 
 @export var debug_status: PackedScene
 
-
-
 func _ready() -> void:
 	print(inventory)
 	max_hp=stats.current_max_health
@@ -49,17 +48,12 @@ func _ready() -> void:
 	await (get_tree().physics_frame)
 	stats._add_status_effect.emit(debug_status.instantiate())
 
-	
-
-
 func take_damage(damage:int) -> void:
 	stats.take_damage(damage)
 	
 	
 func heal(damage:int) -> void:
 	stats.take_damage(-damage)
-
-
 
 func _input(event: InputEvent) -> void:
 #Debug lines to test out the hp ui, remember to remove these lines and change the key actions for "1" and "2" once we have some real enemies !!!
@@ -71,19 +65,12 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_released("interact"):
 			open_chest.emit(inventory)
 			
-
-
-
-
-
-
 func get_input() -> Vector2:
 	var direction = Input.get_vector("left", "right", "up", "down")
 	if direction!= Vector2.ZERO:
 		facing_direction = direction
 	return direction
-	
-	
+
 func on_item_picked_up(item: Item):
 	inventory.add_item(item)
 	
@@ -108,8 +95,6 @@ func _on_item_selected(item:Item):
 			add_child(held_item)
 			inventory.remove_item(item)
 			update_inventory.emit()
-			
-	
 
 func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
 	if inventory.has_item(key_item):
@@ -125,20 +110,15 @@ func weapon_orbit_mouse(delta:float):
 		if direction.length() >8:
 			held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
 
-
 func _physics_process(delta: float) -> void:
 	
 	if(stats.health<=0):
 		SignalBus.game_over.emit()
-	
 
 	if DialogueManager.dialogue_open:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
-
-
-
 
 	if stats.stamina_cooldown_over && stats.stamina <= stats.current_stamina:
 		stats.recover_stamina(delta)
@@ -152,7 +132,6 @@ func _physics_process(delta: float) -> void:
 		weapon_orbit_mouse(delta)
 	move_and_slide()
 
-
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
 
@@ -161,3 +140,19 @@ func _start_stamina_timer() -> void:
 	stamina_timer.start()
 	await stamina_timer.timeout
 	stats.stamina_cooldown_over = true
+	
+func add_currency(amount: int) -> void:
+	if amount <= 0:
+		return
+
+	currency += amount
+	currency_changed.emit(currency)
+	print("Currency: ", currency)
+
+func spend_currency(amount: int) -> bool:
+	if amount <= 0 or currency < amount:
+		return false
+
+	currency -= amount
+	currency_changed.emit(currency)
+	return true

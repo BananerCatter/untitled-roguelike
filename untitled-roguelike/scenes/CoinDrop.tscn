@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bydp2ju16k206"]
+
+[ext_resource type="Script" uid="uid://bge5dmafc4ejx" path="res://scenes/money.gd" id="1_1toaf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xxf2m"]
+radius = 12.0
+
+[node name="CoinDrop" type="Node2D" unique_id=1645072453]
+script = ExtResource("1_1toaf")
+sprite_0_min = 15
+sprite_0_max = 30
+sprite_1_min = 25
+sprite_1_max = 35
+sprite_2_min = 45
+sprite_2_max = 60
+sprite_3_min = 35
+sprite_3_max = 50
+sprite_4_min = 9
+sprite_4_max = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=543327335]
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1420938021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1042595709]
+shape = SubResource("CircleShape2D_xxf2m")

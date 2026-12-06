@@ -166,6 +166,7 @@ sources/0 = SubResource("TileSetAtlasSource_bxlfd")
 
 [node name="DungeonTest" type="Node2D" unique_id=1570567108]
 script = ExtResource("1_bxlfd")
+end_cell = Vector2i(7, 8)
 
 [node name="GeneratedHallways" type="TileMapLayer" parent="." unique_id=1692071806]
 tile_set = SubResource("TileSet_wu2nr")

@@ -183,9 +183,15 @@ func change_dialogue_state(choice: DialogueChoice) -> void:
 	go_to_node(destination_id)
 
 func close_dialogue() -> void:
-	if is_instance_valid(active_interactable):
-		if active_interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
-			active_interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
+	var interactable := active_interactable
+
+	if is_instance_valid(interactable):
+		if interactable.interaction_type == Interactable.InteractionType.OBJECT:
+			if interactable.player != null:
+				interactable.interact(interactable.player)
+
+		if interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
+			interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
 
 	dialogue_open = false
 	waiting_for_choice = false

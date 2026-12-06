@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://wpic6cmm3kcc"]
+
+[ext_resource type="Script" uid="uid://si5uxvgh0mcp" path="res://scenes/floating_text.gd" id="1_iwtc3"]
+
+[node name="FloatingText" type="Node2D" unique_id=2054614631]
+script = ExtResource("1_iwtc3")
+
+[node name="Label" type="Label" parent="." unique_id=216493333]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0.8980392, 0.5411765, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.15686275, 0.078431375, 1)
+theme_override_colors/font_outline_color = Color(0.4392157, 0.27058825, 0.12156863, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 3

@@ -1,6 +1,8 @@
 class_name Interactable
 extends Area2D
 
+const COIN_DROP_SCENE = preload("res://scenes/CoinDrop.tscn")
+
 enum InteractionType{
 	NPC,
 	OBJECT
@@ -38,6 +40,9 @@ var player: Player = null
 
 var object_opened: bool = false
 
+@export_group("Money Drop")
+@export_range(1, 10) var min_money_drops: int = 2
+@export_range(1, 10) var max_money_drops: int = 3
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
@@ -99,4 +104,22 @@ func interact(interacting_player: Player) -> void:
 
 	interacting_player.get_items_from_chest(loot_table, key_item)
 	object_opened = true
+	spawn_chest_money()
 	print("Chest opened!")
+
+func spawn_chest_money() -> void:
+	var coin_count := randi_range(min_money_drops, max_money_drops)
+
+	for i in range(coin_count):
+		var coin = COIN_DROP_SCENE.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position
+
+		var spread_per_drop := randf_range(12.0, 20.0)
+		var spread := spread_per_drop * sqrt(float(min_money_drops))
+		var angle := randf_range(0.0,TAU)
+		var direction := Vector2.RIGHT.rotated(angle)
+		var offset := direction * randf_range(spread * 0.4, spread)
+
+		coin.play_animation(offset)
+		coin.global_position.y += offset.y

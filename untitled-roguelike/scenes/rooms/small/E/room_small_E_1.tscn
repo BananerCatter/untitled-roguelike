@@ -209,6 +209,7 @@ script = ExtResource("3_o086m")
 interaction_type = 1
 character_name = "Chest"
 default_conversation = SubResource("Resource_e3gg3")
+min_money_drops = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChestInteractable" unique_id=16413925]
 shape = SubResource("CircleShape2D_xxf2m")
