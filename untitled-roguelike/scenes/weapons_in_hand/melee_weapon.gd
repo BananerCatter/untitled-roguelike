@@ -1,4 +1,4 @@
-class_name HeldWeapon extends Node2D
+class_name HeldWeapon extends HeldItem
 signal animation_over
 signal charge_over
 

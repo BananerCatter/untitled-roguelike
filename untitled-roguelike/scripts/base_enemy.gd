@@ -27,9 +27,13 @@ var can_dash:bool = true
 
 @export var enter_area: Area2D
 @export var exit_area: Area2D
-
+enum CHASE_TYPE{
+	FOLLOW,
+	PREDICT,
+	AVOID,
+}
 @onready var damage_bar: ProgressBar = %EnemyInfo/ProgressBar
-
+@export var chase_type: CHASE_TYPE = CHASE_TYPE.FOLLOW
 
 var direction: Vector2
 var dash_direction: Vector2

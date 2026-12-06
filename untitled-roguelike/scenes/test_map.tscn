@@ -82,6 +82,7 @@ navigation_polygon = SubResource("NavigationPolygon_6gsqv")
 top_level = true
 position = Vector2(852.4016, 423.20743)
 stats = SubResource("Resource_pw728")
+chase_type = 1
 
 [node name="BaseEnemy2" parent="." unique_id=127901477 instance=ExtResource("2_6gsqv")]
 top_level = true

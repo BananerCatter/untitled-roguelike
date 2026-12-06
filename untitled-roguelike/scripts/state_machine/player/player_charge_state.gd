@@ -6,7 +6,9 @@ func enter_state():
 	character.held_item.on_heavy_attack_charge()
 	if not character.held_item.charge_over.is_connected(_charge_over):
 		character.held_item.charge_over.connect(_charge_over)
-
+	character.hurtbox.enabled= false
+	await get_tree().create_timer(0.5).timeout
+	character.hurtbox.enabled= true
 
 func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed, 0, character.acceleration*delta)

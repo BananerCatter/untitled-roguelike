@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="8_rffmh"]
 [ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="9_rffmh"]
 [ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
+[ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="12_2rhgx"]
 [ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
 [ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
@@ -212,6 +213,10 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 [node name="HEAVY_ATTACK" type="Node" parent="AttackStateMachine" unique_id=1403951465 node_paths=PackedStringArray("character")]
 script = ExtResource("14_ojwow")
 character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="State" type="Node" parent="." unique_id=636926636]
+script = ExtResource("12_2rhgx")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]

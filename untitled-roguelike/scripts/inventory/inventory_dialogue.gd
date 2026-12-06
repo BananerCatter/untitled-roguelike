@@ -61,6 +61,7 @@ func on_slot_clicked(item:Item, icon_index:int):
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("use_item"):
-		item_selected.emit(selected_item)
+		if hotbar_icons[currently_selected].count:
+			item_selected.emit(selected_item)
 	
 		

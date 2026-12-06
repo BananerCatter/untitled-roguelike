@@ -83,23 +83,24 @@ func on_item_picked_up(item: Item):
 func _on_item_selected(item:Item):
 	if item:
 		if item.item_type== Item.TYPE.consumable_item:
-			stats.use_consumable(item._on_use())
-			inventory.remove_item(item)
-			update_inventory.emit()
+			if inventory.has_item(item):
+				stats.use_consumable(item._on_use())
+				inventory.remove_item(item)
+				update_inventory.emit()
 			
 		if item.item_type == Item.TYPE.weapon_item:
-			if held_item:
-				inventory.add_item(held_item.item_from)
+			if held_item && inventory.has_item(item):
 				inventory.remove_item(item)
+				inventory.add_item(held_item.item_from)
 				update_inventory.emit()
 				held_item.queue_free()
 
-				
-			held_item = item.held_weapon.instantiate()
-			held_item.item_from = item
-			add_child(held_item)
-			inventory.remove_item(item)
-			update_inventory.emit()
+			if inventory.has_item(item):	
+				held_item = item.held_weapon.instantiate()
+				held_item.item_from = item
+				add_child(held_item)
+				inventory.remove_item(item)
+				update_inventory.emit()
 
 func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
 	if inventory.has_item(key_item):

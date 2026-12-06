@@ -22,7 +22,8 @@ func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed, character.max_speed, character.acceleration*delta)
 	clamp(character.speed, 0, character.max_speed)
 	character.direction=(current_agent_pos.direction_to(next_path_pos)).normalized()
-	
+	if (character.player.global_position-character.global_position).length() < 30.0:
+		change_state.emit("idle")
 	character.velocity=character.speed*character.direction
 
 	#if character.can_dash && character.dash_cooldown.is_stopped():
@@ -35,8 +36,11 @@ func physics_update(delta:float) -> void:
 
 		
 func _on_nav_recalc_timer_timeout() -> void:
-	set_target_position(character.player.global_position)
-	
+	match character.chase_type:
+		character.CHASE_TYPE.FOLLOW:
+			set_target_position(character.player.global_position)
+		character.CHASE_TYPE.PREDICT:
+			set_target_position(character.player.global_position+character.velocity.normalized()*80)
 	
 func actor_setup() ->void:
 	await get_tree().physics_frame

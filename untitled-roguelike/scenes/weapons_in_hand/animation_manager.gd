@@ -1,6 +1,6 @@
 extends Node
 
-signal send_charged_attack(buff_amout:float)
+
 signal anim_over
 @export var animation_tree: AnimationTree
 @export var animation_player: AnimationPlayer

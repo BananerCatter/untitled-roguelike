@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://bhcxrioq1v16e"]
+
+[ext_resource type="Script" uid="uid://dedkmj4o7fesk" path="res://scenes/weapons_in_hand/bow.gd" id="1_5c67r"]
+[ext_resource type="Texture2D" uid="uid://par27wmqdjf4" path="res://assets/img/animation/bow.png" id="2_poyfq"]
+[ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_vk60v"]
+[ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_3b1y2"]
+[ext_resource type="Script" uid="uid://b4v4rnqlao4di" path="res://scenes/weapons_in_hand/bow_animation_manager.gd" id="5_poyfq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
+radius = 4.0
+height = 24.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x53es"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk60v"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b1y2"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poyfq"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic7gr"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itsgh"]
+atlas = ExtResource("2_poyfq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b013q"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x53es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk60v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b1y2")
+}],
+"loop": 1,
+"name": &"pull",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poyfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic7gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itsgh")
+}],
+"loop": 1,
+"name": &"release",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_itsgh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PivotPoint/WeaponSprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pull"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PivotPoint/WeaponSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_63bi6"]
+resource_name = "pull"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("PivotPoint:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.181661564992912]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PivotPoint:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-6, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PivotPoint/WeaponSprite:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pull"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PivotPoint/WeaponSprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.23852763),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_5c67r"]
+resource_name = "release"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PivotPoint/WeaponSprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"release"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PivotPoint/WeaponSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24736802),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g5ps3"]
+_data = {
+&"RESET": SubResource("Animation_itsgh"),
+&"pull": SubResource("Animation_63bi6"),
+&"release": SubResource("Animation_5c67r")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63bi6"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_poyfq"]
+animation = &"pull"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x53es"]
+animation = &"release"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ufb4k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vk60v"]
+advance_mode = 2
+advance_condition = &"pull"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3b1y2"]
+advance_mode = 2
+advance_condition = &"release"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ic7gr"]
+advance_mode = 2
+advance_condition = &"reset"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
+resource_local_to_scene = true
+states/End/position = Vector2(892, 144.37038)
+states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
+states/RESET/position = Vector2(15.333332, 190.65982)
+states/Start/position = Vector2(-156.66669, 183.09009)
+states/pull/node = SubResource("AnimationNodeAnimation_poyfq")
+states/pull/position = Vector2(214.3333, 261.99542)
+states/release/node = SubResource("AnimationNodeAnimation_x53es")
+states/release/position = Vector2(299, 168)
+transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "pull", SubResource("AnimationNodeStateMachineTransition_vk60v"), "pull", "release", SubResource("AnimationNodeStateMachineTransition_3b1y2"), "release", "RESET", SubResource("AnimationNodeStateMachineTransition_ic7gr")]
+graph_offset = Vector2(-423, 120)
+
+[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+script = ExtResource("1_5c67r")
+pivot_point = NodePath("PivotPoint")
+hitbox_shape = SubResource("CapsuleShape2D_b013q")
+animation = NodePath("AnimationPlayer")
+sprite = NodePath("")
+rotation_speed = 30
+damage = 10
+weapon_trail_handler = NodePath("WeaponTrailHandler")
+attack_manager = NodePath("AttackManager")
+animation_tree = NodePath("AnimationTree")
+animation_manager = NodePath("AnimationManager")
+heavy_mult = 1.5
+charge_timer = NodePath("ChargeTimer")
+
+[node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
+gizmo_extents = 15.8
+
+[node name="WeaponSprite" type="AnimatedSprite2D" parent="PivotPoint" unique_id=1999952700]
+position = Vector2(16, 0)
+rotation = 0.7853982
+sprite_frames = SubResource("SpriteFrames_b013q")
+animation = &"pull"
+
+[node name="WeaponTrailHandler" parent="." unique_id=151786550 instance=ExtResource("3_vk60v")]
+max_trail_size = 300
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=156080567]
+libraries/ = SubResource("AnimationLibrary_g5ps3")
+
+[node name="AttackManager" type="Node" parent="." unique_id=51463535 node_paths=PackedStringArray("weapon")]
+script = ExtResource("4_3b1y2")
+weapon = NodePath("..")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=798000752]
+tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/pull = false
+parameters/conditions/release = false
+parameters/conditions/reset = false
+
+[node name="AnimationManager" type="Node" parent="." unique_id=1852769980]
+script = ExtResource("5_poyfq")
+
+[node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
+one_shot = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
+[connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]
