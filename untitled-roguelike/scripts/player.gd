@@ -33,10 +33,11 @@ var held_item: HeldWeapon
 @export var debug_status: PackedScene
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var invulnerability_timer: Timer = $InvulnerabilityTimer
-
+var can_heavy:bool
 
 
 func _ready() -> void:
+	can_heavy = true
 	print(inventory)
 	max_hp=stats.current_max_health
 	@warning_ignore("integer_division")

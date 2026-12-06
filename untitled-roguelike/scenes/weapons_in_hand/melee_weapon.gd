@@ -59,7 +59,13 @@ func on_heavy_attack_charge():
 
 func on_heavy_attack():
 	charge_mult = ((charge_timer.wait_time-charge_timer.time_left))/charge_timer.wait_time
-	charge_timer.stop()
+	if charge_mult < 0.15:
+		charge_mult = 0
+
+	charge_timer.timeout.emit()
+	if not charge_timer.is_stopped():
+		charge_timer.stop()
+
 	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult+charge_mult)
 	animation_manager._on_charge_let_go()
 

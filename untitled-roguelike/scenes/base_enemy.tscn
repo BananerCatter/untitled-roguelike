@@ -7,10 +7,13 @@
 [ext_resource type="Script" uid="uid://c2qaivfsi7ncn" path="res://scripts/hurtbox.gd" id="5_64ljx"]
 [ext_resource type="PackedScene" uid="uid://dh6nb4tly5ld2" path="res://scenes/enemy_info_control.tscn" id="5_rfapk"]
 [ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="6_j4o54"]
-[ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle.gd" id="7_rffmh"]
-[ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving.gd" id="8_rffmh"]
-[ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash.gd" id="9_rffmh"]
-[ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack.gd" id="10_hf87f"]
+[ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle_state.gd" id="7_rffmh"]
+[ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="8_rffmh"]
+[ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="9_rffmh"]
+[ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
+[ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
+[ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
+[ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -101,8 +104,8 @@ max_stamina = 100.0
 stamina_recovery = 24.0
 enter_area = NodePath("EnterArea")
 exit_area = NodePath("ExitArea")
-min_money_drops = 40
-max_money_drops = 50
+min_money_drops = 4
+max_money_drops = 6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329525684]
 sprite_frames = SubResource("SpriteFrames_t1as8")
@@ -154,31 +157,26 @@ metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
 shape = SubResource("CircleShape2D_vlovk")
 debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
 
-[node name="StateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
+[node name="MovementStateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("6_j4o54")
 initial_state = NodePath("IDLE")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://dvvx7oyset3k2"
 
-[node name="IDLE" type="Node" parent="StateMachine" unique_id=846488222 node_paths=PackedStringArray("character")]
+[node name="IDLE" type="Node" parent="MovementStateMachine" unique_id=846488222 node_paths=PackedStringArray("character")]
 script = ExtResource("7_rffmh")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="MOVING" type="Node" parent="StateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
+[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
 script = ExtResource("8_rffmh")
 navigation_agent = NodePath("../../NavigationAgent2D")
 nav_recalc_timer = NodePath("../../NavigationRecalcTimer")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="DASH" type="Node" parent="StateMachine" unique_id=808611559 node_paths=PackedStringArray("character")]
+[node name="DASH" type="Node" parent="MovementStateMachine" unique_id=808611559 node_paths=PackedStringArray("character")]
 script = ExtResource("9_rffmh")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="LIGHT_ATTACK" type="Node" parent="StateMachine" unique_id=259491695 node_paths=PackedStringArray("character")]
-script = ExtResource("10_hf87f")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
@@ -190,9 +188,37 @@ debug_path_custom_color = Color(1, 0, 1, 1)
 wait_time = 0.1
 autostart = true
 
+[node name="AttackStateMachine" type="Node" parent="." unique_id=936049845 node_paths=PackedStringArray("initial_state", "character")]
+script = ExtResource("6_j4o54")
+initial_state = NodePath("RESET")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://dvvx7oyset3k2"
+
+[node name="LIGHT_ATTACK" type="Node" parent="AttackStateMachine" unique_id=259491695 node_paths=PackedStringArray("character")]
+script = ExtResource("10_hf87f")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="CHARGE" type="Node" parent="AttackStateMachine" unique_id=614042156 node_paths=PackedStringArray("character")]
+script = ExtResource("12_ojwow")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="RESET" type="Node" parent="AttackStateMachine" unique_id=192391140 node_paths=PackedStringArray("character")]
+script = ExtResource("13_tnr33")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="HEAVY_ATTACK" type="Node" parent="AttackStateMachine" unique_id=1403951465 node_paths=PackedStringArray("character")]
+script = ExtResource("14_ojwow")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
+[connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
+[connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]

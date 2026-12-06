@@ -32,8 +32,7 @@ func physics_update(delta:float) -> void:
 		character.speed=0
 	if not character.player_found:
 		change_state.emit("idle")
-	if character.can_attack  && character.dash_cooldown.is_stopped(): 
-		change_state.emit("light_attack")
+
 		
 func _on_nav_recalc_timer_timeout() -> void:
 	set_target_position(character.player.global_position)

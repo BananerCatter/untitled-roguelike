@@ -39,6 +39,8 @@ var can_attack: bool = false
 const COIN_DROP_SCENE = preload("uid://bydp2ju16k206")
 @export var min_money_drops:int 
 @export var max_money_drops:int
+var current_movement_state: String
+var current_attack_state: String
 
 func _ready() -> void:
 	stats._init()
@@ -48,14 +50,14 @@ func _ready() -> void:
 	#add to state machine when done
 	held_item = item.held_weapon.instantiate()
 	add_child(held_item)
-
+	
 
 func spawn_money() -> void:
 	var coin_count := randi_range(min_money_drops, max_money_drops)
 
 	for i in range(coin_count):
 		var coin = COIN_DROP_SCENE.instantiate()
-		get_tree().current_scene.add_child(coin)
+		get_tree().current_scene.add_child.call_deferred(coin)
 		coin.global_position = global_position
 
 		var spread_per_drop := randf_range(12.0, 20.0)
@@ -110,3 +112,11 @@ func on_death() ->void:
 	spawn_money()
 	queue_free()
 	
+
+
+func _on_movement_state_machine_changed_state(state_name: String) -> void:
+	current_movement_state = state_name
+
+
+func _on_attack_state_machine_changed_state(state_name: String) -> void:
+	current_attack_state = state_name
