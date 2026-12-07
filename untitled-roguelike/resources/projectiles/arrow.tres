@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dvrclsevr7pgg"]
+
+[ext_resource type="Script" uid="uid://djgs0737b4r0u" path="res://scripts/projectile_data.gd" id="1_y0how"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_imwjs"]
+
+[resource]
+script = ExtResource("1_y0how")
+sprite = SubResource("PlaceholderTexture2D_imwjs")
+lifetime = 5.0
+base_speed = 300.0
+acceleration = 60.0
+base_damage = 50.0
+metadata/_custom_type_script = "uid://djgs0737b4r0u"

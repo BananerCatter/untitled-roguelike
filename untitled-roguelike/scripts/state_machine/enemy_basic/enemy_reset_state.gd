@@ -9,7 +9,7 @@ func decide_attack():
 	var atk = randi_range(0,3)
 	if atk <3:
 		next_attack = "light_attack"
-	else:
+	elif character.can_heavy:
 		next_attack = "charge"
 	
 func physics_update(delta:float) -> void:

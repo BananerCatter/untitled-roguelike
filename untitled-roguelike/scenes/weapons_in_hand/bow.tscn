@@ -151,7 +151,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_5c67r"]
 resource_name = "release"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -221,12 +221,11 @@ states/release/position = Vector2(299, 168)
 transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "pull", SubResource("AnimationNodeStateMachineTransition_vk60v"), "pull", "release", SubResource("AnimationNodeStateMachineTransition_3b1y2"), "release", "RESET", SubResource("AnimationNodeStateMachineTransition_ic7gr")]
 graph_offset = Vector2(-423, 120)
 
-[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "weapon_trail_handler", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
 script = ExtResource("1_5c67r")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
 animation = NodePath("AnimationPlayer")
-sprite = NodePath("")
 rotation_speed = 30
 damage = 10
 weapon_trail_handler = NodePath("WeaponTrailHandler")
@@ -235,6 +234,7 @@ animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
+item_type = 1
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 gizmo_extents = 15.8
@@ -267,6 +267,12 @@ script = ExtResource("5_poyfq")
 
 [node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
 one_shot = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1702872270]
+show_behind_parent = true
+points = PackedVector2Array(17, 0, 1000, 0)
+width = 2.0
+default_color = Color(0.92941177, 0.88235295, 0.05490196, 1)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

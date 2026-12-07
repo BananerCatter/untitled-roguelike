@@ -40,6 +40,7 @@ var dash_direction: Vector2
 var player_found: bool =false
 var stop: bool = false
 var can_attack: bool = false
+var can_heavy: bool = true
 const COIN_DROP_SCENE = preload("uid://bydp2ju16k206")
 @export var min_money_drops:int 
 @export var max_money_drops:int

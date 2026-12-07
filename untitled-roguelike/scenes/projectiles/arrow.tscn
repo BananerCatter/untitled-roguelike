@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bwvpnhdk40oq7"]
+
+[ext_resource type="Script" uid="uid://ce2dlphmqn3ki" path="res://scenes/weapons_in_hand/projectile.gd" id="1_ugh5m"]
+[ext_resource type="Resource" uid="uid://dvrclsevr7pgg" path="res://resources/projectiles/arrow.tres" id="2_iyfe7"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fhyl6"]
+
+[node name="Arrow" type="CharacterBody2D" unique_id=1851717068]
+script = ExtResource("1_ugh5m")
+projectile_data = ExtResource("2_iyfe7")
+metadata/_custom_type_script = "uid://ce2dlphmqn3ki"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=832163039]
+texture = SubResource("PlaceholderTexture2D_fhyl6")

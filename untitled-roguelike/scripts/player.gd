@@ -84,9 +84,10 @@ func _on_item_selected(item:Item):
 	if item:
 		if item.item_type== Item.TYPE.consumable_item:
 			if inventory.has_item(item):
-				stats.use_consumable(item._on_use())
-				inventory.remove_item(item)
-				update_inventory.emit()
+				if item.has_method("_on_use"):
+					stats.use_consumable(item._on_use())
+					inventory.remove_item(item)
+					update_inventory.emit()
 			
 		if item.item_type == Item.TYPE.weapon_item:
 			if held_item && inventory.has_item(item):

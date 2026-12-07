@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://fp7f7gtsbfy7"]
+
+[ext_resource type="Texture2D" uid="uid://bhp2st6ykjigg" path="res://assets/img/animation/Sprite-0001-Sheet.png" id="1_n1jr3"]
+[ext_resource type="Script" uid="uid://d0oqb5705hvbv" path="res://scripts/base_enemy.gd" id="1_sw3va"]
+[ext_resource type="Script" uid="uid://cyurnsedhb28p" path="res://scripts/stats.gd" id="2_rfapk"]
+[ext_resource type="Resource" uid="uid://bwpwef0ycs4r5" path="res://resources/items/dagger.tres" id="3_rfapk"]
+[ext_resource type="Script" uid="uid://c2qaivfsi7ncn" path="res://scripts/hurtbox.gd" id="5_64ljx"]
+[ext_resource type="PackedScene" uid="uid://dh6nb4tly5ld2" path="res://scenes/enemy_info_control.tscn" id="5_rfapk"]
+[ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="6_j4o54"]
+[ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle_state.gd" id="7_rffmh"]
+[ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="8_rffmh"]
+[ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="9_rffmh"]
+[ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
+[ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="12_2rhgx"]
+[ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
+[ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
+[ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
+
+[sub_resource type="Resource" id="Resource_2rhgx"]
+resource_local_to_scene = true
+script = ExtResource("2_rfapk")
+max_health_level = 100
+base_max_health = 100
+base_damage = 20.0
+base_defence = 10.0
+faction = 1
+metadata/_custom_type_script = "uid://cyurnsedhb28p"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_64ljx"]
+radius = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw3va"]
+atlas = ExtResource("1_n1jr3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kb2m"]
+atlas = ExtResource("1_n1jr3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kegi0"]
+atlas = ExtResource("1_n1jr3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t1as8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sw3va")
+}],
+"loop": 1,
+"name": &"chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kb2m")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kegi0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64ljx"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b013q"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sw3va"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lpp5k"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vlovk"]
+radius = 12.0
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=1743834607 node_paths=PackedStringArray("sprite", "dash_duration", "dash_cooldown", "dash_brake", "enter_area", "exit_area")]
+motion_mode = 1
+script = ExtResource("1_sw3va")
+stats = SubResource("Resource_2rhgx")
+sprite = NodePath("AnimatedSprite2D")
+max_speed = 100.0
+speed = 80.0
+acceleration = 50.0
+dash_mult = 4.0
+item = ExtResource("3_rfapk")
+hitbox_shape = SubResource("CircleShape2D_64ljx")
+dash_duration = NodePath("DashDuration")
+dash_cooldown = NodePath("DashCooldown")
+dash_brake = NodePath("DashBrake")
+stamina = 100.0
+max_stamina = 100.0
+stamina_recovery = 24.0
+enter_area = NodePath("EnterArea")
+exit_area = NodePath("ExitArea")
+min_money_drops = 4
+max_money_drops = 6
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329525684]
+sprite_frames = SubResource("SpriteFrames_t1as8")
+animation = &"chase"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1089423508]
+shape = SubResource("RectangleShape2D_64ljx")
+
+[node name="EnterArea" type="Area2D" parent="." unique_id=1200492102]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea" unique_id=654154822]
+shape = SubResource("CircleShape2D_b013q")
+
+[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1447938003]
+shape = SubResource("CircleShape2D_sw3va")
+
+[node name="StopArea" type="Area2D" parent="." unique_id=527975177]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopArea" unique_id=1435666555]
+shape = SubResource("CircleShape2D_2kb2m")
+disabled = true
+
+[node name="DashDuration" type="Timer" parent="." unique_id=1628053114]
+wait_time = 0.6
+one_shot = true
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=1956792]
+wait_time = 0.8
+one_shot = true
+
+[node name="DashBrake" type="Timer" parent="." unique_id=1738423556]
+one_shot = true
+
+[node name="EnemyInfo" parent="." unique_id=1269603442 instance=ExtResource("5_rfapk")]
+unique_name_in_owner = true
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=1648761200]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=1598724817]
+shape = SubResource("CircleShape2D_lpp5k")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1655696417]
+script = ExtResource("5_64ljx")
+metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1018844325]
+shape = SubResource("CircleShape2D_vlovk")
+debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
+
+[node name="MovementStateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
+script = ExtResource("6_j4o54")
+initial_state = NodePath("IDLE")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://dvvx7oyset3k2"
+
+[node name="IDLE" type="Node" parent="MovementStateMachine" unique_id=846488222 node_paths=PackedStringArray("character")]
+script = ExtResource("7_rffmh")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
+script = ExtResource("8_rffmh")
+navigation_agent = NodePath("../../NavigationAgent2D")
+nav_recalc_timer = NodePath("../../NavigationRecalcTimer")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="DASH" type="Node" parent="MovementStateMachine" unique_id=808611559 node_paths=PackedStringArray("character")]
+script = ExtResource("9_rffmh")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=230591432]
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 1, 1)
+
+[node name="NavigationRecalcTimer" type="Timer" parent="." unique_id=496996138]
+wait_time = 0.1
+autostart = true
+
+[node name="AttackStateMachine" type="Node" parent="." unique_id=936049845 node_paths=PackedStringArray("initial_state", "character")]
+script = ExtResource("6_j4o54")
+initial_state = NodePath("RESET")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://dvvx7oyset3k2"
+
+[node name="LIGHT_ATTACK" type="Node" parent="AttackStateMachine" unique_id=259491695 node_paths=PackedStringArray("character")]
+script = ExtResource("10_hf87f")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="CHARGE" type="Node" parent="AttackStateMachine" unique_id=614042156 node_paths=PackedStringArray("character")]
+script = ExtResource("12_ojwow")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="RESET" type="Node" parent="AttackStateMachine" unique_id=192391140 node_paths=PackedStringArray("character")]
+script = ExtResource("13_tnr33")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="HEAVY_ATTACK" type="Node" parent="AttackStateMachine" unique_id=1403951465 node_paths=PackedStringArray("character")]
+script = ExtResource("14_ojwow")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="State" type="Node" parent="." unique_id=636926636]
+script = ExtResource("12_2rhgx")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
+[connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
+[connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
+[connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
+[connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
+[connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
+[connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
+[connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]
