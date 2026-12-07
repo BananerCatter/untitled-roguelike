@@ -1,18 +1,29 @@
 extends State
 
 var next_attack: String
+var weapon_type: HeldItem.ITEM_TYPE
 
 func enter_state() ->void:
+	print(character.held_item)
+	await get_tree().physics_frame
+	weapon_type = character.held_item.item_type
 	decide_attack()
 
 func decide_attack():
-	var atk = randi_range(0,3)
-	if atk <3:
-		next_attack = "light_attack"
-	elif character.can_heavy:
-		next_attack = "charge"
+	print(weapon_type)
+	if weapon_type == HeldItem.ITEM_TYPE.MELEE_WEAPON:
+		var atk = randi_range(0,3)
+		if atk <3:
+			next_attack = "light_attack"
+		elif character.can_heavy:
+			next_attack = "charge"
+	if weapon_type == 1: 
+		next_attack = "bow_pull"
 	
 func physics_update(delta:float) -> void:
 	if character.can_attack && character.current_movement_state !="dash":
 		await get_tree().create_timer(0.1).timeout
-		change_state.emit(next_attack)	
+		change_state.emit(next_attack)
+	if next_attack == "bow_pull":
+		change_state.emit(next_attack)
+		await get_tree().create_timer(0.5).timeout	

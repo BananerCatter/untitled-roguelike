@@ -9,7 +9,8 @@ extends CharacterBody2D
 @export var acceleration: float
 @export var dash_mult: float 
 
-var held_item: HeldWeapon
+@export var held_item_scene:PackedScene
+var held_item:HeldItem
 @export var item:Item
 
 @export var hitbox_shape: Shape2D
@@ -53,7 +54,10 @@ func _ready() -> void:
 	stats.on_death.connect(on_death)
 	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
-	held_item = item.held_weapon.instantiate()
+	if item:
+		held_item = item.held_weapon.instantiate()
+	else:
+		held_item = held_item_scene.instantiate()
 	add_child(held_item)
 	
 

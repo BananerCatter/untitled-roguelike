@@ -11,10 +11,11 @@
 [ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="8_rffmh"]
 [ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="9_rffmh"]
 [ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
-[ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="12_2rhgx"]
 [ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
 [ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
+[ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="15_7mhd6"]
+[ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -215,8 +216,14 @@ script = ExtResource("14_ojwow")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="State" type="Node" parent="." unique_id=636926636]
-script = ExtResource("12_2rhgx")
+[node name="BOW_PULL" type="Node" parent="AttackStateMachine" unique_id=636926636 node_paths=PackedStringArray("character")]
+script = ExtResource("15_7mhd6")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="BOW_RELEASE" type="Node" parent="AttackStateMachine" unique_id=1463873923 node_paths=PackedStringArray("character")]
+script = ExtResource("16_iix1n")
+character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
