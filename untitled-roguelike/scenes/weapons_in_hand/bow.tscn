@@ -335,7 +335,7 @@ weapon = NodePath("..")
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/pull = false
-parameters/conditions/release = true
+parameters/conditions/release = false
 parameters/conditions/reset = false
 
 [node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon")]

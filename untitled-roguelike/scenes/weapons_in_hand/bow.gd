@@ -47,14 +47,15 @@ func on_release():
 	if not charge_timer.is_stopped():
 		charge_timer.stop()
 	var current_projectile: Projectile = current_projectile_scene.instantiate()
-	current_projectile._add_hitbox(_generate_hitbox(owner_stats, 5, 0.1, heavy_mult+charge_mult, current_projectile.projectile_data.base_damage))
+	current_projectile._add_hitbox(_generate_hitbox(owner_stats, 5, 0.1, heavy_mult+charge_mult, current_projectile.projectile_data.base_damage, current_projectile.hitbox_template.shape, current_projectile.hitbox_template.position))
 	give_projectile.emit(current_projectile)
+	animation_manager._on_charge_let_go()
 
 		
 		
 		
-func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damage_buff:float = 1.0, projectile_damage: float = 0.0) -> Hitbox:
-	var hitbox:Hitbox = Hitbox.new (character_stats, duration, hitbox_shape, damage+projectile_damage, Hitlog.new(), hitbox_position)
+func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damage_buff:float = 1.0, projectile_damage: float = 0.0, shape:Shape2D= null, pos:Vector2=Vector2.ZERO) -> Hitbox:
+	var hitbox:Hitbox = Hitbox.new (character_stats, duration, shape, damage+projectile_damage, Hitlog.new(), pos)
 	hitbox.total_damage*=damage_buff
 
 	return hitbox

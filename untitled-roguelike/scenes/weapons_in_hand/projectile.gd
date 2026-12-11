@@ -1,3 +1,5 @@
+
+@icon("res://addons/at-icons/node2d/bullet.svg")
 class_name Projectile extends CharacterBody2D
 
 
@@ -27,6 +29,11 @@ func _add_hitbox(hitbox:Hitbox)-> void:
 	hitbox.shape = hitbox_template.shape
 
 
+
 func _physics_process(delta: float) -> void:
 	current_speed = move_toward(current_speed, 0, projectile_data.acceleration*delta)
 	position += transform.x *current_speed*delta
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	queue_free.call_deferred()
