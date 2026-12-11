@@ -6,23 +6,34 @@
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fhyl6"]
 size = Vector2(20, 20)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_iyfe7"]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_x53es"]
 
-[node name="Arrow" type="CharacterBody2D" unique_id=1851717068 node_paths=PackedStringArray("sprite", "hitbox_template")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_iyfe7"]
+
+[node name="Arrow" type="CharacterBody2D" unique_id=1851717068 node_paths=PackedStringArray("sprite", "hitbox_template", "life_timer")]
 script = ExtResource("1_ugh5m")
 sprite = NodePath("Sprite")
 projectile_data = ExtResource("2_iyfe7")
 hitbox_template = NodePath("HitboxTemplate")
+life_timer = NodePath("Timer")
 metadata/_custom_type_script = "uid://ce2dlphmqn3ki"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=832163039]
 texture = SubResource("PlaceholderTexture2D_fhyl6")
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=2103671092]
-shape = SubResource("CircleShape2D_iyfe7")
-
 [node name="HitboxTemplate" type="CollisionShape2D" parent="." unique_id=1259261522]
+visible = false
+rotation = 0.7853982
 shape = SubResource("CircleShape2D_x53es")
 disabled = true
+debug_color = Color(0.9322512, 2.7338267e-05, 0.65152687, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1515347975]
+
+[node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=587242625]
+shape = SubResource("CircleShape2D_iyfe7")
+debug_color = Color(0.9341761, 2.2043883e-05, 0.6436968, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=431571671]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

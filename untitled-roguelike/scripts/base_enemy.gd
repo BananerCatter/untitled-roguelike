@@ -59,6 +59,9 @@ func _ready() -> void:
 	else:
 		held_item = held_item_scene.instantiate()
 	add_child(held_item)
+	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
+		if !held_item.give_projectile.is_connected(_shoot_projectile):
+			held_item.give_projectile.connect(_shoot_projectile)
 	
 
 func spawn_money() -> void:
@@ -78,6 +81,14 @@ func spawn_money() -> void:
 		coin.play_animation(offset)
 		coin.global_position.y += offset.y
 
+
+func _shoot_projectile(projectile:Projectile):
+	projectile.direction = held_item.transform.get_scale()
+	owner.add_child(projectile)
+	projectile.global_transform = held_item.muzzle.global_transform
+	print ("projectile.global_position")
+	
+	
 func _physics_process(_delta: float) -> void:
 		move_and_slide()
 

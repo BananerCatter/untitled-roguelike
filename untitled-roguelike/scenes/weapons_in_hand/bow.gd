@@ -1,6 +1,7 @@
 class_name HeldRangedWeapon extends HeldItem
 signal animation_over
 signal charge_over
+signal give_projectile(projectile:Projectile)
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -8,7 +9,7 @@ signal charge_over
 @export var sprite: AnimatedSprite2D
 @export var rotation_speed: int 
 @export var damage: int
-@export var weapon_trail_handler: WeaponTrailHandler
+@export var muzzle: Marker2D
 var current_anim_index: int =0
 var max_item_index: int 
 var item_from: Item
@@ -46,18 +47,16 @@ func on_release():
 	if not charge_timer.is_stopped():
 		charge_timer.stop()
 	var current_projectile: Projectile = current_projectile_scene.instantiate()
-	add_child(current_projectile)
-	current_projectile._add_hitbox(_generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult+charge_mult, current_projectile.projectile_data.base_damage))
-	current_projectile.direction = sprite.position
-	current_projectile.rotation = sprite.rotation
-	animation_manager._on_charge_let_go()
+	current_projectile._add_hitbox(_generate_hitbox(owner_stats, 5, 0.1, heavy_mult+charge_mult, current_projectile.projectile_data.base_damage))
+	give_projectile.emit(current_projectile)
+
 		
 		
 		
 func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damage_buff:float = 1.0, projectile_damage: float = 0.0) -> Hitbox:
-
 	var hitbox:Hitbox = Hitbox.new (character_stats, duration, hitbox_shape, damage+projectile_damage, Hitlog.new(), hitbox_position)
 	hitbox.total_damage*=damage_buff
+
 	return hitbox
 
 func _on_charge_timer_timeout() -> void:

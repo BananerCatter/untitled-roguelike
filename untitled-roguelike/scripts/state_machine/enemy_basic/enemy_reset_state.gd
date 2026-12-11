@@ -17,7 +17,7 @@ func decide_attack():
 			next_attack = "light_attack"
 		elif character.can_heavy:
 			next_attack = "charge"
-	if weapon_type == 1: 
+	if weapon_type == HeldItem.ITEM_TYPE.RANGED_WEAPON: 
 		next_attack = "bow_pull"
 	
 func physics_update(delta:float) -> void:
@@ -25,5 +25,5 @@ func physics_update(delta:float) -> void:
 		await get_tree().create_timer(0.1).timeout
 		change_state.emit(next_attack)
 	if next_attack == "bow_pull":
+		#await get_tree().create_timer(0.5).timeout
 		change_state.emit(next_attack)
-		await get_tree().create_timer(0.5).timeout	

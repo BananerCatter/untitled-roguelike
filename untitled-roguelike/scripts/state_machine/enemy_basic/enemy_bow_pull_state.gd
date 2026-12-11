@@ -7,7 +7,6 @@ func enter_state() ->void:
 	character.held_item.on_pull()
 	if not character.held_item.charge_over.is_connected(_charge_over):
 		character.held_item.charge_over.connect(_charge_over)
-		print("cnct")
 	character.speed /=3 
 
 
@@ -16,11 +15,12 @@ func _charge_over() -> void:
 	
 
 
-func physics_update(_delta:float) -> void:
-	if (character.player.global_position - character.global_position).length() > 30.0:
-		change_state.emit("bow_release")
-	if !character.can_attack:
-		change_state.emit("bow_release")	
+#func physics_update(_delta:float) -> void:
+	#if (character.player.global_position - character.global_position).length() > 30.0:
+		#change_state.emit("bow_release")
+	#if !character.can_attack:
+		#change_state.emit("bow_release")	
 
 func exit_state() -> void:
 	character.speed = last_speed
+	
