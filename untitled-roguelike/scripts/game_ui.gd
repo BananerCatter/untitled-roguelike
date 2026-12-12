@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var status_effects: StatusDialogue =%StatusEffects
 @onready var label: Label = $Label
 @onready var currency_label: Label = $CurrencyLabel
+@onready var small_keys_label: Label = $SmallKeysLabel
 
 var displayed_currency: float = 0.0
 var currency_tween: Tween
@@ -16,6 +17,8 @@ func init_player(current_player:Player) -> void:
 	player.currency_changed.connect(_on_currency_changed)
 	displayed_currency = player.currency
 	_on_currency_changed(player.currency)
+	player.small_keys_changed.connect(_on_small_keys_changed)
+	_on_small_keys_changed(player.small_keys)
 
 func _on_hp_changed(hp_value:float, max_hp_value:float) -> void:
 	%ProgressBar._set_health((hp_value/max_hp_value)*100)
@@ -54,3 +57,6 @@ func _on_currency_changed(amount: int) -> void:
 func _update_currency_display(value: float) -> void:
 	displayed_currency = value
 	currency_label.text = "Coins: " + str(roundi(value))
+
+func _on_small_keys_changed(amount: int) -> void:
+	small_keys_label.text = "Keys: " + str(amount)

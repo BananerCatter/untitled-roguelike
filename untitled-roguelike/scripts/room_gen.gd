@@ -1502,6 +1502,14 @@ func create_minimap() -> void:
 		else:
 			minimap_button.text = "Show Map"
 	)
+	var open_doors_button = Button.new()
+	open_doors_button.name = "OpenDoorsButton"
+	open_doors_button.text = "OPEN DOORS"
+	open_doors_button.position = Vector2(8, 40)
+	canvas_layer.add_child(open_doors_button)
+
+	open_doors_button.pressed.connect(open_active_room)
+	
 	minimap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	minimap.size = Vector2(320,320)
 	minimap.position.x-=8

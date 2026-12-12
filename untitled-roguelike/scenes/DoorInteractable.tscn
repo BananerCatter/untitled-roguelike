@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dygtr06bdjkhd"]
+
+[ext_resource type="Script" uid="uid://og0ki8u8sb1t" path="res://scenes/DoorInteractable.gd" id="1_c81eg"]
+[ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="2_38mtm"]
+[ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="3_rwkr0"]
+[ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="4_proji"]
+
+[sub_resource type="Resource" id="Resource_38mtm"]
+script = ExtResource("3_rwkr0")
+choice_text = "Open"
+destination_type = 2
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_rwkr0"]
+script = ExtResource("3_rwkr0")
+choice_text = "Leave"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_f4ya4"]
+script = ExtResource("2_38mtm")
+node_id = "ask"
+dialogue_text = "You stand in front of a [gold]locked[/gold] door"
+choices = Array[ExtResource("3_rwkr0")]([SubResource("Resource_38mtm"), SubResource("Resource_rwkr0")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_qqcdk"]
+script = ExtResource("4_proji")
+start_node_id = "ask"
+nodes = Array[ExtResource("2_38mtm")]([SubResource("Resource_f4ya4")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxf2m"]
+size = Vector2(48, 48)
+
+[node name="DoorInteractable" type="Area2D" unique_id=1669681388]
+script = ExtResource("1_c81eg")
+default_conversation = SubResource("Resource_qqcdk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1645250396]
+shape = SubResource("RectangleShape2D_xxf2m")

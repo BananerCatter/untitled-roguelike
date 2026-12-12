@@ -1,12 +1,13 @@
 class_name Player extends CharacterBody2D
 
-
 signal hp_changed(hp_value: float)
 signal stamina_changed(stamina_value:float)
 signal update_inventory
 signal open_chest
 signal currency_changed(amount: int)
+signal small_keys_changed(amount: int)
 var currency: int = 0
+var small_keys: int = 0
 
 @export var stats: Stats
 @export var inventory:Inventory
@@ -163,8 +164,6 @@ func spend_currency(amount: int) -> bool:
 	currency_changed.emit(currency)
 	return true
 
-
-
 func _on_hurtbox_hit_received(_damage: float) -> void:
 	hurtbox.enabled = false
 	invulnerability_timer.start()
@@ -172,3 +171,20 @@ func _on_hurtbox_hit_received(_damage: float) -> void:
 
 func _on_invulnerability_timer_timeout() -> void:
 	hurtbox.enabled = true
+
+func add_small_key(amount: int = 1) -> void:
+	if amount <= 0:
+		return
+
+	small_keys += amount
+	small_keys_changed.emit(small_keys)
+	print("Small keys: ", small_keys)
+
+func use_small_key() -> bool:
+	if small_keys <= 0:
+		return false
+
+	small_keys -= 1
+	small_keys_changed.emit(small_keys)
+	print("Small keys: ", small_keys)
+	return true

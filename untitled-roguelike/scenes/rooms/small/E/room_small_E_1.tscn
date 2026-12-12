@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="6_6l2ho"]
 [ext_resource type="PackedScene" uid="uid://diucqhfygfnp2" path="res://scenes/pressure_plate.tscn" id="9_oejaf"]
 [ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="10_oejaf"]
-[ext_resource type="Resource" uid="uid://dnopc3ao3cui7" path="res://resources/items/key.tres" id="11_0ds7e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ds7e"]
 texture = ExtResource("2_6l2ho")
@@ -189,10 +188,10 @@ metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 [sub_resource type="Resource" id="Resource_6afbr"]
 script = ExtResource("4_0tbeh")
 node_id = "ask"
-use_item_condition = true
-required_item = ExtResource("11_0ds7e")
+condition_type = 2
 condition_pass_node_id = "key"
 condition_fail_node_id = "keynot"
+use_item_condition = true
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_nv3up"]
@@ -210,14 +209,14 @@ metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 [sub_resource type="Resource" id="Resource_oejaf"]
 script = ExtResource("4_0tbeh")
 node_id = "key"
-dialogue_text = "You have a [purple]purple[/purple] key.[pause=0.6] Open the chest?"
+dialogue_text = "You have a [gold]key[/gold].[pause=0.6] Open the chest?"
 choices = Array[ExtResource("5_34pk3")]([SubResource("Resource_nv3up"), SubResource("Resource_4rdgs")])
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_0ds7e"]
 script = ExtResource("4_0tbeh")
 node_id = "keynot"
-dialogue_text = "You don't have any[purple] purple[/purple] keys."
+dialogue_text = "You don't have any keys."
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_e3gg3"]
@@ -235,7 +234,7 @@ metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 [sub_resource type="Resource" id="Resource_1gp5x"]
 script = ExtResource("4_0tbeh")
 node_id = "chest_opened"
-dialogue_text = "You already opened it. Nothing about the chest interests you anymore."
+dialogue_text = "You already opened it. [pause=0.7]Nothing about the chest interests you anymore."
 choices = Array[ExtResource("5_34pk3")]([SubResource("Resource_ggoq5")])
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
@@ -266,7 +265,7 @@ interaction_type = 1
 character_name = "Chest"
 default_conversation = SubResource("Resource_e3gg3")
 quest_completed_conversation = SubResource("Resource_16hs5")
-key_item = ExtResource("11_0ds7e")
+requires_small_key = true
 min_money_drops = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChestInteractable" unique_id=16413925]
@@ -283,4 +282,3 @@ position = Vector2(240, 112)
 
 [node name="KeyPickup" parent="." unique_id=1457663686 instance=ExtResource("10_oejaf")]
 position = Vector2(208, 176)
-item = ExtResource("11_0ds7e")

@@ -33,8 +33,9 @@ enum DialogueState{
 var player_in_range: bool = false
 var player: Player = null
 
-@export_group("object Settings")
+@export_group("Object Settings")
 
+@export var requires_small_key: bool = false
 @export var loot_table: Dictionary[Item, int]
 @export var key_item: Item
 
@@ -63,7 +64,7 @@ func _on_body_exited(body: Node2D) -> void:
 		DialogueManager.clear_interactable(self)
 		player = null
 		player_in_range = false
-		
+
 func is_player_facing_object() -> bool:
 	if not player_in_range or player == null:
 		return false
@@ -98,7 +99,11 @@ func interact(interacting_player: Player) -> void:
 	if object_opened:
 		return
 
-	if key_item != null and not interacting_player.inventory.has_item(key_item):
+	if requires_small_key:
+		if not interacting_player.use_small_key():
+			print("You don't have any small keys!")
+			return
+	elif key_item != null and not interacting_player.inventory.has_item(key_item):
 		print("Get a key first")
 		return
 
@@ -108,18 +113,22 @@ func interact(interacting_player: Player) -> void:
 	print("Chest opened!")
 
 func spawn_chest_money() -> void:
+	print("Spawning chest money!")
+
 	var coin_count := randi_range(min_money_drops, max_money_drops)
+	print("Coin count: ", coin_count)
 
 	for i in range(coin_count):
 		var coin = COIN_DROP_SCENE.instantiate()
 		get_tree().current_scene.add_child(coin)
+
 		coin.global_position = global_position
+		print("Coin instantiated at: ", coin.global_position)
 
 		var spread_per_drop := randf_range(12.0, 20.0)
 		var spread := spread_per_drop * sqrt(float(min_money_drops))
-		var angle := randf_range(0.0,TAU)
+		var angle := randf_range(0.0, TAU)
 		var direction := Vector2.RIGHT.rotated(angle)
 		var offset := direction * randf_range(spread * 0.4, spread)
 
 		coin.play_animation(offset)
-		coin.global_position.y += offset.y

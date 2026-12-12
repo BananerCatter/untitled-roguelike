@@ -96,7 +96,12 @@ func go_to_node(node_id: String) -> void:
 			close_dialogue()
 			return
 
-		if not found_node.use_item_condition:
+		var condition := found_node.condition_type
+
+		if condition == DialogueNode.ConditionType.NONE and found_node.use_item_condition:
+			condition = DialogueNode.ConditionType.ITEM
+
+		if condition == DialogueNode.ConditionType.NONE:
 			break
 
 		if not is_instance_valid(active_interactable):
@@ -104,12 +109,7 @@ func go_to_node(node_id: String) -> void:
 			return
 
 		if not is_instance_valid(active_interactable.player):
-			push_warning("Player is unavailable for inventory condition.")
-			close_dialogue()
-			return
-
-		if found_node.required_item == null:
-			push_warning("Dialogue node has an item condition but no required item assigned: " + node_id)
+			push_warning("Player is unavailable for dialogue condition.")
 			close_dialogue()
 			return
 
@@ -120,12 +120,24 @@ func go_to_node(node_id: String) -> void:
 
 		visited_node_ids.append(node_id)
 
-		var has_item := active_interactable.player.inventory.has_item(found_node.required_item)
+		var condition_met := false
 
-		if found_node.invert_item_condition:
-			has_item = not has_item
+		match condition:
+			DialogueNode.ConditionType.ITEM:
+				if found_node.required_item == null:
+					push_warning("Dialogue node has an item condition but no required item assigned: " + node_id)
+					close_dialogue()
+					return
 
-		if has_item:
+				condition_met = active_interactable.player.inventory.has_item(found_node.required_item)
+
+				if found_node.invert_item_condition:
+					condition_met = not condition_met
+
+			DialogueNode.ConditionType.SMALL_KEYS:
+				condition_met = active_interactable.player.small_keys >= found_node.required_small_keys
+
+		if condition_met:
 			node_id = found_node.condition_pass_node_id
 		else:
 			node_id = found_node.condition_fail_node_id
@@ -138,6 +150,7 @@ func go_to_node(node_id: String) -> void:
 	current_node = found_node
 	waiting_for_choice = false
 	display_current_node()
+
 
 func display_current_node() -> void:
 	if current_node == null or not is_instance_valid(active_interactable):

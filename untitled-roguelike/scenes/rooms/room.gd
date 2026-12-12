@@ -4,13 +4,14 @@ signal room_revealed
 signal room_entered(room: Node2D)
 
 const DOOR_DETECTION_SCENE = preload("res://scenes/door_detection.tscn")
+const DOOR_INTERACTABLE_SCENE = preload("res://scenes/DoorInteractable.tscn")
 @export var room_width: int = 13
 @export var room_height: int = 9
 
 const TILE_SIZE: int = 32
 var darkness_overlay: Polygon2D
-var door_blockers: Array[StaticBody2D] = []
-var door_collision_shapes: Array[CollisionShape2D] = []
+var door_blockers: Dictionary = {}
+var locked_doors: Dictionary = {}
 var encounter_active: bool = false
 var encounter_completed: bool = false
 
@@ -68,25 +69,34 @@ func reveal() -> void:
 
 func close_doors() -> void:
 	for door in get_exits():
-		var blocker = StaticBody2D.new()
-		var collision = CollisionShape2D.new()
-		var shape = RectangleShape2D.new()
-		var visual = ColorRect.new()
+		var blocker := StaticBody2D.new()
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		var visual := ColorRect.new()
+
 		visual.color = Color(1, 0, 0, 0.5)
 		visual.size = Vector2(32, 32)
 		visual.position = Vector2(-16, -16)
 		visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 		blocker.add_child(visual)
 
 		shape.size = Vector2(32, 32)
 		collision.shape = shape
-
 		blocker.add_child(collision)
-		door_collision_shapes.append(collision)
-		blocker.position = door.position
 
+		blocker.position = door.position
 		add_child(blocker)
-		door_blockers.append(blocker)
+
+		var door_interactable: DoorInteractable = DOOR_INTERACTABLE_SCENE.instantiate()
+		door_interactable.room = self
+		door_interactable.direction = door.name
+		door_interactable.position = Vector2.ZERO
+
+		blocker.add_child(door_interactable)
+
+		door_blockers[door.name] = blocker
+
 
 func start_encounter() -> void:
 	if encounter_active or encounter_completed:
@@ -98,14 +108,27 @@ func open_doors() -> void:
 	if not encounter_active:
 		return
 
-	for collision in door_collision_shapes:
-		collision.set_deferred("disabled", true)
+	for direction in door_blockers.keys():
+		if locked_doors.has(direction):
+			continue
 
-	for blocker in door_blockers:
-		blocker.queue_free()
-
-	door_collision_shapes.clear()
-	door_blockers.clear()
+		door_blockers[direction].queue_free()
+		door_blockers.erase(direction)
 
 	encounter_active = false
 	encounter_completed = true
+
+func open_door(direction: String) -> void:
+	if not door_blockers.has(direction):
+		return
+
+	var blocker: StaticBody2D = door_blockers[direction]
+	blocker.queue_free()
+	door_blockers.erase(direction)
+
+func lock_door(direction: String) -> void:
+	locked_doors[direction] = true
+
+func unlock_door(direction: String) -> void:
+	locked_doors.erase(direction)
+	open_door(direction)
