@@ -7,7 +7,6 @@ func enter_state() ->void:
 	character.held_item.on_heavy_attack_charge()
 	if not character.held_item.charge_over.is_connected(_charge_over):
 		character.held_item.charge_over.connect(_charge_over)
-		print("cnct")
 	character.speed /=3 
 
 

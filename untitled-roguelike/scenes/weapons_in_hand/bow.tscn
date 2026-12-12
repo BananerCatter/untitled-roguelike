@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dedkmj4o7fesk" path="res://scenes/weapons_in_hand/bow.gd" id="1_5c67r"]
 [ext_resource type="Texture2D" uid="uid://par27wmqdjf4" path="res://assets/img/animation/bow.png" id="2_poyfq"]
-[ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_vk60v"]
+[ext_resource type="PackedScene" uid="uid://bwvpnhdk40oq7" path="res://scenes/projectiles/arrow.tscn" id="2_x53es"]
 [ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_3b1y2"]
 [ext_resource type="Script" uid="uid://b4v4rnqlao4di" path="res://scenes/weapons_in_hand/bow_animation_manager.gd" id="5_poyfq"]
 
@@ -96,6 +96,30 @@ tracks/1/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Line2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PivotPoint:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_63bi6"]
 resource_name = "pull"
@@ -148,10 +172,22 @@ tracks/3/keys = {
 "update": 1,
 "values": [0, 1, 2]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Line2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_5c67r"]
 resource_name = "release"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -171,10 +207,48 @@ tracks/1/path = NodePath("PivotPoint/WeaponSprite:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.24736802),
+"times": PackedFloat32Array(0, 0.07360144),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Line2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PivotPoint:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationManager")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_attack_over"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g5ps3"]
@@ -221,20 +295,22 @@ states/release/position = Vector2(299, 168)
 transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "pull", SubResource("AnimationNodeStateMachineTransition_vk60v"), "pull", "release", SubResource("AnimationNodeStateMachineTransition_3b1y2"), "release", "RESET", SubResource("AnimationNodeStateMachineTransition_ic7gr")]
 graph_offset = Vector2(-423, 120)
 
-[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "muzzle", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
 script = ExtResource("1_5c67r")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
 animation = NodePath("AnimationPlayer")
-sprite = NodePath("")
+sprite = NodePath("PivotPoint/WeaponSprite")
 rotation_speed = 30
 damage = 10
-weapon_trail_handler = NodePath("WeaponTrailHandler")
+muzzle = NodePath("PivotPoint/Muzzle")
 attack_manager = NodePath("AttackManager")
 animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
+current_projectile_scene = ExtResource("2_x53es")
+item_type = 1
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 gizmo_extents = 15.8
@@ -245,8 +321,8 @@ rotation = 0.7853982
 sprite_frames = SubResource("SpriteFrames_b013q")
 animation = &"pull"
 
-[node name="WeaponTrailHandler" parent="." unique_id=151786550 instance=ExtResource("3_vk60v")]
-max_trail_size = 300
+[node name="Muzzle" type="Marker2D" parent="PivotPoint" unique_id=1925151466]
+position = Vector2(22, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=156080567]
 libraries/ = SubResource("AnimationLibrary_g5ps3")
@@ -262,11 +338,21 @@ parameters/conditions/pull = false
 parameters/conditions/release = false
 parameters/conditions/reset = false
 
-[node name="AnimationManager" type="Node" parent="." unique_id=1852769980]
+[node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon")]
 script = ExtResource("5_poyfq")
+animation_tree = NodePath("../AnimationTree")
+animation_player = NodePath("../AnimationPlayer")
+weapon = NodePath("..")
 
 [node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
 one_shot = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1702872270]
+visible = false
+show_behind_parent = true
+points = PackedVector2Array(17, 0, 1000, 0)
+width = 2.0
+default_color = Color(0.92941177, 0.88235295, 0.05490196, 1)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dvrclsevr7pgg"]
+
+[ext_resource type="Script" uid="uid://djgs0737b4r0u" path="res://scripts/projectile_data.gd" id="1_y0how"]
+
+[resource]
+script = ExtResource("1_y0how")
+lifetime = 2.0
+base_speed = 300.0
+acceleration = 120.0
+base_damage = 8.0
+metadata/_custom_type_script = "uid://djgs0737b4r0u"

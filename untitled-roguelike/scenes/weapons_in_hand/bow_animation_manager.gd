@@ -6,7 +6,7 @@ signal anim_over
 
 @export var weapon: HeldRangedWeapon
 var state_machine: AnimationNodeStateMachinePlayback
-var max_anim_index:int = 3 
+
 
 func _on_charge():
 	animation_tree.set("parameters/conditions/reset", false)

@@ -9,7 +9,8 @@ extends CharacterBody2D
 @export var acceleration: float
 @export var dash_mult: float 
 
-var held_item: HeldWeapon
+@export var held_item_scene:PackedScene
+var held_item:HeldItem
 @export var item:Item
 
 @export var hitbox_shape: Shape2D
@@ -40,6 +41,7 @@ var dash_direction: Vector2
 var player_found: bool =false
 var stop: bool = false
 var can_attack: bool = false
+var can_heavy: bool = true
 const COIN_DROP_SCENE = preload("uid://bydp2ju16k206")
 @export var min_money_drops:int 
 @export var max_money_drops:int
@@ -52,8 +54,14 @@ func _ready() -> void:
 	stats.on_death.connect(on_death)
 	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
-	held_item = item.held_weapon.instantiate()
+	if item:
+		held_item = item.held_weapon.instantiate()
+	else:
+		held_item = held_item_scene.instantiate()
 	add_child(held_item)
+	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
+		if !held_item.give_projectile.is_connected(_shoot_projectile):
+			held_item.give_projectile.connect(_shoot_projectile)
 	
 
 func spawn_money() -> void:
@@ -73,6 +81,14 @@ func spawn_money() -> void:
 		coin.play_animation(offset)
 		coin.global_position.y += offset.y
 
+
+func _shoot_projectile(projectile:Projectile):
+	projectile.direction = held_item.transform.get_scale()
+	owner.add_child(projectile)
+	projectile.global_transform = held_item.muzzle.global_transform
+	print ("projectile.global_position")
+	
+	
 func _physics_process(_delta: float) -> void:
 		move_and_slide()
 

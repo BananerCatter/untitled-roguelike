@@ -491,5 +491,4 @@ one_shot = true
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
-[connection signal="send_charged_attack" from="AnimationManager" to="AttackManager" method="_on_animation_manager_send_charged_attack"]
 [connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]
