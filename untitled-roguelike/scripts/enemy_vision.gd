@@ -43,7 +43,6 @@ func _is_detected(detected_player:Node2D) -> bool:
 	
 	for raycast:RayCast2D in raycasts:
 		if raycast.is_colliding():
-			print(raycast.get_collider())
 			if raycast.get_collider().is_in_group("player"):
 				return true
 	return false

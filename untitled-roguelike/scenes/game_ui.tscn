@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cmqs5ppk6jh7q" path="res://scenes/ui/status_effects.tscn" id="5_bt76a"]
 [ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="5_e0pfi"]
 [ext_resource type="PackedScene" uid="uid://be0rdn0ddopxy" path="res://scenes/ui/DialogueBox.tscn" id="6_djwj0"]
+[ext_resource type="PackedScene" uid="uid://cwlq17rk5ao36" path="res://scenes/icons/item_info.tscn" id="8_o3bws"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yubou"]
 
@@ -26,10 +27,11 @@ shadow_color = Color(0, 0, 0, 0.27450982)
 shadow_size = 1
 shadow_offset = Vector2(0, 1)
 
-[node name="GameUi" type="CanvasLayer" unique_id=1748888889]
+[node name="GameUi" type="CanvasLayer" unique_id=1748888889 node_paths=PackedStringArray("item_info_panel")]
 process_mode = 1
 layer = 0
 script = ExtResource("1_yubou")
+item_info_panel = NodePath("ItemInfo")
 
 [node name="HUD" type="Control" parent="." unique_id=1928020135]
 layout_mode = 3
@@ -142,4 +144,13 @@ offset_bottom = -52.21997
 
 [node name="DialogueBox" parent="." unique_id=1808179620 instance=ExtResource("6_djwj0")]
 
+[node name="ItemInfo" parent="." unique_id=191221882 instance=ExtResource("8_o3bws")]
+visible = false
+offset_left = 220.0
+offset_top = 456.0
+offset_right = 476.0
+offset_bottom = 520.0
+
 [connection signal="timeout" from="HUD/MarginContainer2/StaminaBar/Timer" to="HUD/MarginContainer2/StaminaBar" method="_on_timer_timeout"]
+[connection signal="icon_selected" from="InventoryDialogue" to="." method="_on_inventory_dialogue_icon_selected"]
+[connection signal="icon_unselected" from="InventoryDialogue" to="." method="_on_inventory_dialogue_icon_unselected"]

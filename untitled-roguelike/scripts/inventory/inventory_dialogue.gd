@@ -1,6 +1,7 @@
 class_name InventoryDialogue
 extends PanelContainer
-
+signal icon_selected(item:Item, icon:HotbarIcon)
+signal icon_unselected(item:Item,icon:HotbarIcon)
 signal item_selected(item:Item)
 var hotbar_icons: Array[HotbarIcon] = []
 var initialized: bool = false
@@ -10,11 +11,15 @@ var selected_item:Item
 @export var selector: Sprite2D
 @onready var grid_container: GridContainer = %GridContainer
 var player_inventory: Inventory
+
+
 	
 func _init_inventory() ->void :
 	if !initialized:
 		for child:HotbarIcon in grid_container.get_children():
 			hotbar_icons.append(child)
+			child.hovered.connect(_on_hover)
+			child.unhovered.connect(_on_unhover)
 		initialized = true
 	else:
 		for child:HotbarIcon in grid_container.get_children():
@@ -43,6 +48,7 @@ func _move_selector(index:int) ->void:
 	else :
 		pass
 	
+
 	
 func toggle(inventory:Inventory):
 	visible = !visible
@@ -61,5 +67,14 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("use_item"):
 		if hotbar_icons[currently_selected].count:
 			item_selected.emit(selected_item)
-	
+
+func _on_unhover(icon:HotbarIcon) -> void:
+	icon_unselected.emit(icon.displayed_item, icon)
+
+func _on_hover(icon:HotbarIcon) -> void:
+	icon_selected.emit(icon.displayed_item, icon)
+
+
 		
+
+	
