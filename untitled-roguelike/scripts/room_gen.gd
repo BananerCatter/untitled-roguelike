@@ -8,6 +8,11 @@ signal move_player
 @export var key_pickup_scene: PackedScene
 @export var chest_scene: PackedScene
 
+@export_group("Chest Generation")
+@export_range(0, 10) var max_chests: int = 3
+@export_range(0.0, 1.0, 0.05) var chest_spawn_chance: float = 0.6
+@export_range(1, 10) var min_chest_room_distance: int = 3
+
 @export var grid_width: int = 9
 @export var grid_height: int = 9
 
@@ -1570,14 +1575,41 @@ func generate_locked_doors() -> void:
 	for room_cell in room_connections:
 		for neighbor_cell in room_connections[room_cell]:
 			if room_cell < neighbor_cell:
+				if room_cell == start_cell or room_cell == end_cell:
+					continue
+				if neighbor_cell == start_cell or neighbor_cell == end_cell:
+					continue
+
 				possible_connections.append([room_cell, neighbor_cell])
 
 	possible_connections.shuffle()
 
-	var amount_to_lock := mini(locked_door_count, possible_connections.size())
+	var selected_connections: Array = []
 
-	for i in range(amount_to_lock):
-		var connection: Array = possible_connections[i]
+	for connection in possible_connections:
+		if selected_connections.size() >= locked_door_count:
+			break
+
+		var too_close := false
+
+		for selected in selected_connections:
+			var min_distance := 999999
+
+			for room_a in connection:
+				for room_b in selected:
+					var distance := get_room_distance(room_a, room_b)
+					min_distance = mini(min_distance, distance)
+
+			if min_distance < 3:
+				too_close = true
+				break
+
+		if too_close:
+			continue
+
+		selected_connections.append(connection)
+
+	for connection in selected_connections:
 		var room_a: Vector2i = connection[0]
 		var room_b: Vector2i = connection[1]
 
@@ -1588,6 +1620,8 @@ func generate_locked_doors() -> void:
 		spawned_rooms[room_b].lock_door(direction_b)
 
 		print("Locked connection: ", room_a, " <-> ", room_b)
+
+	print("Locked doors placed: ", selected_connections.size(), "/", locked_door_count)
 
 func get_starting_accessible_rooms() -> Array[Vector2i]:
 	var accessible_rooms: Array[Vector2i] = []
@@ -1691,8 +1725,11 @@ func get_locked_away_rooms() -> Array[Vector2i]:
 	return locked_away_rooms
 
 func spawn_chests() -> void:
-	var locked_away_rooms := get_locked_away_rooms()
-	print("Rooms behind locked doors: ", locked_away_rooms.size())
+	var eligible_rooms := get_locked_away_rooms()
+	eligible_rooms.shuffle()
+
+	var selected_rooms: Array[Vector2i] = []
+
 	var walkable_tiles: Array[Vector2i] = []
 
 	for y in range(6):
@@ -1703,7 +1740,23 @@ func spawn_chests() -> void:
 		for x in range(7, 10):
 			walkable_tiles.append(Vector2i(x, y))
 
-	for room_cell in locked_away_rooms:
+	for room_cell in eligible_rooms:
+		if selected_rooms.size() >= max_chests:
+			break
+
+		if randf() > chest_spawn_chance:
+			continue
+
+		var too_close := false
+
+		for selected_room in selected_rooms:
+			if get_room_distance(room_cell, selected_room) < min_chest_room_distance:
+				too_close = true
+				break
+
+		if too_close:
+			continue
+
 		var room = spawned_rooms[room_cell]
 		var tilemap: TileMapLayer = room.get_node("tilemap")
 		var valid_cells: Array[Vector2i] = []
@@ -1735,3 +1788,33 @@ func spawn_chests() -> void:
 		var chest = chest_scene.instantiate()
 		room.add_child(chest)
 		chest.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
+
+		selected_rooms.append(room_cell)
+
+		print("Chest spawned in room: ", room_cell)
+
+	print("Total chests spawned: ", selected_rooms.size(), "/", max_chests)
+
+func get_room_distance(start: Vector2i, target: Vector2i) -> int:
+	if start == target:
+		return 0
+
+	var visited: Dictionary = {start: 0}
+	var queue: Array[Vector2i] = [start]
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+
+		for neighbor in room_connections[current]:
+			if neighbor in visited:
+				continue
+
+			var distance: int = visited[current] + 1
+			visited[neighbor] = distance
+
+			if neighbor == target:
+				return distance
+
+			queue.append(neighbor)
+
+	return 999999
