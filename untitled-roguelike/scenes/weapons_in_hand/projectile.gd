@@ -18,7 +18,7 @@ func _ready() -> void:
 		add_child(sprite)
 	direction = direction.normalized()
 	current_speed = projectile_data.base_speed
-	print(current_speed)
+
 
 func _add_hitbox(hitbox:Hitbox)-> void:
 	await ready

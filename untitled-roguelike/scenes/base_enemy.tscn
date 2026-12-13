@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cyurnsedhb28p" path="res://scripts/stats.gd" id="2_rfapk"]
 [ext_resource type="Resource" uid="uid://bwpwef0ycs4r5" path="res://resources/items/dagger.tres" id="3_rfapk"]
 [ext_resource type="Script" uid="uid://c2qaivfsi7ncn" path="res://scripts/hurtbox.gd" id="5_64ljx"]
+[ext_resource type="Script" uid="uid://0lss447kk81v" path="res://scripts/enemy_vision.gd" id="5_iix1n"]
 [ext_resource type="PackedScene" uid="uid://dh6nb4tly5ld2" path="res://scenes/enemy_info_control.tscn" id="5_rfapk"]
 [ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="6_j4o54"]
 [ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle_state.gd" id="7_rffmh"]
@@ -76,7 +77,7 @@ size = Vector2(16, 16)
 radius = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sw3va"]
-radius = 180.0
+radius = 200.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
 radius = 20.0
@@ -121,10 +122,38 @@ shape = SubResource("RectangleShape2D_64ljx")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea" unique_id=654154822]
 shape = SubResource("CircleShape2D_b013q")
 
-[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226]
+[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226 node_paths=PackedStringArray("raycast_1", "raycast_2", "raycast_3", "raycast_holder")]
+script = ExtResource("5_iix1n")
+raycast_1 = NodePath("RaycastHolder/Raycast1")
+raycast_2 = NodePath("RaycastHolder/Raycast2")
+raycast_3 = NodePath("RaycastHolder/Raycast3")
+raycast_holder = NodePath("RaycastHolder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1447938003]
 shape = SubResource("CircleShape2D_sw3va")
+
+[node name="RaycastHolder" type="Node" parent="ExitArea" unique_id=1149584598]
+
+[node name="Raycast3" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1946031491]
+target_position = Vector2(0, 200)
+
+[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=1909659845]
+points = PackedVector2Array(0, 0, 200, 0)
+width = 1.0
+
+[node name="Raycast2" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1866185096]
+target_position = Vector2(0, 200)
+
+[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast2" unique_id=85811450]
+points = PackedVector2Array(0, 0, 200, 0)
+width = 1.0
+
+[node name="Raycast1" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=740245287]
+target_position = Vector2(0, 200)
+
+[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast1" unique_id=1320232350]
+points = PackedVector2Array(0, 0, 200, 0)
+width = 1.0
 
 [node name="StopArea" type="Area2D" parent="." unique_id=527975177]
 
@@ -229,6 +258,7 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
+[connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
 [connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
