@@ -118,17 +118,55 @@ func spawn_chest_money() -> void:
 	var coin_count := randi_range(min_money_drops, max_money_drops)
 	print("Coin count: ", coin_count)
 
+	var room: Node = self
+
+	while room != null and not room.has_node("tilemap"):
+		room = room.get_parent()
+
+	if room == null:
+		push_error("Could not find the room's tilemap!")
+		return
+
+	var tilemap: TileMapLayer = room.get_node("tilemap")
+
+	var walkable_tiles: Array[Vector2i] = []
+
+	for y in range(6):
+		for x in range(6):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for y in range(3):
+		for x in range(7, 10):
+			walkable_tiles.append(Vector2i(x, y))
+
 	for i in range(coin_count):
 		var coin = COIN_DROP_SCENE.instantiate()
 		get_tree().current_scene.add_child(coin)
-
 		coin.global_position = global_position
-		print("Coin instantiated at: ", coin.global_position)
 
-		var spread_per_drop := randf_range(12.0, 20.0)
+		var spread_per_drop := randf_range(18.0, 28.0)
 		var spread := spread_per_drop * sqrt(float(min_money_drops))
-		var angle := randf_range(0.0, TAU)
-		var direction := Vector2.RIGHT.rotated(angle)
-		var offset := direction * randf_range(spread * 0.4, spread)
+
+		var offset := Vector2.ZERO
+		var valid_position := false
+
+		for attempt in range(30):
+			var angle := randf_range(0.0, TAU)
+			var direction := Vector2.RIGHT.rotated(angle)
+			var distance := randf_range(spread * 0.4, spread)
+
+			var candidate_position := global_position + direction * distance
+			var local_position := tilemap.to_local(candidate_position)
+			var cell := tilemap.local_to_map(local_position)
+
+			if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+				continue
+
+			offset = candidate_position - global_position
+			valid_position = true
+			break
+
+		if not valid_position:
+			print("No valid coin landing position found. Using chest position.")
 
 		coin.play_animation(offset)

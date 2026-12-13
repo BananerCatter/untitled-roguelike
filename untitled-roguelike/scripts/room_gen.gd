@@ -5,11 +5,15 @@ signal move_player
 @export var starting_room: PackedScene
 @export var basic_room: PackedScene
 
+@export var key_pickup_scene: PackedScene
+@export var chest_scene: PackedScene
+
 @export var grid_width: int = 9
 @export var grid_height: int = 9
 
 @export var start_cell: Vector2i = Vector2i(2,8)
 @export var end_cell: Vector2i = Vector2i(6,1)
+
 
 @onready var generated_hallways: TileMapLayer = $GeneratedHallways
 
@@ -97,6 +101,11 @@ func _ready() -> void:
 	generate_branches(generated_path)
 	grid_print()
 	generate_rooms()
+	link_connected_doors()
+	generate_locked_doors()
+	var accessible_rooms := get_starting_accessible_rooms()
+	print("Starting accessible rooms: ", accessible_rooms.size())
+	print("Accessible room cells: ", accessible_rooms)
 	debug_room_collision_data(spawned_rooms[start_cell])
 	print("Start cell: ", start_cell)
 	print("start room exists: ", spawned_rooms.has(start_cell))
@@ -110,6 +119,8 @@ func _ready() -> void:
 	print("Failed connection data: ", failed_connections)
 	if failed_connections.is_empty():
 		generate_hallway_floors()
+		spawn_keys()
+		spawn_chests()
 		spawn_player()
 		create_minimap()
 		_on_room_entered(spawned_rooms[start_cell])
@@ -1522,12 +1533,13 @@ func spawn_player() -> void:
 	var start_room = spawned_rooms[start_cell]
 	#player = preload("res://scenes/player.tscn").instantiate()
 	#get_tree().current_scene.add_child(player)
-	
+	print("PLAYER PATH: ", player.get_path())
 	var tilemap = start_room.get_node("tilemap")
 	var room_center = tilemap.get_used_rect().get_center()
 	
 	player.global_position = tilemap.to_global(
 		tilemap.map_to_local(Vector2i(room_center))
+	
 	)
 
 func _on_room_discovered(cell: Vector2i) -> void:
@@ -1548,3 +1560,178 @@ func open_active_room() -> void:
 
 	active_encounter_room.open_doors()
 	active_encounter_room = null
+
+
+@export var locked_door_count: int = 2
+
+func generate_locked_doors() -> void:
+	var possible_connections: Array = []
+
+	for room_cell in room_connections:
+		for neighbor_cell in room_connections[room_cell]:
+			if room_cell < neighbor_cell:
+				possible_connections.append([room_cell, neighbor_cell])
+
+	possible_connections.shuffle()
+
+	var amount_to_lock := mini(locked_door_count, possible_connections.size())
+
+	for i in range(amount_to_lock):
+		var connection: Array = possible_connections[i]
+		var room_a: Vector2i = connection[0]
+		var room_b: Vector2i = connection[1]
+
+		var direction_a := get_first_marker(room_a, room_b)
+		var direction_b := get_opposite_marker(direction_a)
+
+		spawned_rooms[room_a].lock_door(direction_a)
+		spawned_rooms[room_b].lock_door(direction_b)
+
+		print("Locked connection: ", room_a, " <-> ", room_b)
+
+func get_starting_accessible_rooms() -> Array[Vector2i]:
+	var accessible_rooms: Array[Vector2i] = []
+	var visited: Dictionary = {}
+	var queue: Array[Vector2i] = [start_cell]
+
+	visited[start_cell] = true
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+		accessible_rooms.append(current)
+
+		for neighbor in room_connections[current]:
+			if visited.has(neighbor):
+				continue
+
+			var direction := get_first_marker(current, neighbor)
+
+			if spawned_rooms[current].locked_doors.has(direction):
+				continue
+
+			visited[neighbor] = true
+			queue.append(neighbor)
+
+	return accessible_rooms
+
+func link_connected_doors() -> void:
+	for room_cell in room_connections:
+		for neighbor_cell in room_connections[room_cell]:
+			if room_cell < neighbor_cell:
+				var room_a = spawned_rooms[room_cell]
+				var room_b = spawned_rooms[neighbor_cell]
+
+				var direction_a := get_first_marker(room_cell, neighbor_cell)
+				var direction_b := get_opposite_marker(direction_a)
+
+				room_a.connected_doors[direction_a] = {
+					"room": room_b,
+					"direction": direction_b
+				}
+
+				room_b.connected_doors[direction_b] = {
+					"room": room_a,
+					"direction": direction_a
+				}
+
+func spawn_keys() -> void:
+	var walkable_tiles: Array[Vector2i] = []
+
+	for y in range(6):
+		for x in range(6):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for y in range(3):
+		for x in range(7, 10):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for room_cell in spawned_rooms:
+		var room = spawned_rooms[room_cell]
+		var tilemap: TileMapLayer = room.get_node("tilemap")
+		var valid_cells: Array[Vector2i] = []
+
+		var used_rect := tilemap.get_used_rect()
+		var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
+		var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
+		var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
+		var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+
+		for cell in tilemap.get_used_cells():
+			if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+				continue
+
+			if cell.x < min_x or cell.x > max_x:
+				continue
+
+			if cell.y < min_y or cell.y > max_y:
+				continue
+
+			valid_cells.append(cell)
+
+		if valid_cells.is_empty():
+			push_warning("No valid central key positions in room: " + str(room_cell))
+			continue
+
+		var chosen_cell: Vector2i = valid_cells.pick_random()
+
+		var key = key_pickup_scene.instantiate()
+		room.add_child(key)
+		key.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
+
+func get_locked_away_rooms() -> Array[Vector2i]:
+	var accessible_rooms := get_starting_accessible_rooms()
+	var locked_away_rooms: Array[Vector2i] = []
+
+	for room_cell in spawned_rooms:
+		if room_cell in accessible_rooms:
+			continue
+
+		locked_away_rooms.append(room_cell)
+
+	return locked_away_rooms
+
+func spawn_chests() -> void:
+	var locked_away_rooms := get_locked_away_rooms()
+	print("Rooms behind locked doors: ", locked_away_rooms.size())
+	var walkable_tiles: Array[Vector2i] = []
+
+	for y in range(6):
+		for x in range(6):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for y in range(3):
+		for x in range(7, 10):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for room_cell in locked_away_rooms:
+		var room = spawned_rooms[room_cell]
+		var tilemap: TileMapLayer = room.get_node("tilemap")
+		var valid_cells: Array[Vector2i] = []
+
+		var used_rect := tilemap.get_used_rect()
+		var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
+		var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
+		var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
+		var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+
+		for cell in tilemap.get_used_cells():
+			if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+				continue
+
+			if cell.x < min_x or cell.x > max_x:
+				continue
+
+			if cell.y < min_y or cell.y > max_y:
+				continue
+
+			valid_cells.append(cell)
+
+		if valid_cells.is_empty():
+			push_warning("No valid central chest positions in room: " + str(room_cell))
+			continue
+
+		var chosen_cell: Vector2i = valid_cells.pick_random()
+
+		var chest = chest_scene.instantiate()
+		room.add_child(chest)
+		chest.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://byiq0sw6akv1j" path="res://scripts/room_gen.gd" id="1_bxlfd"]
 [ext_resource type="Texture2D" uid="uid://cwgguhtilirrv" path="res://assets/img/tiles/tileset3.png" id="2_wgowx"]
+[ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="2_wu2nr"]
+[ext_resource type="PackedScene" uid="uid://cq5m7r3f7j3vx" path="res://scenes/chest.tscn" id="3_iviw2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxlfd"]
 texture = ExtResource("2_wgowx")
@@ -166,6 +168,8 @@ sources/0 = SubResource("TileSetAtlasSource_bxlfd")
 
 [node name="DungeonTest" type="Node2D" unique_id=1570567108]
 script = ExtResource("1_bxlfd")
+key_pickup_scene = ExtResource("2_wu2nr")
+chest_scene = ExtResource("3_iviw2")
 end_cell = Vector2i(7, 8)
 
 [node name="GeneratedHallways" type="TileMapLayer" parent="." unique_id=1692071806]

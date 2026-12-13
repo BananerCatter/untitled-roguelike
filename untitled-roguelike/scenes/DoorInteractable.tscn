@@ -5,29 +5,50 @@
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="3_rwkr0"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="4_proji"]
 
+[sub_resource type="Resource" id="Resource_f4ya4"]
+script = ExtResource("2_38mtm")
+node_id = "start"
+dialogue_text = "You stand in front of a [gold]locked[/gold] door."
+next_node_id = "ask"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
 [sub_resource type="Resource" id="Resource_38mtm"]
-script = ExtResource("3_rwkr0")
-choice_text = "Open"
-destination_type = 2
-metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+script = ExtResource("2_38mtm")
+node_id = "ask"
+condition_type = 2
+condition_pass_node_id = "key"
+condition_fail_node_id = "keynot"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_rwkr0"]
 script = ExtResource("3_rwkr0")
-choice_text = "Leave"
+choice_text = "Yes"
+destination_type = 2
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_proji"]
+script = ExtResource("3_rwkr0")
+choice_text = "No"
 destination_type = 3
 metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 
-[sub_resource type="Resource" id="Resource_f4ya4"]
+[sub_resource type="Resource" id="Resource_u3hd8"]
 script = ExtResource("2_38mtm")
-node_id = "ask"
-dialogue_text = "You stand in front of a [gold]locked[/gold] door"
-choices = Array[ExtResource("3_rwkr0")]([SubResource("Resource_38mtm"), SubResource("Resource_rwkr0")])
+node_id = "key"
+dialogue_text = "Open the door?"
+choices = Array[ExtResource("3_rwkr0")]([SubResource("Resource_rwkr0"), SubResource("Resource_proji")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_udu51"]
+script = ExtResource("2_38mtm")
+node_id = "keynot"
+dialogue_text = "You don't have any keys."
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_qqcdk"]
 script = ExtResource("4_proji")
-start_node_id = "ask"
-nodes = Array[ExtResource("2_38mtm")]([SubResource("Resource_f4ya4")])
+start_node_id = "start"
+nodes = Array[ExtResource("2_38mtm")]([SubResource("Resource_f4ya4"), SubResource("Resource_38mtm"), SubResource("Resource_u3hd8"), SubResource("Resource_udu51")])
 metadata/_custom_type_script = "uid://c4mukunk1jmvk"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxf2m"]
@@ -35,7 +56,10 @@ size = Vector2(48, 48)
 
 [node name="DoorInteractable" type="Area2D" unique_id=1669681388]
 script = ExtResource("1_c81eg")
+interaction_type = 1
+character_name = "Door"
 default_conversation = SubResource("Resource_qqcdk")
+requires_small_key = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1645250396]
 shape = SubResource("RectangleShape2D_xxf2m")

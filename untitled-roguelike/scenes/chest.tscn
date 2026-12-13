@@ -1,31 +1,107 @@
 [gd_scene format=3 uid="uid://cq5m7r3f7j3vx"]
 
-[ext_resource type="Script" uid="uid://32bjyox5fcac" path="res://scenes/chest.gd" id="1_sy5e1"]
-[ext_resource type="Texture2D" uid="uid://bhp2st6ykjigg" path="res://assets/img/animation/Sprite-0001-Sheet.png" id="2_gqd3d"]
+[ext_resource type="Texture2D" uid="uid://b3wlypjd8o0si" path="res://assets/img/tiles/tileset2.png" id="1_yhylo"]
+[ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="2_w02o5"]
+[ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="3_ilhio"]
+[ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="4_kg5gm"]
+[ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="5_8me8i"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
-atlas = ExtResource("2_gqd3d")
-region = Rect2(16, 0, 16, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpp5k"]
+size = Vector2(28, 28)
+
+[sub_resource type="Resource" id="Resource_lfymr"]
+script = ExtResource("3_ilhio")
+node_id = "start"
+dialogue_text = "The chest has a pretty glow to it."
+next_node_id = "next"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_udamv"]
+script = ExtResource("3_ilhio")
+node_id = "next"
+dialogue_text = "You wonder what could be inside of it and why it's even here?"
+next_node_id = "next 2"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_up8i7"]
+script = ExtResource("3_ilhio")
+node_id = "next 2"
+dialogue_text = "Such a beautiful chest in such a miserable place..."
+next_node_id = "ask"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_nnvde"]
+script = ExtResource("3_ilhio")
+node_id = "ask"
+condition_type = 2
+condition_pass_node_id = "key"
+condition_fail_node_id = "keynot"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_yhylo"]
+script = ExtResource("4_kg5gm")
+choice_text = "Yes"
+destination_type = 2
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_w02o5"]
+script = ExtResource("4_kg5gm")
+choice_text = "No"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_sj8sc"]
+script = ExtResource("3_ilhio")
+node_id = "key"
+dialogue_text = "You have a [gold]key[/gold].[pause=0.6] Open the chest?"
+choices = Array[ExtResource("4_kg5gm")]([SubResource("Resource_yhylo"), SubResource("Resource_w02o5")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_euan8"]
+script = ExtResource("3_ilhio")
+node_id = "keynot"
+dialogue_text = "You don't have any keys."
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_xxf2m"]
+script = ExtResource("5_8me8i")
+start_node_id = "start"
+nodes = Array[ExtResource("3_ilhio")]([SubResource("Resource_lfymr"), SubResource("Resource_udamv"), SubResource("Resource_up8i7"), SubResource("Resource_nnvde"), SubResource("Resource_sj8sc"), SubResource("Resource_euan8")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
+
+[sub_resource type="Resource" id="Resource_ilhio"]
+script = ExtResource("3_ilhio")
+node_id = "chest_opened"
+dialogue_text = "You already opened it. [pause=0.7]Nothing about the chest interests you anymore."
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_hi67r"]
+script = ExtResource("5_8me8i")
+start_node_id = "chest_opened"
+nodes = Array[ExtResource("3_ilhio")]([SubResource("Resource_ilhio")])
+metadata/_custom_type_script = "uid://c4mukunk1jmvk"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lpp5k"]
 radius = 40.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpp5k"]
-size = Vector2(16, 16)
-
 [node name="Chest" type="StaticBody2D" unique_id=1494536464 groups=["enemy_navigation"]]
-script = ExtResource("1_sy5e1")
-open_sprite = SubResource("AtlasTexture_oprun")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=840863946]
-
-[node name="Area2D" type="Area2D" parent="." unique_id=980588563]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2144924347]
-shape = SubResource("CircleShape2D_lpp5k")
+texture = ExtResource("1_yhylo")
+region_enabled = true
+region_rect = Rect2(192, 128, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1949761183]
 shape = SubResource("RectangleShape2D_lpp5k")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[node name="ChestInteractable" type="Area2D" parent="." unique_id=980588563]
+script = ExtResource("2_w02o5")
+interaction_type = 1
+character_name = "Chest"
+default_conversation = SubResource("Resource_xxf2m")
+quest_completed_conversation = SubResource("Resource_hi67r")
+requires_small_key = true
+min_money_drops = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChestInteractable" unique_id=2144924347]
+shape = SubResource("CircleShape2D_lpp5k")

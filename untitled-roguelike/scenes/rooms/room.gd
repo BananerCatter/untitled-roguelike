@@ -12,6 +12,7 @@ const TILE_SIZE: int = 32
 var darkness_overlay: Polygon2D
 var door_blockers: Dictionary = {}
 var locked_doors: Dictionary = {}
+var connected_doors: Dictionary = {}
 var encounter_active: bool = false
 var encounter_completed: bool = false
 
@@ -87,16 +88,17 @@ func close_doors() -> void:
 
 		blocker.position = door.position
 		add_child(blocker)
+		
+		
+		if locked_doors.has(door.name):
+			var door_interactable: DoorInteractable = DOOR_INTERACTABLE_SCENE.instantiate()
+			door_interactable.room = self
+			door_interactable.direction = door.name
+			door_interactable.name = "DoorInteractable"
 
-		var door_interactable: DoorInteractable = DOOR_INTERACTABLE_SCENE.instantiate()
-		door_interactable.room = self
-		door_interactable.direction = door.name
-		door_interactable.position = Vector2.ZERO
-
-		blocker.add_child(door_interactable)
+			blocker.add_child(door_interactable)
 
 		door_blockers[door.name] = blocker
-
 
 func start_encounter() -> void:
 	if encounter_active or encounter_completed:
@@ -130,5 +132,16 @@ func lock_door(direction: String) -> void:
 	locked_doors[direction] = true
 
 func unlock_door(direction: String) -> void:
+	unlock_door_local(direction)
+
+	if connected_doors.has(direction):
+		var connection: Dictionary = connected_doors[direction]
+		var other_room = connection["room"]
+		var other_direction: String = connection["direction"]
+
+		other_room.unlock_door_local(other_direction)
+
+
+func unlock_door_local(direction: String) -> void:
 	locked_doors.erase(direction)
 	open_door(direction)
