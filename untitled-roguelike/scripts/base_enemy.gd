@@ -47,6 +47,7 @@ const COIN_DROP_SCENE = preload("uid://bydp2ju16k206")
 @export var max_money_drops:int
 var current_movement_state: String
 var current_attack_state: String
+var player_seen: bool
 
 func _ready() -> void:
 	stats._init()
@@ -62,6 +63,7 @@ func _ready() -> void:
 	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
 		if !held_item.give_projectile.is_connected(_shoot_projectile):
 			held_item.give_projectile.connect(_shoot_projectile)
+	exit_area.player=player
 	
 
 func spawn_money() -> void:
@@ -86,7 +88,7 @@ func _shoot_projectile(projectile:Projectile):
 	projectile.direction = held_item.transform.get_scale()
 	owner.add_child(projectile)
 	projectile.global_transform = held_item.muzzle.global_transform
-	print ("projectile.global_position")
+
 	
 	
 func _physics_process(_delta: float) -> void:
@@ -140,3 +142,10 @@ func _on_movement_state_machine_changed_state(state_name: String) -> void:
 
 func _on_attack_state_machine_changed_state(state_name: String) -> void:
 	current_attack_state = state_name
+
+
+func _on_exit_area_player_detected(_is_detected) -> void:
+	print("a")
+	player_seen = _is_detected
+	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
+		can_attack = _is_detected

@@ -15,5 +15,4 @@ func update(delta:float) -> void:
 
 
 func exit_state() -> void:
-	print("exit")
 	character.can_heavy= true

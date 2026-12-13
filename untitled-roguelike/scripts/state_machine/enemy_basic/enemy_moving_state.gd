@@ -24,6 +24,9 @@ func physics_update(delta:float) -> void:
 	character.direction=(current_agent_pos.direction_to(next_path_pos)).normalized()
 	if (character.player.global_position-character.global_position).length() < 30.0:
 		change_state.emit("idle")
+	if character.chase_type == character.CHASE_TYPE.AVOID:
+		if (character.player.global_position-character.global_position).length() < 50.0:
+			next_path_pos = - next_path_pos
 	character.velocity=character.speed*character.direction
 
 	#if character.can_dash && character.dash_cooldown.is_stopped():
@@ -41,6 +44,12 @@ func _on_nav_recalc_timer_timeout() -> void:
 			set_target_position(character.player.global_position)
 		character.CHASE_TYPE.PREDICT:
 			set_target_position(character.player.global_position+character.velocity.normalized()*80)
+		character.CHASE_TYPE.AVOID:
+			if character.player_seen:
+				set_target_position(character.player.global_position-character.velocity.normalized()*80)
+			else:
+				set_target_position(character.player.global_position)
+				
 	
 func actor_setup() ->void:
 	await get_tree().physics_frame
@@ -50,6 +59,7 @@ func set_target_position(position:Vector2) -> void:
 	navigation_agent.target_position = position
 
 func weapon_follow_path(delta:float):
-	if not character.held_item.animation.is_playing():
+	if character.player_seen:
+		print("a")
 		var direction = navigation_agent.target_position - character.held_item.global_position
 		character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, direction.angle(), delta*character.held_item.rotation_speed)
