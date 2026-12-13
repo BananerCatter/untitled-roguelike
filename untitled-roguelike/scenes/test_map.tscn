@@ -1,24 +1,15 @@
-[gd_scene format=3 uid="uid://wswnwq5ypg4o"]
+[gd_scene format=4 uid="uid://wswnwq5ypg4o"]
 
-[ext_resource type="Script" uid="uid://d0oqb5705hvbv" path="res://scripts/base_enemy.gd" id="1_a5r8l"]
+[ext_resource type="PackedScene" uid="uid://b0hcornef2rji" path="res://scenes/tileground.tscn" id="1_pw728"]
+[ext_resource type="PackedScene" uid="uid://fp7f7gtsbfy7" path="res://scenes/base_enemy.tscn" id="2_6gsqv"]
 [ext_resource type="Script" uid="uid://cyurnsedhb28p" path="res://scripts/stats.gd" id="3_u56q5"]
-[ext_resource type="Texture2D" uid="uid://bhp2st6ykjigg" path="res://assets/img/animation/Sprite-0001-Sheet.png" id="4_lcvph"]
-[ext_resource type="Script" uid="uid://0lss447kk81v" path="res://scripts/enemy_vision.gd" id="5_eukwx"]
-[ext_resource type="PackedScene" uid="uid://dh6nb4tly5ld2" path="res://scenes/enemy_info_control.tscn" id="6_lt4wf"]
-[ext_resource type="Script" uid="uid://c2qaivfsi7ncn" path="res://scripts/hurtbox.gd" id="7_i5tuv"]
-[ext_resource type="Resource" uid="uid://bwpwef0ycs4r5" path="res://resources/items/dagger.tres" id="7_o5gif"]
-[ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="8_uhu2c"]
-[ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle_state.gd" id="9_5nfov"]
-[ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="10_diphd"]
-[ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="11_hmnbr"]
-[ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="12_pmkf2"]
-[ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="13_pjm8e"]
-[ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="14_uv76m"]
-[ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="15_udium"]
-[ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="16_vo55k"]
-[ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="17_q4233"]
+[ext_resource type="PackedScene" uid="uid://cq5m7r3f7j3vx" path="res://scenes/chest.tscn" id="4_4mr4y"]
+[ext_resource type="Resource" uid="uid://bj6axf72wwwpp" path="res://resources/items/basic_potion.tres" id="6_6751p"]
+[ext_resource type="Script" uid="uid://ba6yum2ks6yf8" path="res://scripts/items/pickup.gd" id="8_uutrq"]
+[ext_resource type="PackedScene" uid="uid://bhcxrioq1v16e" path="res://scenes/weapons_in_hand/bow.tscn" id="9_6gsqv"]
+[ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="10_u56q5"]
 
-[sub_resource type="Resource" id="Resource_2rhgx"]
+[sub_resource type="Resource" id="Resource_pw728"]
 resource_local_to_scene = true
 script = ExtResource("3_u56q5")
 max_health_level = 100
@@ -28,235 +19,96 @@ base_defence = 10.0
 faction = 1
 metadata/_custom_type_script = "uid://cyurnsedhb28p"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_64ljx"]
-radius = 20.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sw3va"]
-atlas = ExtResource("4_lcvph")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2kb2m"]
-atlas = ExtResource("4_lcvph")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kegi0"]
-atlas = ExtResource("4_lcvph")
-region = Rect2(48, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_t1as8"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sw3va")
-}],
-"loop": 1,
-"name": &"chase",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2kb2m")
-}],
-"loop": 1,
-"name": &"dash",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kegi0")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_64ljx"]
-size = Vector2(16, 16)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_b013q"]
-radius = 100.0
+radius = 8.062152
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sw3va"]
-radius = 200.0
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6gsqv"]
+vertices = PackedVector2Array(947, 492, 979, 496, 919, 496, 915, 492, 887, 528, 887, 588, 876.21875, 575.21094, 876.21875, 531.21094, 1015, 464, 1015, 624, 979, 588, 915, 524, 919, 528, 855, 524, 851, 524, 832.21875, 531.21094, 819, 528, 855, 624, 1015, 300, 1015, 460, 979, 428, 979, 336, 855, 300, 887, 336, 851, 624, 819, 588, 832.21875, 575.21094, 851, 300, 851, 265.6875, 855, 265.71094, 691, 464, 656.84375, 464, 656.8594, 460, 691, 460, 1047.8438, 460, 1047.8516, 464, 855, 658.7031, 851, 658.71094, 691, 624, 727, 588, 727, 496, 887, 396, 855, 400, 851, 400, 819, 396, 819, 336, 691, 300, 727, 336, 727, 428, 947, 432, 919, 428, 915, 432, 915, 400, 919, 396, 791, 400, 787, 396, 787, 428, 791, 432, 759, 432, 759, 492, 787, 496, 791, 492, 791, 524, 787, 528)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 1), PackedInt32Array(11, 3, 2, 12), PackedInt32Array(11, 12, 4, 13), PackedInt32Array(14, 13, 4, 7, 15, 16), PackedInt32Array(10, 9, 17, 5), PackedInt32Array(18, 19, 20, 21), PackedInt32Array(22, 18, 21, 23), PackedInt32Array(6, 5, 17, 24, 25, 26), PackedInt32Array(26, 25, 16, 15), PackedInt32Array(27, 28, 29, 22), PackedInt32Array(30, 31, 32, 33), PackedInt32Array(34, 35, 8, 19), PackedInt32Array(36, 37, 24, 17), PackedInt32Array(25, 24, 38, 39), PackedInt32Array(39, 38, 30, 40), PackedInt32Array(22, 23, 41, 42, 43, 44, 45, 27), PackedInt32Array(46, 27, 45, 47), PackedInt32Array(33, 46, 47, 48), PackedInt32Array(42, 13, 14, 43), PackedInt32Array(19, 8, 1, 0, 49, 20), PackedInt32Array(50, 20, 49, 51), PackedInt32Array(50, 51, 52, 53), PackedInt32Array(41, 53, 52, 42), PackedInt32Array(44, 43, 54, 55), PackedInt32Array(56, 55, 54, 57), PackedInt32Array(56, 57, 58, 48), PackedInt32Array(30, 33, 48, 58, 59, 40), PackedInt32Array(60, 40, 59, 61), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(16, 63, 62, 14)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(643.6453, 250.91165, 1061.6434, 252.50354, 1062.0487, 672.5045, 642.0478, 672.9098)])
+source_geometry_mode = 1
+source_geometry_group_name = &"enemy_navigation"
+agent_radius = 14.0
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_b013q"]
-size = Vector2(5, 5)
+[sub_resource type="Resource" id="Resource_6gsqv"]
+resource_local_to_scene = true
+script = ExtResource("3_u56q5")
+damage_level = 2
+base_max_health = 300
+base_damage = 20.0
+base_defence = 10.0
+faction = 1
+metadata/_custom_type_script = "uid://cyurnsedhb28p"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
-radius = 20.0
+[sub_resource type="Resource" id="Resource_u56q5"]
+resource_local_to_scene = true
+script = ExtResource("3_u56q5")
+damage_level = 2
+base_max_health = 300
+base_damage = 20.0
+base_defence = 10.0
+faction = 1
+metadata/_custom_type_script = "uid://cyurnsedhb28p"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lpp5k"]
-radius = 25.0
+[node name="TestMap" type="Node2D" unique_id=1769787894]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vlovk"]
-radius = 12.0
+[node name="tilemap" parent="." unique_id=299476916 instance=ExtResource("1_pw728")]
+position = Vector2(708.99994, 349.99997)
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAMAAAABAAAAAQAIAAEAAAABAAEAAQAHAAIAAAACAAEAAQADAAMAAAACAAIAAQACAAQAAAADAAIAAQAHAAIAAAAEAAIAAQACAAQAAGAFAAMAAQAHAAIAAAAGAAMAAQAHAAIAAAAHAAMAAQAEAAQAADAIAAMAAQAEAAQAAFAIAAIAAQACAAQAAAAIAAEAAQAEAAQAAFAHAAEAAQAHAAIAAAAHAAAAAQAIAAEAAAAGAAAAAQAHAAIAAAAFAAAAAQACAAQAAAAEAAAAAQABAAQAAAADAAAAAQAEAAMAAAACAAAAAQAHAAIAAAAAAAEAAQABAAMAADAAAAIAAQABAAQAAAAAAAMAAQAEAAMAAAABAAMAAQAEAAMAAAACAAMAAQAHAAIAAAADAAMAAQAHAAIAAAAEAAMAAQADAAMAAAABAAIAAQABAAMAAGADAAEAAQAEAAQAAGAEAAEAAQABAAQAAGAFAAEAAQABAAQAAAAGAAEAAQACAAQAADAGAAIAAQACAAQAAGAFAAIAAQAHAAIAAAAHAAIAAQABAAMAAAAIAAAAAQAEAAMAAAAJAAAAAQAEAAQAAAAJAAEAAQACAAMAAGAJAAIAAQAEAAQAAGAJAAMAAQACAAMAAAAKAAIAAQAJAAEAAAAKAAEAAQAJAAEAAAAKAAAAAQAJAAEAAAACAAUAAQACAAQAAAAJAAUAAQADAAQAAFABAAcAAQACAAQAAGAFAAcAAQAEAAQAADAFAAUAAQABAAMAAAAIAAcAAQABAAQAAAAEAAYAAQABAAQAAGAJAAYAAQAEAAQAAFABAAYAAQAIAAEAAAADAAQAAQAHAAIAAAABAAQAAQAEAAQAAFABAAUAAQAHAAIAAAAEAAUAAQACAAQAAAAEAAQAAQAEAAQAAGAFAAQAAQAHAAIAAAAGAAQAAQACAAQAAFAHAAQAAQACAAQAAAAIAAQAAQADAAQAADAJAAQAAQABAAMAAGAKAAQAAQAJAAEAAAAKAAUAAQAJAAEAAAAKAAYAAQAJAAEAAAAKAAcAAQAJAAEAAAAJAAcAAQADAAQAAAAIAAYAAQACAAQAAAAIAAUAAQAEAAQAAFAHAAUAAQAHAAIAAAAHAAYAAQAIAAEAAAAHAAcAAQADAAQAAGAGAAYAAQAHAAIAAAAGAAUAAQAEAAQAADAGAAcAAQACAAQAAAAFAAYAAQADAAQAAFAEAAcAAQADAAQAAAADAAcAAQAEAAQAAAACAAcAAQACAAQAAGACAAYAAQAHAAIAAAADAAYAAQADAAQAAGADAAUAAQABAAQAAAACAAQAAQABAAQAAGAAAAQAAQABAAMAAAAAAAUAAQACAAQAAAAAAAYAAQAEAAQAADAAAAcAAQACAAQAAAABAAgAAQACAAQAAAACAAgAAQACAAQAADADAAgAAQAEAAQAAGAEAAgAAQABAAMAAAAFAAgAAQACAAQAAFAGAAgAAQACAAQAAAAHAAgAAQABAAQAAAAIAAgAAQAEAAQAAFAJAAgAAQABAAMAAAAKAAgAAQAJAAEAAAAAAAgAAQAEAAQAAGD+//3/AQAHAAAAAAD///3/AQAIAAAAAAAAAP3/AQAIAAAAAAABAP3/AQAIAAAAAAACAP3/AQAIAAAAAAADAP3/AQAIAAAAAAAFAP3/AQAIAAAAAAAGAP3/AQAIAAAAAAAHAP3/AQAIAAAAAAAIAP3/AQAIAAAAAAAJAP3/AQAIAAAAAAAKAP3/AQAJAAAAAAAKAP7/AQAJAAEAAAAKAP//AQAJAAEAAAAKAAkAAQAJAAIAAAAJAAkAAQAIAAIAAAAIAAkAAQAIAAIAAAAGAAkAAQAIAAIAAAAHAAkAAQAIAAIAAAAFAAkAAQAIAAIAAAADAAkAAQAIAAIAAAACAAkAAQAIAAIAAAABAAkAAQAIAAIAAAAAAAkAAQAIAAIAAAD//wkAAQAIAAIAAAD+/wkAAQAHAAIAAAD+/wgAAQAHAAEAAAD+/wcAAQAHAAEAAAD+/wYAAQAHAAEAAAD+/wUAAQAHAAEAAAD+/wQAAQAHAAEAAAD+/wIAAQAHAAEAAAD+/wAAAQAHAAEAAAD+/wEAAQAHAAEAAAD+////AQAHAAEAAAD+//7/AQAHAAEAAAD///7/AQACAAQAAAAHAP//AQACAAQAAAACAP7/AQACAAQAAAAFAP7/AQABAAQAAAAJAP//AQABAAMAAAABAP//AQABAAQAAAD//wgAAQABAAQAAAAIAP7/AQABAAQAAAD//wIAAQAEAAMAAAACAP//AQAEAAMAAAAAAP//AQAEAAMAAGAEAP//AQAEAAMAADD//wQAAQABAAQAAGD//wMAAQABAAQAAGD//wYAAQABAAQAAGD//wAAAQABAAQAAGD/////AQABAAQAAGAAAP7/AQABAAQAAGABAP7/AQABAAMAAFADAP7/AQABAAQAAAAEAP7/AQABAAMAAGADAP//AQABAAMAADAGAP7/AQABAAMAAFAHAP7/AQABAAMAAAAIAP//AQABAAMAAGAFAP//AQAEAAQAAAAGAP//AQAEAAQAADD//wEAAQAEAAQAAAD//wUAAQAEAAQAAGD//wcAAQAEAAQAAFAJAP7/AQACAAMAADA=")
 
-[node name="BaseEnemy" type="CharacterBody2D" unique_id=1743834607 node_paths=PackedStringArray("sprite", "dash_duration", "dash_cooldown", "dash_brake", "enter_area", "exit_area")]
-motion_mode = 1
-script = ExtResource("1_a5r8l")
-stats = SubResource("Resource_2rhgx")
-sprite = NodePath("AnimatedSprite2D")
-max_speed = 100.0
-speed = 80.0
-acceleration = 50.0
-dash_mult = 4.0
-item = ExtResource("7_o5gif")
-hitbox_shape = SubResource("CircleShape2D_64ljx")
-dash_duration = NodePath("DashDuration")
-dash_cooldown = NodePath("DashCooldown")
-dash_brake = NodePath("DashBrake")
-stamina = 100.0
-max_stamina = 100.0
-stamina_recovery = 24.0
-enter_area = NodePath("EnterArea")
-exit_area = NodePath("ExitArea")
-min_money_drops = 4
-max_money_drops = 6
+[node name="Chest" parent="." unique_id=1494536464 instance=ExtResource("4_4mr4y")]
+position = Vector2(854.2175, 553.21014)
+stats = SubResource("Resource_pw728")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329525684]
-sprite_frames = SubResource("SpriteFrames_t1as8")
-animation = &"chase"
+[node name="PotionPickupTest" type="Node2D" parent="." unique_id=208764771]
+position = Vector2(811.1893, 573.1492)
+script = ExtResource("8_uutrq")
+item = ExtResource("6_6751p")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1089423508]
-shape = SubResource("RectangleShape2D_64ljx")
+[node name="Area2D" type="Area2D" parent="PotionPickupTest" unique_id=919810364]
 
-[node name="EnterArea" type="Area2D" parent="." unique_id=1200492102]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea" unique_id=654154822]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PotionPickupTest/Area2D" unique_id=886880584]
+position = Vector2(-6.112152e-05, 6.0948667e-05)
 shape = SubResource("CircleShape2D_b013q")
 
-[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226 node_paths=PackedStringArray("raycast_holder")]
-script = ExtResource("5_eukwx")
-raycast_holder = NodePath("RaycastHolder")
+[node name="PotionPickupTest2" type="Node2D" parent="." unique_id=169918251]
+position = Vector2(889.18207, 578.2597)
+script = ExtResource("8_uutrq")
+item = ExtResource("6_6751p")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1447938003]
-shape = SubResource("CircleShape2D_sw3va")
-debug_color = Color(0, 0.6, 0.69803923, 0.05490196)
+[node name="Area2D" type="Area2D" parent="PotionPickupTest2" unique_id=1011981442]
 
-[node name="RaycastHolder" type="Node" parent="ExitArea" unique_id=1149584598]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PotionPickupTest2/Area2D" unique_id=1644934562]
+position = Vector2(-6.112152e-05, 6.0948667e-05)
+shape = SubResource("CircleShape2D_b013q")
 
-[node name="Raycast3" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1946031491]
-target_position = Vector2(200, 0)
-collision_mask = 2
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=339495014 groups=["enemy_navigation"]]
+navigation_polygon = SubResource("NavigationPolygon_6gsqv")
 
-[node name="Sprite2D" type="Sprite2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=279011686]
-texture = SubResource("PlaceholderTexture2D_b013q")
+[node name="BaseEnemy" parent="." unique_id=1743834607 instance=ExtResource("2_6gsqv")]
+top_level = true
+position = Vector2(852.4016, 423.20743)
+stats = SubResource("Resource_6gsqv")
+chase_type = 1
 
-[node name="Raycast2" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1866185096]
-target_position = Vector2(200, 0)
-collision_mask = 2
+[node name="BaseEnemy2" parent="." unique_id=127901477 instance=ExtResource("2_6gsqv")]
+top_level = true
+position = Vector2(715, 346)
+stats = SubResource("Resource_u56q5")
+held_item_scene = ExtResource("9_6gsqv")
+item = null
 
-[node name="Raycast1" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=740245287]
-target_position = Vector2(200, 0)
-collision_mask = 2
+[node name="KeyPickup" parent="." unique_id=1457663686 instance=ExtResource("10_u56q5")]
+position = Vector2(902, 597)
 
-[node name="StopArea" type="Area2D" parent="." unique_id=527975177]
+[node name="KeyPickup2" parent="." unique_id=62946660 instance=ExtResource("10_u56q5")]
+position = Vector2(727, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StopArea" unique_id=1435666555]
-shape = SubResource("CircleShape2D_2kb2m")
-disabled = true
+[node name="KeyPickup3" parent="." unique_id=430942422 instance=ExtResource("10_u56q5")]
+position = Vector2(752, 608)
 
-[node name="DashDuration" type="Timer" parent="." unique_id=1628053114]
-wait_time = 0.6
-one_shot = true
+[node name="KeyPickup4" parent="." unique_id=1762121850 instance=ExtResource("10_u56q5")]
+position = Vector2(779, 605)
 
-[node name="DashCooldown" type="Timer" parent="." unique_id=1956792]
-wait_time = 0.8
-one_shot = true
-
-[node name="DashBrake" type="Timer" parent="." unique_id=1738423556]
-one_shot = true
-
-[node name="EnemyInfo" parent="." unique_id=1269603442 instance=ExtResource("6_lt4wf")]
-unique_name_in_owner = true
-
-[node name="AttackRange" type="Area2D" parent="." unique_id=1648761200]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=1598724817]
-shape = SubResource("CircleShape2D_lpp5k")
-
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1655696417]
-script = ExtResource("7_i5tuv")
-metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1018844325]
-shape = SubResource("CircleShape2D_vlovk")
-debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
-
-[node name="MovementStateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
-script = ExtResource("8_uhu2c")
-initial_state = NodePath("IDLE")
-character = NodePath("..")
-metadata/_custom_type_script = "uid://dvvx7oyset3k2"
-
-[node name="IDLE" type="Node" parent="MovementStateMachine" unique_id=846488222 node_paths=PackedStringArray("character")]
-script = ExtResource("9_5nfov")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
-script = ExtResource("10_diphd")
-navigation_agent = NodePath("../../NavigationAgent2D")
-nav_recalc_timer = NodePath("../../NavigationRecalcTimer")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="DASH" type="Node" parent="MovementStateMachine" unique_id=808611559 node_paths=PackedStringArray("character")]
-script = ExtResource("11_hmnbr")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=230591432]
-debug_path_custom_color = Color(1, 0, 1, 1)
-
-[node name="NavigationRecalcTimer" type="Timer" parent="." unique_id=496996138]
-wait_time = 0.1
-autostart = true
-
-[node name="AttackStateMachine" type="Node" parent="." unique_id=936049845 node_paths=PackedStringArray("initial_state", "character")]
-script = ExtResource("8_uhu2c")
-initial_state = NodePath("RESET")
-character = NodePath("..")
-metadata/_custom_type_script = "uid://dvvx7oyset3k2"
-
-[node name="LIGHT_ATTACK" type="Node" parent="AttackStateMachine" unique_id=259491695 node_paths=PackedStringArray("character")]
-script = ExtResource("12_pmkf2")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="CHARGE" type="Node" parent="AttackStateMachine" unique_id=614042156 node_paths=PackedStringArray("character")]
-script = ExtResource("13_pjm8e")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="RESET" type="Node" parent="AttackStateMachine" unique_id=192391140 node_paths=PackedStringArray("character")]
-script = ExtResource("14_uv76m")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="HEAVY_ATTACK" type="Node" parent="AttackStateMachine" unique_id=1403951465 node_paths=PackedStringArray("character")]
-script = ExtResource("15_udium")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="BOW_PULL" type="Node" parent="AttackStateMachine" unique_id=636926636 node_paths=PackedStringArray("character")]
-script = ExtResource("16_vo55k")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="BOW_RELEASE" type="Node" parent="AttackStateMachine" unique_id=1463873923 node_paths=PackedStringArray("character")]
-script = ExtResource("17_q4233")
-character = NodePath("../..")
-metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
-[connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
-[connection signal="body_entered" from="ExitArea" to="ExitArea" method="_on_body_entered"]
-[connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
-[connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]
-[connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
-[connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
-[connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
-[connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
-[connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
-[connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]
+[connection signal="body_entered" from="PotionPickupTest/Area2D" to="PotionPickupTest" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="PotionPickupTest2/Area2D" to="PotionPickupTest2" method="_on_area_2d_body_entered"]
