@@ -1,32 +1,62 @@
 extends Area2D
 
-signal player_detected(_is_detected:bool)
+signal player_detected(can_see:bool)
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@export var raycast_1: RayCast2D
-@export var raycast_2: RayCast2D
-@export var raycast_3: RayCast2D
-var raycasts:Array[RayCast2D] = [raycast_1, raycast_2, raycast_3]
-var player: CharacterBody2D
+@onready var raycast_3: RayCast2D = $RaycastHolder/Raycast3
+@onready var raycast_2: RayCast2D = $RaycastHolder/Raycast2
+@onready var raycast_1: RayCast2D = $RaycastHolder/Raycast1
+var look_for_player: bool = false
+var raycasts:Array[RayCast2D]
+var player: Node2D
 @export var raycast_holder: Node
 
+func _ready() -> void:
+	for child:RayCast2D in raycast_holder.get_children():
+		for enemy_child in owner.get_children():
+			if enemy_child.is_class("CollisionObject2D"):
+				child.add_exception(enemy_child)
+		child.enabled = true
+		raycasts.append(child)
+	
 
-func _physics_process(delta: float) -> void:
-	if not player:
-		player_detected.emit(false)
+func _physics_process(_delta: float) -> void:
+	if !player:
+		return		
+
+	if look_for_player:
+		player_detected.emit(_is_detected(player))
+
+	
 		
-	if player && _is_detected(player):
-		player_detected.emit(true)
-		player=null
+	
 		
 func _is_detected(detected_player:Node2D) -> bool:
-	if detected_player != null:
-		print("ARRRGHHHH")
-		raycasts[1].look_at(detected_player.global_position -16*transform.y)
-		raycasts[2].look_at(detected_player.global_position)
-		raycasts[3].look_at(detected_player.global_position +16*transform.y)
+	raycasts[0].force_raycast_update()
+	raycasts[0].target_position=to_local((detected_player.global_position))+16*transform.y
+
+	raycasts[1].force_raycast_update()
+	raycasts[1].target_position=to_local((detected_player.global_position))
+
+	raycasts[2].force_raycast_update()
+	raycasts[2].target_position=to_local((detected_player.global_position)-16*transform.y)
+	
 	for raycast:RayCast2D in raycasts:
 		if raycast.is_colliding():
+			print(raycast.get_collider())
 			if raycast.get_collider().is_in_group("player"):
 				return true
 	return false
+
+func _on_body_entered(body:Node2D) -> void:
+	if body.is_in_group("player"):
+		look_for_player= true
+		
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		look_for_player = false
+		
+func _set_color(color:Color)->void:
+	collision_shape_2d.debug_color = color
