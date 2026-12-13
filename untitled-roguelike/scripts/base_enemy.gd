@@ -147,7 +147,5 @@ func _on_attack_state_machine_changed_state(state_name: String) -> void:
 
 func _on_exit_area_player_detected(_can_see:bool) -> void:
 	player_seen = _can_see
-	if !_can_see:
-		exit_area._set_color(Color.from_rgba8(255, 0, 0, 50))
 	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
-		can_attack = true
+		can_attack = _can_see
