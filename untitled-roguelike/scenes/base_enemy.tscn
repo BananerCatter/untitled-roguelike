@@ -79,6 +79,9 @@ radius = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_sw3va"]
 radius = 200.0
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_b013q"]
+size = Vector2(5, 5)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
 radius = 20.0
 
@@ -122,38 +125,30 @@ shape = SubResource("RectangleShape2D_64ljx")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea" unique_id=654154822]
 shape = SubResource("CircleShape2D_b013q")
 
-[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226 node_paths=PackedStringArray("raycast_1", "raycast_2", "raycast_3", "raycast_holder")]
+[node name="ExitArea" type="Area2D" parent="." unique_id=2080260226 node_paths=PackedStringArray("raycast_holder")]
 script = ExtResource("5_iix1n")
-raycast_1 = NodePath("RaycastHolder/Raycast1")
-raycast_2 = NodePath("RaycastHolder/Raycast2")
-raycast_3 = NodePath("RaycastHolder/Raycast3")
 raycast_holder = NodePath("RaycastHolder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1447938003]
 shape = SubResource("CircleShape2D_sw3va")
+debug_color = Color(0, 0.6, 0.69803923, 0.05490196)
 
-[node name="RaycastHolder" type="Node" parent="ExitArea" unique_id=1149584598]
+[node name="RaycastHolder" type="Node2D" parent="ExitArea" unique_id=34022017]
 
 [node name="Raycast3" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1946031491]
-target_position = Vector2(0, 200)
+target_position = Vector2(200, 0)
+collision_mask = 3
 
-[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=1909659845]
-points = PackedVector2Array(0, 0, 200, 0)
-width = 1.0
+[node name="Sprite2D" type="Sprite2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=279011686]
+texture = SubResource("PlaceholderTexture2D_b013q")
 
 [node name="Raycast2" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1866185096]
-target_position = Vector2(0, 200)
-
-[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast2" unique_id=85811450]
-points = PackedVector2Array(0, 0, 200, 0)
-width = 1.0
+target_position = Vector2(200, 0)
+collision_mask = 3
 
 [node name="Raycast1" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=740245287]
-target_position = Vector2(0, 200)
-
-[node name="Line2D" type="Line2D" parent="ExitArea/RaycastHolder/Raycast1" unique_id=1320232350]
-points = PackedVector2Array(0, 0, 200, 0)
-width = 1.0
+target_position = Vector2(200, 0)
+collision_mask = 3
 
 [node name="StopArea" type="Area2D" parent="." unique_id=527975177]
 
@@ -212,7 +207,6 @@ character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=230591432]
-debug_enabled = true
 debug_path_custom_color = Color(1, 0, 1, 1)
 
 [node name="NavigationRecalcTimer" type="Timer" parent="." unique_id=496996138]
@@ -257,7 +251,9 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
+[connection signal="body_entered" from="ExitArea" to="ExitArea" method="_on_body_entered"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
+[connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]
 [connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
 [connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]

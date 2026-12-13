@@ -3,6 +3,10 @@ signal item_clicked(item:Item, index:int)
 var displayed_item:Item
 var index: int =0
 var count:int 
+
+signal hovered(icon:HotbarIcon)
+signal unhovered(icon:HotbarIcon)
+
 @onready var amount_label: Label = $Label
 @onready var texture_rect: TextureRect = $TextureRect
 
@@ -25,3 +29,13 @@ func display(slot:ItemSlot):
 
 func _on_button_pressed() -> void:
 	item_clicked.emit(displayed_item, index)
+
+
+
+
+
+func _on_button_mouse_entered() -> void:
+	hovered.emit(self)
+
+func _on_button_mouse_exited() -> void:
+	unhovered.emit(self)

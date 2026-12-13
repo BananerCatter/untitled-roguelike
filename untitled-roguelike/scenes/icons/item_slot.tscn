@@ -8,6 +8,7 @@
 texture_filter = 1
 custom_minimum_size = Vector2(64, 64)
 scale = Vector2(2, 2)
+mouse_filter = 2
 script = ExtResource("1_b1id1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=125608403]
@@ -25,4 +26,8 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

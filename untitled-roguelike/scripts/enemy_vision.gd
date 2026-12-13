@@ -45,3 +45,16 @@ func _is_detected(detected_player: Node2D) -> bool:
 				return true
 
 	return false
+
+func _on_body_entered(body:Node2D) -> void:
+	if body.is_in_group("player"):
+		look_for_player= true
+		
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		look_for_player = false
+		
+func _set_color(color:Color)->void:
+	collision_shape_2d.debug_color = color

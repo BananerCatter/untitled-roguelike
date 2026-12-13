@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var label: Label = $Label
 @onready var currency_label: Label = $CurrencyLabel
 @onready var small_keys_label: Label = $SmallKeysLabel
+@export var item_info_panel: ItemInfoPanel
 
 var displayed_currency: float = 0.0
 var currency_tween: Tween
@@ -32,7 +33,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("inventory"):
 		inventory_dialogue.toggle(player.inventory)
 
+
+
+
 func _on_update_inventory():
+	
 	inventory_dialogue._on_update_inventory(player.inventory)
 
 func _process(_delta: float) -> void:
@@ -60,3 +65,14 @@ func _update_currency_display(value: float) -> void:
 
 func _on_small_keys_changed(amount: int) -> void:
 	small_keys_label.text = "Keys: " + str(amount)
+
+
+func _on_inventory_dialogue_icon_selected(item:Item, icon: HotbarIcon) -> void:
+	
+	item_info_panel.global_position.y = icon.global_position.y 
+	if icon.displayed_item:
+		item_info_panel.add_text(item,icon)
+		item_info_panel.show()
+	
+func _on_inventory_dialogue_icon_unselected(item:Item,icon: HotbarIcon) -> void:
+	item_info_panel.hide()

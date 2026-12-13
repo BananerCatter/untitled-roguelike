@@ -55,6 +55,7 @@ func _ready() -> void:
 	stats.on_death.connect(on_death)
 	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
+	exit_area.player=player
 	if item:
 		held_item = item.held_weapon.instantiate()
 	else:
@@ -63,7 +64,7 @@ func _ready() -> void:
 	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
 		if !held_item.give_projectile.is_connected(_shoot_projectile):
 			held_item.give_projectile.connect(_shoot_projectile)
-	exit_area.player=player
+	
 	
 
 func spawn_money() -> void:
@@ -144,8 +145,7 @@ func _on_attack_state_machine_changed_state(state_name: String) -> void:
 	current_attack_state = state_name
 
 
-func _on_exit_area_player_detected(_is_detected) -> void:
-	print("a")
-	player_seen = _is_detected
+func _on_exit_area_player_detected(_can_see:bool) -> void:
+	player_seen = _can_see
 	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
-		can_attack = _is_detected
+		can_attack = _can_see

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cwlq17rk5ao36"]
+
+[ext_resource type="Script" uid="uid://cssyuq5veh2f2" path="res://scenes/icons/item_info.gd" id="1_oop2m"]
+[ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="2_qcy8c"]
+
+[sub_resource type="FontVariation" id="FontVariation_3huio"]
+base_font = ExtResource("2_qcy8c")
+variation_embolden = 0.5
+
+[node name="ItemInfo" type="PanelContainer" unique_id=191221882 node_paths=PackedStringArray("rich_text_label")]
+custom_minimum_size = Vector2(256, 64)
+anchors_preset = -1
+offset_left = 74.0
+offset_right = 202.0
+offset_bottom = 32.0
+script = ExtResource("1_oop2m")
+rich_text_label = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=430392792]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_qcy8c")
+theme_override_fonts/bold_font = SubResource("FontVariation_3huio")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+scroll_active = false
