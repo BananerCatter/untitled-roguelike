@@ -133,22 +133,22 @@ raycast_holder = NodePath("RaycastHolder")
 shape = SubResource("CircleShape2D_sw3va")
 debug_color = Color(0, 0.6, 0.69803923, 0.05490196)
 
-[node name="RaycastHolder" type="Node" parent="ExitArea" unique_id=1149584598]
+[node name="RaycastHolder" type="Node2D" parent="ExitArea" unique_id=34022017]
 
 [node name="Raycast3" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1946031491]
 target_position = Vector2(200, 0)
-collision_mask = 2
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=279011686]
 texture = SubResource("PlaceholderTexture2D_b013q")
 
 [node name="Raycast2" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1866185096]
 target_position = Vector2(200, 0)
-collision_mask = 2
+collision_mask = 3
 
 [node name="Raycast1" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=740245287]
 target_position = Vector2(200, 0)
-collision_mask = 2
+collision_mask = 3
 
 [node name="StopArea" type="Area2D" parent="." unique_id=527975177]
 

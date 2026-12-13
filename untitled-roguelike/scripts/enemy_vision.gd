@@ -9,7 +9,7 @@ signal player_detected(can_see:bool)
 var look_for_player: bool = false
 var raycasts:Array[RayCast2D]
 var player: Node2D
-@export var raycast_holder: Node
+@export var raycast_holder: Node2D
 
 func _ready() -> void:
 	for child:RayCast2D in raycast_holder.get_children():
@@ -33,13 +33,13 @@ func _physics_process(_delta: float) -> void:
 		
 func _is_detected(detected_player:Node2D) -> bool:
 	raycasts[0].force_raycast_update()
-	raycasts[0].target_position=to_local((detected_player.global_position))+16*transform.y
+	raycasts[0].target_position=to_local((detected_player.global_position))+8*transform.y
 
 	raycasts[1].force_raycast_update()
 	raycasts[1].target_position=to_local((detected_player.global_position))
 
 	raycasts[2].force_raycast_update()
-	raycasts[2].target_position=to_local((detected_player.global_position)-16*transform.y)
+	raycasts[2].target_position=to_local((detected_player.global_position)-8*transform.y)
 	
 	for raycast:RayCast2D in raycasts:
 		if raycast.is_colliding():
