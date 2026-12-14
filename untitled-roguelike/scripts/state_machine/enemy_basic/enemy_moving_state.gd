@@ -23,7 +23,7 @@ func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed, character.max_speed, character.acceleration*delta)
 	clamp(character.speed, 0, character.max_speed)
 
-	if (character.player.global_position-character.global_position).length() < 50.0:
+	if (character.player.global_position-character.global_position).length() < 30.0:
 		change_state.emit("IDLE")
 	if character.chase_type == character.CHASE_TYPE.AVOID:
 		if (character.player.global_position-character.global_position).length() < 50.0:
