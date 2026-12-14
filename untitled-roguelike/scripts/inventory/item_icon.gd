@@ -30,10 +30,6 @@ func display(slot:ItemSlot):
 func _on_button_pressed() -> void:
 	item_clicked.emit(displayed_item, index)
 
-
-
-
-
 func _on_button_mouse_entered() -> void:
 	hovered.emit(self)
 

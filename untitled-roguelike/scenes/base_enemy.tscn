@@ -79,9 +79,6 @@ radius = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_sw3va"]
 radius = 200.0
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_b013q"]
-size = Vector2(5, 5)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
 radius = 20.0
 
@@ -138,9 +135,6 @@ debug_color = Color(0, 0.6, 0.69803923, 0.05490196)
 [node name="Raycast3" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1946031491]
 target_position = Vector2(200, 0)
 collision_mask = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="ExitArea/RaycastHolder/Raycast3" unique_id=279011686]
-texture = SubResource("PlaceholderTexture2D_b013q")
 
 [node name="Raycast2" type="RayCast2D" parent="ExitArea/RaycastHolder" unique_id=1866185096]
 target_position = Vector2(200, 0)

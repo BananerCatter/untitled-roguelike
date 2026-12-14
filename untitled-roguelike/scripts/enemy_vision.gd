@@ -1,49 +1,50 @@
 extends Area2D
 
-signal player_detected(_is_detected: bool)
+signal player_detected(can_see:bool)
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-
-@export var raycast_1: RayCast2D
-@export var raycast_2: RayCast2D
-@export var raycast_3: RayCast2D
-
-@export var raycast_holder: Node
-
-var raycasts: Array[RayCast2D] = []
-var player: CharacterBody2D
-
+@onready var raycast_3: RayCast2D = $RaycastHolder/Raycast3
+@onready var raycast_2: RayCast2D = $RaycastHolder/Raycast2
+@onready var raycast_1: RayCast2D = $RaycastHolder/Raycast1
+var look_for_player: bool = false
+var raycasts:Array[RayCast2D]
+var player: Node2D
+@export var raycast_holder: Node2D
 
 func _ready() -> void:
-	raycasts = [raycast_1, raycast_2, raycast_3]
+	for child:RayCast2D in raycast_holder.get_children():
+		for enemy_child in owner.get_children():
+			if enemy_child.is_class("CollisionObject2D"):
+				child.add_exception(enemy_child)
+		child.enabled = true
+		raycasts.append(child)
+	
 
-	for raycast in raycasts:
-		if raycast == null:
-			push_error("Enemy Vision: A RayCast2D reference is missing!")
+func _physics_process(_delta: float) -> void:
+	if !player:
+		return		
 
+	if look_for_player:
+		player_detected.emit(_is_detected(player))
 
-func _physics_process(delta: float) -> void:
-	if not player:
-		player_detected.emit(false)
+	
+		
+	
+		
+func _is_detected(detected_player:Node2D) -> bool:
+	raycasts[0].force_raycast_update()
+	raycasts[0].target_position=to_local((detected_player.global_position))+8*transform.y
 
-	if player and _is_detected(player):
-		player_detected.emit(true)
-		player = null
+	raycasts[1].force_raycast_update()
+	raycasts[1].target_position=to_local((detected_player.global_position))
 
-
-func _is_detected(detected_player: Node2D) -> bool:
-	if detected_player != null:
-		print("ARRRGHHHH")
-
-		raycasts[0].look_at(detected_player.global_position - 16 * transform.y)
-		raycasts[1].look_at(detected_player.global_position)
-		raycasts[2].look_at(detected_player.global_position + 16 * transform.y)
-
-	for raycast: RayCast2D in raycasts:
+	raycasts[2].force_raycast_update()
+	raycasts[2].target_position=to_local((detected_player.global_position)-8*transform.y)
+	
+	for raycast:RayCast2D in raycasts:
 		if raycast.is_colliding():
 			if raycast.get_collider().is_in_group("player"):
 				return true
-
 	return false
 
 func _on_body_entered(body:Node2D) -> void:
