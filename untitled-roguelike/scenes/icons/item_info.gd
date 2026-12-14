@@ -13,6 +13,7 @@ func add_text(item:Item,item_slot:HotbarIcon) ->void:
 		Item.TYPE.weapon_item:
 			rich_text_label.text = "[img]res://addons/at-icons/node/dagger.svg[/img] "
 	rich_text_label.text +=  '''[color=#f8e223]'''+item.name.to_pascal_case()+"[/color]" + "   X"+ str(item_slot.count)
+	item_data.text = item.description
 	await  item_slot.ready
 	
 	

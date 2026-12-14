@@ -4,7 +4,7 @@ class_name Item extends Resource
 @export var scene: PackedScene
 @export var icon: Texture2D
 @export var max_stack_size: int =1 
-
+@export var description: String
 enum TYPE  {
 	consumable_item,
 	weapon_item,

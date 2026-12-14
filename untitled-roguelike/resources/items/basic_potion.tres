@@ -16,4 +16,5 @@ name = "PotionBasic"
 scene = ExtResource("2_tc37n")
 icon = SubResource("AtlasTexture_0xbcx")
 max_stack_size = 10
+description = "Heals [color= #FF1010] 100[/color] HP"
 metadata/_custom_type_script = "uid://ccvw3e1f6ksos"

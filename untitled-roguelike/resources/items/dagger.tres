@@ -15,4 +15,5 @@ weapon_in_hand_scene = ExtResource("4_luexb")
 name = "dagger"
 scene = ExtResource("2_fgw4y")
 icon = SubResource("AtlasTexture_qkby0")
+description = "A basic sword. Deal [color=#ff1010] 5 [/color] damage + the character's current damage"
 metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
