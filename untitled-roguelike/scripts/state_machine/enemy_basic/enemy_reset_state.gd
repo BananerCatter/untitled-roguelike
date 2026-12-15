@@ -21,9 +21,8 @@ func decide_attack():
 		next_attack = "bow_pull"
 	
 func physics_update(delta:float) -> void:
-	if character.can_attack and character.current_movement_state !="dash" :
+	if character.can_attack and character.current_movement_state !="dash":
 		await get_tree().create_timer(0.1).timeout
 		change_state.emit(next_attack)
-	if next_attack == "bow_pull" and character.can_heavy and character.velocity != Vector2.ZERO and character.player_seen:
-
+	if next_attack == "bow_pull" and character.can_heavy and character.velocity != Vector2.ZERO and character.can_attack:
 		change_state.emit(next_attack)

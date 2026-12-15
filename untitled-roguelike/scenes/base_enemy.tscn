@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
 [ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="15_7mhd6"]
 [ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
+[ext_resource type="Script" uid="uid://q1ieirtm7phy" path="res://scripts/enemy_movement_controller.gd" id="18_pa6us"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -177,6 +178,12 @@ metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
 shape = SubResource("CircleShape2D_vlovk")
 debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
 
+[node name="MovementController" type="Node" parent="." unique_id=1878689399 node_paths=PackedStringArray("character", "navigation_agent", "nav_recalc_timer")]
+script = ExtResource("18_pa6us")
+character = NodePath("..")
+navigation_agent = NodePath("../NavigationAgent2D")
+nav_recalc_timer = NodePath("../NavigationRecalcTimer")
+
 [node name="MovementStateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("6_j4o54")
 initial_state = NodePath("IDLE")
@@ -188,10 +195,9 @@ script = ExtResource("7_rffmh")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
+[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("movement_controller", "character")]
 script = ExtResource("8_rffmh")
-navigation_agent = NodePath("../../NavigationAgent2D")
-nav_recalc_timer = NodePath("../../NavigationRecalcTimer")
+movement_controller = NodePath("../../MovementController")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
@@ -244,13 +250,14 @@ character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
+[connection signal="body_entered" from="EnterArea" to="ExitArea" method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
-[connection signal="body_entered" from="ExitArea" to="ExitArea" method="_on_body_entered"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]
 [connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
 [connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
+[connection signal="stop_moving" from="MovementController" to="MovementStateMachine/MOVING" method="_on_movement_controller_stop_moving"]
 [connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
 [connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]

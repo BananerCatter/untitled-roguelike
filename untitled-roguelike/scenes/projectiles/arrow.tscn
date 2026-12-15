@@ -4,7 +4,9 @@
 [ext_resource type="Resource" uid="uid://dvrclsevr7pgg" path="res://resources/projectiles/arrow.tres" id="2_iyfe7"]
 [ext_resource type="Texture2D" uid="uid://ctq82t7l8n5w2" path="res://assets/img/animation/bow-sheet.png" id="3_m2i7i"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_x53es"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pa6us"]
+radius = 5.0
+height = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iyfe7"]
 radius = 5.0
@@ -22,9 +24,8 @@ rotation = 0.7853982
 texture = ExtResource("3_m2i7i")
 
 [node name="HitboxTemplate" type="CollisionShape2D" parent="." unique_id=1259261522]
-visible = false
-rotation = 0.7853982
-shape = SubResource("CircleShape2D_x53es")
+position = Vector2(6, 0)
+shape = SubResource("CapsuleShape2D_pa6us")
 disabled = true
 debug_color = Color(0.9322512, 2.7338267e-05, 0.65152687, 0.41960785)
 
