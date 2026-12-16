@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dedkmj4o7fesk" path="res://scenes/weapons_in_hand/bow.gd" id="1_5c67r"]
 [ext_resource type="Texture2D" uid="uid://par27wmqdjf4" path="res://assets/img/animation/bow.png" id="2_poyfq"]
 [ext_resource type="PackedScene" uid="uid://bwvpnhdk40oq7" path="res://scenes/projectiles/arrow.tscn" id="2_x53es"]
-[ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_3b1y2"]
 [ext_resource type="Script" uid="uid://b4v4rnqlao4di" path="res://scenes/weapons_in_hand/bow_animation_manager.gd" id="5_poyfq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
@@ -295,7 +294,7 @@ states/release/position = Vector2(299, 168)
 transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "pull", SubResource("AnimationNodeStateMachineTransition_vk60v"), "pull", "release", SubResource("AnimationNodeStateMachineTransition_3b1y2"), "release", "RESET", SubResource("AnimationNodeStateMachineTransition_ic7gr")]
 graph_offset = Vector2(-423, 120)
 
-[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "muzzle", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+[node name="Bow" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "muzzle", "animation_tree", "animation_manager", "charge_timer")]
 script = ExtResource("1_5c67r")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -304,7 +303,6 @@ sprite = NodePath("PivotPoint/WeaponSprite")
 rotation_speed = 30
 damage = 10
 muzzle = NodePath("PivotPoint/Muzzle")
-attack_manager = NodePath("AttackManager")
 animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
@@ -326,10 +324,6 @@ position = Vector2(22, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=156080567]
 libraries/ = SubResource("AnimationLibrary_g5ps3")
-
-[node name="AttackManager" type="Node" parent="." unique_id=51463535 node_paths=PackedStringArray("weapon")]
-script = ExtResource("4_3b1y2")
-weapon = NodePath("..")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=798000752]
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")

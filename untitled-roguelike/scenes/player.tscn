@@ -8,9 +8,9 @@
 [ext_resource type="Script" uid="uid://c2qaivfsi7ncn" path="res://scripts/hurtbox.gd" id="4_dqkch"]
 [ext_resource type="Resource" uid="uid://bwpwef0ycs4r5" path="res://resources/items/dagger.tres" id="5_3v2ag"]
 [ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="5_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://dfll07nxric5u" path="res://scenes/status_effects/heal_tier_3.tscn" id="6_qfm1y"]
 [ext_resource type="Script" uid="uid://cj3ww4hu5c7a6" path="res://scripts/state_machine/player/player_idle_state.gd" id="6_smehm"]
 [ext_resource type="Script" uid="uid://bbco06uu7tguh" path="res://scripts/state_machine/player/player_moving_state.gd" id="7_fjrip"]
-[ext_resource type="PackedScene" uid="uid://dfll07nxric5u" path="res://scenes/status_effects/heal_tier_3.tscn" id="7_oprun"]
 [ext_resource type="Script" uid="uid://citdmimjycefb" path="res://scripts/state_machine/player/player_dash_state.gd" id="8_ur7pv"]
 [ext_resource type="Script" uid="uid://du6gbmxal54yt" path="res://scripts/state_machine/player/player_light_attack.gd" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://capf7a020fngu" path="res://scripts/status_effects/status_handler.gd" id="14_f1ej7"]
@@ -73,7 +73,7 @@ dash_cooldown = NodePath("DashCooldown")
 status_handler = NodePath("StatusHandler")
 hitbox_shape = SubResource("CircleShape2D_qhqgy")
 stamina_timer = NodePath("StaminaTimer")
-debug_status = ExtResource("7_oprun")
+debug_status = ExtResource("6_qfm1y")
 
 [node name="AttackStateMachine" type="Node" parent="." unique_id=1532846943 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("5_tuyoq")

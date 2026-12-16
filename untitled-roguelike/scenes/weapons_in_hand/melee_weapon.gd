@@ -29,6 +29,9 @@ var state_machine: AnimationNodeStateMachinePlayback
 @export var charge_timer: Timer
 var heavy_buff: StatBuff
 var charge_mult: float = 0
+@export var status_effects:Array[PackedScene]
+const ENCHANTED_SHADER_MATERIAL = preload("uid://886hxm7a06eq")
+
 
 
 func _ready() -> void:
@@ -45,10 +48,12 @@ func _ready() -> void:
 			charge_attack_animation_array.append(anim)
 		animation_manager.max_anim_index = max_item_index
 
+	
+
 
 func on_light_attack():
 	attack_manager.attack_type = attack_manager.ATTACK_TYPE.LIGHT_ATTACK
-	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1)
+	attack_manager._generate_hitbox(owner_stats, 0.4, 0.1,status_effects)
 	animation_manager._on_light_attack()
 	
 func on_heavy_attack_charge():
@@ -66,7 +71,7 @@ func on_heavy_attack():
 	if not charge_timer.is_stopped():
 		charge_timer.stop()
 
-	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, heavy_mult+charge_mult)
+	attack_manager._generate_hitbox(owner_stats, 0.5, 0.1, status_effects,heavy_mult+charge_mult)
 	animation_manager._on_charge_let_go()
 
 	

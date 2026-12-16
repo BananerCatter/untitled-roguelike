@@ -33,8 +33,11 @@ enum CHASE_TYPE{
 	PREDICT,
 	AVOID,
 }
-@onready var damage_bar: ProgressBar = %EnemyInfo/ProgressBar
+@onready var damage_bar: ProgressBar = %EnemyInfo/VBoxContainer/ProgressBar
 @export var chase_type: CHASE_TYPE = CHASE_TYPE.FOLLOW
+@export var status_handler: StatusHandler
+
+
 
 var direction: Vector2
 var dash_direction: Vector2
@@ -148,8 +151,8 @@ func _on_attack_state_machine_changed_state(state_name: String) -> void:
 
 func _on_exit_area_player_detected(_can_see:bool) -> void:
 	if player_found:
-		
 		player_seen = _can_see
-	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
-		if player_found:
+		if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
 			can_attack = _can_see
+	else:
+		can_attack = false

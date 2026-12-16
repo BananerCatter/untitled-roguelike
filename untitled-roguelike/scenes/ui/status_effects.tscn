@@ -20,6 +20,7 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_hj78y")
 script = ExtResource("1_hj78y")
 status_icon_scene = ExtResource("2_771n4")
+icon_size = 64
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1992802581]
 layout_mode = 2

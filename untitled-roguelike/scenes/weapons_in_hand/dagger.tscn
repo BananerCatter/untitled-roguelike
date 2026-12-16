@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://bdys774a07pvm" path="res://scenes/weapons_in_hand/melee_weapon.gd" id="1_n2p8t"]
 [ext_resource type="Texture2D" uid="uid://c1c5b4ikmgcuu" path="res://assets/img/animation/dagger_basic.png" id="2_ub7w6"]
 [ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_ub7w6"]
+[ext_resource type="Material" uid="uid://886hxm7a06eq" path="res://resources/shaders/enchanted_shader_material.tres" id="4_0hfqq"]
 [ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_72jd1"]
 [ext_resource type="Script" uid="uid://c4cbdrxvup733" path="res://scenes/weapons_in_hand/animation_manager.gd" id="5_g5ps3"]
+[ext_resource type="PackedScene" uid="uid://ddr44qq2plbm0" path="res://scenes/status_effects/poison_tier_1.tscn" id="6_63bi6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
 radius = 4.0
@@ -444,10 +446,12 @@ animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
+status_effects = Array[PackedScene]([ExtResource("6_63bi6")])
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
 [node name="WeaponSprite" type="Sprite2D" parent="PivotPoint" unique_id=2108815961]
+material = ExtResource("4_0hfqq")
 position = Vector2(16, 0)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_n2p8t")
@@ -488,6 +492,8 @@ weapon = NodePath("..")
 
 [node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
 one_shot = true
+
+[node name="PoisonTier1" parent="." unique_id=714957585 instance=ExtResource("6_63bi6")]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
