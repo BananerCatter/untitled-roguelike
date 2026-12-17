@@ -61,8 +61,10 @@ func _ready() -> void:
 	exit_area.player=player
 	if item:
 		held_item = item.held_weapon.instantiate()
+		held_item.item_from = item
 	else:
 		held_item = held_item_scene.instantiate()
+		
 	add_child(held_item)
 	if held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
 		if !held_item.give_projectile.is_connected(_shoot_projectile):
