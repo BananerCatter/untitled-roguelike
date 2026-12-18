@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
 [ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
 [ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
+[ext_resource type="Script" uid="uid://c6r77m58aorqd" path="res://scripts/state_machine/enemy_basic/enemy_retreat_state.gd" id="14_n7k8d"]
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
 [ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="15_7mhd6"]
 [ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
@@ -219,6 +220,12 @@ script = ExtResource("9_rffmh")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
+[node name="RETREAT" type="Node" parent="MovementStateMachine" unique_id=575768273 node_paths=PackedStringArray("movement_controller", "character")]
+script = ExtResource("14_n7k8d")
+movement_controller = NodePath("../../MovementController")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=230591432]
 avoidance_enabled = true
 radius = 100.0
@@ -267,6 +274,7 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_entered" from="EnterArea" to="ExitArea" method="_on_enter_area_body_entered"]
+[connection signal="body_entered" from="EnterArea" to="MovementStateMachine/MOVING" method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]

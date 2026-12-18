@@ -24,3 +24,8 @@ func physics_update(delta:float) -> void:
 
 func _on_movement_controller_stop_moving() -> void:
 	change_state.emit("idle")
+
+
+func _on_enter_area_body_entered(body: Node2D) -> void:
+	if character.chase_type == character.CHASE_TYPE.AVOID:
+		change_state.emit("retreat")

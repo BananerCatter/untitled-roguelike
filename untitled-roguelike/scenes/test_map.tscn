@@ -86,6 +86,7 @@ position = Vector2(715, 346)
 stats = SubResource("Resource_6gsqv")
 held_item_scene = ExtResource("9_6gsqv")
 item = null
+chase_type = 2
 
 [node name="KeyPickup" parent="." unique_id=1457663686 instance=ExtResource("10_u56q5")]
 position = Vector2(902, 597)
