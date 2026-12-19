@@ -21,7 +21,10 @@ A 2d game made in godot, for Linux, Windows and MacOS.
 * Buffs and status effects (Currently the only one in use is a tier 3 heal which gets applied when loading the level) ```Bn```
 * Dialogue and interactions `2s`
 * Multiple attack types `Bn`
-
+* A ranged enemy `bn`
+* A line of sight system `bn`
+* An item preview when hovering in the inventory `bn`
+* Improvements to the key and currency systems `2s`
 ```I was really hard stuck this week ngl, spent a lot of time getting the animation tree and state machines to work nicely```
 
 ### Controls:
@@ -46,9 +49,10 @@ A 2d game made in godot, for Linux, Windows and MacOS.
 For Linux and Windows, download the version for your system from the releases page, extract and run the provided executable. No further setup needed :D
 
 For MacOS, please refer to [this page in the godot docs](https://docs.godotengine.org/en/latest/tutorials/export/running_on_macos.html#app-is-signed-including-ad-hoc-signatures-but-not-notarized)
+* Also, as advised by a reviewer, I should include that you need to remove the quarantine attribute using xattr and then run codesign (the last step in the Godot tutorial), along with a ready-to-use command.
 
 ### Screenshots:
-<img width="1840" height="1045" alt="image" src="https://github.com/user-attachments/assets/d57a5a1c-dcd4-4f95-9cc4-b390251c0e12" />
-<img width="1840" height="1045" alt="image" src="https://github.com/user-attachments/assets/ce16d288-41fb-4e35-91f9-6bf7d6e63b17" />
-<img width="1840" height="1045" alt="image" src="https://github.com/user-attachments/assets/1a0c1d9b-4b34-4ce0-8df3-19a560df452e" />
+<img width="3770" height="2134" alt="Screenshot from 2026-12-14 19-53-28" src="https://github.com/user-attachments/assets/07ade61a-65df-4cd5-89e5-c5b528894635" />
+<img width="1861" height="1046" alt="Screenshot from 2026-12-14 19-55-11" src="https://github.com/user-attachments/assets/202873ae-cc5a-496f-97c6-9e4a655acbbe" />
+
 

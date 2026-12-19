@@ -13,7 +13,6 @@ func _ready() -> void:
 func add_status_effect(status:StatusEffect) ->void:
 
 	if status:
-
 		check_status(status)
 		update.emit(status_dict)
 		status._on_apply.connect(_run_status_function)
@@ -32,7 +31,8 @@ func check_status(status:StatusEffect) -> void:
 	if status:
 		var status_name:String = status.status_effect_data.status_effect_name.to_lower()
 		if status_dict.has(status_name):
-			if status.tier >= status_dict[status_name].tier:
+			await get_tree().physics_frame
+			if status.status_effect_data.tier >= status_dict[status_name].status_effect_data.tier:
 				status_dict[status_name].queue_free()
 				status_dict[status_name] = status
 

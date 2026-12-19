@@ -75,4 +75,5 @@ func _on_inventory_dialogue_icon_selected(item:Item, icon: HotbarIcon) -> void:
 		item_info_panel.show()
 	
 func _on_inventory_dialogue_icon_unselected(item:Item,icon: HotbarIcon) -> void:
+	item_info_panel.refresh_text()
 	item_info_panel.hide()

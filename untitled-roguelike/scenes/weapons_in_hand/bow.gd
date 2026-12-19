@@ -15,7 +15,6 @@ var max_item_index: int
 var item_from: Item
 var owner_stats: Stats
 var hitbox_position: Vector2
-@export var attack_manager: AttackManager
 @export var animation_tree: AnimationTree
 var state_machine: AnimationNodeStateMachinePlayback
 @export var animation_manager: Node

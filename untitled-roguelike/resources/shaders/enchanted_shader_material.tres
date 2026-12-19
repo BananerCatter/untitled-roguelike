@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://886hxm7a06eq"]
+
+[ext_resource type="Shader" uid="uid://cq5o7jkij8sd" path="res://resources/shaders/enchanted_shader.gdshader" id="1_d56mg"]
+
+[sub_resource type="Gradient" id="Gradient_0hfqq"]
+colors = PackedColorArray(0.7923747, 0.017543467, 0.9999998, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rko1p"]
+noise_type = 0
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vagij"]
+noise = SubResource("FastNoiseLite_rko1p")
+color_ramp = SubResource("Gradient_0hfqq")
+seamless = true
+
+[resource]
+shader = ExtResource("1_d56mg")
+shader_parameter/overlay_texture = SubResource("NoiseTexture2D_vagij")
+shader_parameter/zoom = 5.0000000596048
+shader_parameter/move_speed = 0.10000000149012
+shader_parameter/transparency = 60.0

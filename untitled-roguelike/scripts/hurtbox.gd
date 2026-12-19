@@ -1,6 +1,7 @@
 class_name Hurtbox extends Area2D
 var enabled: bool 
 @onready var owner_stats: Stats = owner.stats
+@onready var owner_status_handler:StatusHandler = owner.status_handler
 signal hit_received(damage:float)
 
 func _ready() -> void:
@@ -21,3 +22,11 @@ func receive_hit(damage:):
 		hit_received.emit(damage)
 	else:
 		return
+
+
+func receive_status(status_effects: Array[PackedScene]) -> void:
+	print(status_effects)
+	for status:PackedScene in status_effects:
+		print("Applied")
+			
+		owner_status_handler.add_status_effect.call_deferred(status.instantiate())

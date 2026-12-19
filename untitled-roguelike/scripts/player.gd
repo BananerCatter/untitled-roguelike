@@ -52,7 +52,8 @@ func _ready() -> void:
 	stamina_timer.one_shot = true
 	print(stamina_timer.wait_time)
 	await (get_tree().physics_frame)
-	stats._add_status_effect.emit(debug_status.instantiate())
+	if debug_status:
+		stats._add_status_effect.emit(debug_status.instantiate())
 
 func take_damage(damage:int) -> void:
 	stats.take_damage(damage)
@@ -92,17 +93,13 @@ func _on_item_selected(item:Item):
 			
 		if item.item_type == Item.TYPE.weapon_item:
 			if held_item && inventory.has_item(item):
-				inventory.remove_item(item)
-				inventory.add_item(held_item.item_from)
-				update_inventory.emit()
 				held_item.queue_free()
 
 			if inventory.has_item(item):	
 				held_item = item.held_weapon.instantiate()
 				held_item.item_from = item
 				add_child(held_item)
-				inventory.remove_item(item)
-				update_inventory.emit()
+
 
 func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
 	if inventory.has_item(key_item):

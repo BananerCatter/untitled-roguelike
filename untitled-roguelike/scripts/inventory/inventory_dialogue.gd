@@ -23,8 +23,10 @@ func _init_inventory() ->void :
 		initialized = true
 	else:
 		for child:HotbarIcon in grid_container.get_children():
-			child.hovered.connect(_on_hover)
-			child.unhovered.connect(_on_unhover)
+			if not child.hovered.is_connected(_on_hover):
+				child.hovered.connect(_on_hover)
+			if not child.unhovered.is_connected(_on_unhover):
+				child.unhovered.connect(_on_unhover)
 			hotbar_icons[child.index] = child
 	
 

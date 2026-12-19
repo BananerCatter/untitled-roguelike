@@ -10,13 +10,16 @@
 [ext_resource type="Script" uid="uid://dvvx7oyset3k2" path="res://scripts/state_machine/state_machine.gd" id="6_j4o54"]
 [ext_resource type="Script" uid="uid://7sj83wb6pg0r" path="res://scripts/state_machine/enemy_basic/enemy_idle_state.gd" id="7_rffmh"]
 [ext_resource type="Script" uid="uid://bwjyoh3onktui" path="res://scripts/state_machine/enemy_basic/enemy_moving_state.gd" id="8_rffmh"]
+[ext_resource type="Script" uid="uid://capf7a020fngu" path="res://scripts/status_effects/status_handler.gd" id="9_2ng5u"]
 [ext_resource type="Script" uid="uid://bm7mv4e8r1i1i" path="res://scripts/state_machine/enemy_basic/enemy_dash_state.gd" id="9_rffmh"]
 [ext_resource type="Script" uid="uid://c07kl2176lxfm" path="res://scripts/state_machine/enemy_basic/enemy_light_attack_state.gd" id="10_hf87f"]
 [ext_resource type="Script" uid="uid://b7hs8704w4vfx" path="res://scripts/state_machine/enemy_basic/enemy_charge_state.gd" id="12_ojwow"]
 [ext_resource type="Script" uid="uid://bu4xxyan3r4hm" path="res://scripts/state_machine/enemy_basic/enemy_reset_state.gd" id="13_tnr33"]
+[ext_resource type="Script" uid="uid://c6r77m58aorqd" path="res://scripts/state_machine/enemy_basic/enemy_retreat_state.gd" id="14_n7k8d"]
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
 [ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="15_7mhd6"]
 [ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
+[ext_resource type="Script" uid="uid://q1ieirtm7phy" path="res://scripts/enemy_movement_controller.gd" id="18_pa6us"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -88,7 +91,7 @@ radius = 25.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_vlovk"]
 radius = 12.0
 
-[node name="BaseEnemy" type="CharacterBody2D" unique_id=1743834607 node_paths=PackedStringArray("sprite", "dash_duration", "dash_cooldown", "dash_brake", "enter_area", "exit_area")]
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=1743834607 node_paths=PackedStringArray("sprite", "dash_duration", "dash_cooldown", "dash_brake", "enter_area", "exit_area", "status_handler")]
 motion_mode = 1
 script = ExtResource("1_sw3va")
 stats = SubResource("Resource_2rhgx")
@@ -107,6 +110,7 @@ max_stamina = 100.0
 stamina_recovery = 24.0
 enter_area = NodePath("EnterArea")
 exit_area = NodePath("ExitArea")
+status_handler = NodePath("StatusHandler")
 min_money_drops = 4
 max_money_drops = 6
 
@@ -161,8 +165,14 @@ one_shot = true
 [node name="DashBrake" type="Timer" parent="." unique_id=1738423556]
 one_shot = true
 
-[node name="EnemyInfo" parent="." unique_id=1269603442 instance=ExtResource("5_rfapk")]
+[node name="EnemyInfo" parent="." unique_id=1269603442 node_paths=PackedStringArray("character") instance=ExtResource("5_rfapk")]
 unique_name_in_owner = true
+anchors_preset = -1
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = -55.0
+offset_bottom = -15.0
+character = NodePath("..")
 
 [node name="AttackRange" type="Area2D" parent="." unique_id=1648761200]
 
@@ -177,6 +187,17 @@ metadata/_custom_type_script = "uid://c2qaivfsi7ncn"
 shape = SubResource("CircleShape2D_vlovk")
 debug_color = Color(0.9892697, 0, 0.29782167, 0.41960785)
 
+[node name="MovementController" type="Node" parent="." unique_id=1878689399 node_paths=PackedStringArray("character", "navigation_agent", "nav_recalc_timer")]
+script = ExtResource("18_pa6us")
+character = NodePath("..")
+navigation_agent = NodePath("../NavigationAgent2D")
+nav_recalc_timer = NodePath("../NavigationRecalcTimer")
+
+[node name="StatusHandler" type="Node" parent="." unique_id=22663678 node_paths=PackedStringArray("character")]
+script = ExtResource("9_2ng5u")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://capf7a020fngu"
+
 [node name="MovementStateMachine" type="Node" parent="." unique_id=79957621 node_paths=PackedStringArray("initial_state", "character")]
 script = ExtResource("6_j4o54")
 initial_state = NodePath("IDLE")
@@ -188,10 +209,9 @@ script = ExtResource("7_rffmh")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("navigation_agent", "nav_recalc_timer", "character")]
+[node name="MOVING" type="Node" parent="MovementStateMachine" unique_id=499489462 node_paths=PackedStringArray("movement_controller", "character")]
 script = ExtResource("8_rffmh")
-navigation_agent = NodePath("../../NavigationAgent2D")
-nav_recalc_timer = NodePath("../../NavigationRecalcTimer")
+movement_controller = NodePath("../../MovementController")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
@@ -200,7 +220,16 @@ script = ExtResource("9_rffmh")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
+[node name="RETREAT" type="Node" parent="MovementStateMachine" unique_id=575768273 node_paths=PackedStringArray("movement_controller", "character")]
+script = ExtResource("14_n7k8d")
+movement_controller = NodePath("../../MovementController")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=230591432]
+avoidance_enabled = true
+radius = 100.0
+debug_enabled = true
 debug_path_custom_color = Color(1, 0, 1, 1)
 
 [node name="NavigationRecalcTimer" type="Timer" parent="." unique_id=496996138]
@@ -244,13 +273,15 @@ character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
+[connection signal="body_entered" from="EnterArea" to="ExitArea" method="_on_enter_area_body_entered"]
+[connection signal="body_entered" from="EnterArea" to="MovementStateMachine/MOVING" method="_on_enter_area_body_entered"]
 [connection signal="body_exited" from="EnterArea" to="." method="_on_enter_area_body_exited"]
-[connection signal="body_entered" from="ExitArea" to="ExitArea" method="_on_body_entered"]
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]
 [connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
 [connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
+[connection signal="stop_moving" from="MovementController" to="MovementStateMachine/MOVING" method="_on_movement_controller_stop_moving"]
 [connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
 [connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]

@@ -141,6 +141,7 @@ offset_left = -2.0
 offset_top = -54.21997
 offset_right = 0.0
 offset_bottom = -52.21997
+icon_size = 64
 
 [node name="DialogueBox" parent="." unique_id=1808179620 instance=ExtResource("6_djwj0")]
 

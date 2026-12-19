@@ -6,15 +6,15 @@ var hitlog: Hitlog
 var weapon_damage: float
 var hitbox_position: Vector2
 var total_damage: float
-
-func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog, _position: Vector2 = Vector2.ZERO) -> void:
+var status_effects: Array[PackedScene]
+func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog, _position: Vector2 = Vector2.ZERO ,_status_effects: Array[PackedScene]= []) -> void:
 	attacker_stats=_attacker_stats
 	hitbox_lifetime=_hitbox_lifetime
 	shape=_shape
 	weapon_damage = _weapon_damage
 	hitlog = _hitlog
 	hitbox_position = _position
-
+	status_effects = _status_effects
 
 func _ready():
 	monitorable= false
@@ -50,6 +50,8 @@ func _on_area_entered(area: Area2D):
 			return
 		else:
 			hitlog.log_hit(hurbox_owner)
-	
-	
 	area.receive_hit(total_damage)
+	if not area.has_method("receive_status"):
+		return
+	area.receive_status(status_effects)
+	

@@ -33,23 +33,22 @@ func _physics_process(_delta: float) -> void:
 		
 func _is_detected(detected_player:Node2D) -> bool:
 	raycasts[0].force_raycast_update()
-	raycasts[0].target_position=to_local((detected_player.global_position))+8*transform.y
+	raycasts[0].target_position=to_local((detected_player.global_position+8*transform.y))
 
 	raycasts[1].force_raycast_update()
 	raycasts[1].target_position=to_local((detected_player.global_position))
 
 	raycasts[2].force_raycast_update()
-	raycasts[2].target_position=to_local((detected_player.global_position)-8*transform.y)
+	raycasts[2].target_position=to_local((detected_player.global_position-8*transform.y))
 	
 	for raycast:RayCast2D in raycasts:
 		if raycast.is_colliding():
-			if raycast.get_collider().is_in_group("player"):
+			if raycast.get_collider().is_in_group("player") && look_for_player:
 				return true
 	return false
 
-func _on_body_entered(body:Node2D) -> void:
-	if body.is_in_group("player"):
-		look_for_player= true
+
+
 		
 
 
@@ -59,3 +58,8 @@ func _on_body_exited(body: Node2D) -> void:
 		
 func _set_color(color:Color)->void:
 	collision_shape_2d.debug_color = color
+
+
+func _on_enter_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		look_for_player= true
