@@ -124,8 +124,10 @@ func _ready() -> void:
 	print("Failed connection data: ", failed_connections)
 	if failed_connections.is_empty():
 		generate_hallway_floors()
-		spawn_keys()
 		spawn_chests()
+		debug_progression_regions()
+		spawn_keys()
+		validate_progression()
 		spawn_player()
 		create_minimap()
 		_on_room_entered(spawned_rooms[start_cell])
@@ -1568,19 +1570,42 @@ func open_active_room() -> void:
 
 
 @export var locked_door_count: int = 2
+@export_range(1, 10) var min_locked_door_depth: int = 2
+var chest_rooms: Array[Vector2i] = []
+var spawned_key_counts: Dictionary = {}
 
 func generate_locked_doors() -> void:
+	var parent_map: Dictionary = {}
+	var depth_map: Dictionary = {}
+
+	var queue: Array[Vector2i] = [start_cell]
+
+	parent_map[start_cell] = start_cell
+	depth_map[start_cell] = 0
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+
+		for neighbor in room_connections[current]:
+			if depth_map.has(neighbor):
+				continue
+
+			parent_map[neighbor] = current
+			depth_map[neighbor] = depth_map[current] + 1
+			queue.append(neighbor)
+
 	var possible_connections: Array = []
 
-	for room_cell in room_connections:
-		for neighbor_cell in room_connections[room_cell]:
-			if room_cell < neighbor_cell:
-				if room_cell == start_cell or room_cell == end_cell:
-					continue
-				if neighbor_cell == start_cell or neighbor_cell == end_cell:
-					continue
+	for child_cell in parent_map:
+		if child_cell == start_cell or child_cell == end_cell:
+			continue
 
-				possible_connections.append([room_cell, neighbor_cell])
+		if depth_map[child_cell] < min_locked_door_depth:
+			continue
+
+		var parent_cell: Vector2i = parent_map[child_cell]
+
+		possible_connections.append([parent_cell, child_cell])
 
 	possible_connections.shuffle()
 
@@ -1619,7 +1644,11 @@ func generate_locked_doors() -> void:
 		spawned_rooms[room_a].lock_door(direction_a)
 		spawned_rooms[room_b].lock_door(direction_b)
 
-		print("Locked connection: ", room_a, " <-> ", room_b)
+		print(
+			"Locked connection: ",
+			room_a, " <-> ", room_b,
+			" | Depth: ", depth_map[room_b]
+		)
 
 	print("Locked doors placed: ", selected_connections.size(), "/", locked_door_count)
 
@@ -1668,7 +1697,27 @@ func link_connected_doors() -> void:
 					"direction": direction_a
 				}
 
+
 func spawn_keys() -> void:
+	spawned_key_counts.clear()
+	
+	var regions := get_progression_regions()
+
+	var parent_map: Dictionary = {}
+	var queue: Array[Vector2i] = [start_cell]
+
+	parent_map[start_cell] = start_cell
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+
+		for neighbor in room_connections[current]:
+			if parent_map.has(neighbor):
+				continue
+
+			parent_map[neighbor] = current
+			queue.append(neighbor)
+
 	var walkable_tiles: Array[Vector2i] = []
 
 	for y in range(6):
@@ -1679,38 +1728,128 @@ func spawn_keys() -> void:
 		for x in range(7, 10):
 			walkable_tiles.append(Vector2i(x, y))
 
-	for room_cell in spawned_rooms:
-		var room = spawned_rooms[room_cell]
-		var tilemap: TileMapLayer = room.get_node("tilemap")
-		var valid_cells: Array[Vector2i] = []
+	for i in range(regions.size()):
+		var region: Array = regions[i]
 
-		var used_rect := tilemap.get_used_rect()
-		var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
-		var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
-		var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
-		var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+		var outgoing_locks := 0
+		var region_chests := 0
 
-		for cell in tilemap.get_used_cells():
-			if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
-				continue
+		for room_cell in region:
+			if room_cell in chest_rooms:
+				region_chests += 1
 
-			if cell.x < min_x or cell.x > max_x:
-				continue
+		for room_cell in region:
+			for neighbor in room_connections[room_cell]:
+				if not parent_map.has(neighbor):
+					continue
 
-			if cell.y < min_y or cell.y > max_y:
-				continue
+				if parent_map[neighbor] != room_cell:
+					continue
 
-			valid_cells.append(cell)
+				var direction := get_first_marker(room_cell, neighbor)
+				var opposite_direction := get_opposite_marker(direction)
 
-		if valid_cells.is_empty():
-			push_warning("No valid central key positions in room: " + str(room_cell))
+				var current_locked: bool = spawned_rooms[room_cell].locked_doors.has(direction)
+				var neighbor_locked: bool = spawned_rooms[neighbor].locked_doors.has(opposite_direction)
+
+				if current_locked or neighbor_locked:
+					outgoing_locks += 1
+
+		var keys_required := outgoing_locks + region_chests
+
+		print("Region ", i + 1, " requires ", keys_required, " keys.")
+
+		if keys_required == 0:
+			spawned_key_counts[i]=0
 			continue
 
-		var chosen_cell: Vector2i = valid_cells.pick_random()
+		var room_candidates: Array[Vector2i] = []
+		var chest_room_candidates: Array[Vector2i] = []
 
-		var key = key_pickup_scene.instantiate()
-		room.add_child(key)
-		key.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
+		for room_cell in region:
+			if room_cell in chest_rooms:
+				chest_room_candidates.append(room_cell)
+			else:
+				room_candidates.append(room_cell)
+
+		room_candidates.shuffle()
+		chest_room_candidates.shuffle()
+		room_candidates.append_array(chest_room_candidates)
+
+		var room_positions: Dictionary = {}
+
+		for room_cell in room_candidates:
+			var room = spawned_rooms[room_cell]
+			var tilemap: TileMapLayer = room.get_node("tilemap")
+			var valid_cells: Array[Vector2i] = []
+
+			var used_rect := tilemap.get_used_rect()
+			var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
+			var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
+			var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
+			var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+
+			for cell in tilemap.get_used_cells():
+				if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+					continue
+
+				if cell.x < min_x or cell.x > max_x:
+					continue
+
+				if cell.y < min_y or cell.y > max_y:
+					continue
+
+				valid_cells.append(cell)
+
+			valid_cells.shuffle()
+
+			if not valid_cells.is_empty():
+				room_positions[room_cell] = valid_cells
+
+		var keys_spawned := 0
+
+		while keys_spawned < keys_required:
+			var spawned_this_round := false
+
+			for room_cell in room_candidates:
+				if keys_spawned >= keys_required:
+					break
+
+				if not room_positions.has(room_cell):
+					continue
+
+				var valid_cells: Array = room_positions[room_cell]
+
+				if valid_cells.is_empty():
+					continue
+
+				var chosen_cell: Vector2i = valid_cells.pop_back()
+
+				var room = spawned_rooms[room_cell]
+				var tilemap: TileMapLayer = room.get_node("tilemap")
+
+				var key = key_pickup_scene.instantiate()
+				room.add_child(key)
+				key.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
+
+				keys_spawned += 1
+				spawned_this_round = true
+
+				print("Key spawned in region ", i + 1, ", room: ", room_cell)
+
+			if not spawned_this_round:
+				break
+			
+		spawned_key_counts[i] = keys_spawned
+
+		if keys_spawned < keys_required:
+			push_warning(
+				"Region " + str(i + 1) + " needed " +
+				str(keys_required) + " keys, but only spawned " +
+				str(keys_spawned) + "."
+			)
+
+		print("Region ", i + 1, ": spawned ", keys_spawned, "/", keys_required, " keys.")
 
 func get_locked_away_rooms() -> Array[Vector2i]:
 	var accessible_rooms := get_starting_accessible_rooms()
@@ -1725,6 +1864,7 @@ func get_locked_away_rooms() -> Array[Vector2i]:
 	return locked_away_rooms
 
 func spawn_chests() -> void:
+	chest_rooms.clear()
 	var eligible_rooms := get_locked_away_rooms()
 	eligible_rooms.shuffle()
 
@@ -1790,6 +1930,7 @@ func spawn_chests() -> void:
 		chest.global_position = tilemap.to_global(tilemap.map_to_local(chosen_cell))
 
 		selected_rooms.append(room_cell)
+		chest_rooms.append(room_cell)
 
 		print("Chest spawned in room: ", room_cell)
 
@@ -1818,3 +1959,184 @@ func get_room_distance(start: Vector2i, target: Vector2i) -> int:
 			queue.append(neighbor)
 
 	return 999999
+
+func get_progression_regions() -> Array:
+	var regions: Array = []
+	var visited: Dictionary = {}
+
+	for room_cell in spawned_rooms:
+		if visited.has(room_cell):
+			continue
+
+		var region: Array[Vector2i] = []
+		var queue: Array[Vector2i] = [room_cell]
+
+		visited[room_cell] = true
+
+		while not queue.is_empty():
+			var current: Vector2i = queue.pop_front()
+			region.append(current)
+
+			for neighbor in room_connections[current]:
+				if visited.has(neighbor):
+					continue
+
+				var direction := get_first_marker(current, neighbor)
+
+				if spawned_rooms[current].locked_doors.has(direction):
+					continue
+
+				visited[neighbor] = true
+				queue.append(neighbor)
+
+		regions.append(region)
+
+	return regions
+
+func debug_progression_regions() -> void:
+	var regions := get_progression_regions()
+
+	var parent_map: Dictionary = {}
+	var queue: Array[Vector2i] = [start_cell]
+
+	parent_map[start_cell] = start_cell
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+
+		for neighbor in room_connections[current]:
+			if parent_map.has(neighbor):
+				continue
+
+			parent_map[neighbor] = current
+			queue.append(neighbor)
+
+	print("\n========== PROGRESSION REGIONS ==========")
+
+	for i in range(regions.size()):
+		var region: Array = regions[i]
+		var outgoing_locks := 0
+		var region_chests := 0
+
+		for room_cell in region:
+			if room_cell in chest_rooms:
+				region_chests += 1
+
+			for neighbor in room_connections[room_cell]:
+				if parent_map[neighbor] != room_cell:
+					continue
+
+				var direction := get_first_marker(room_cell, neighbor)
+				var opposite_direction := get_opposite_marker(direction)
+
+				var current_locked: bool = spawned_rooms[room_cell].locked_doors.has(direction)
+				var neighbor_locked: bool = spawned_rooms[neighbor].locked_doors.has(opposite_direction)
+
+				if current_locked or neighbor_locked:
+					outgoing_locks += 1
+
+		print("Region ", i + 1)
+		print("Rooms: ", region)
+		print("Outgoing locks: ", outgoing_locks)
+		print("Chests: ", region_chests)
+		print("Keys required: ", outgoing_locks + region_chests)
+
+	print("=========================================\n")
+
+func validate_progression() -> void:
+	print("\n========== PROGRESSION VALIDATION ==========")
+
+	var room_count: int = spawned_rooms.size()
+	var edge_count: int = 0
+
+	for room_cell in room_connections:
+		for neighbor in room_connections[room_cell]:
+			if room_cell < neighbor:
+				edge_count += 1
+
+	var parent_map: Dictionary = {}
+	var queue: Array[Vector2i] = [start_cell]
+
+	parent_map[start_cell] = start_cell
+
+	while not queue.is_empty():
+		var current: Vector2i = queue.pop_front()
+
+		for neighbor in room_connections[current]:
+			if parent_map.has(neighbor):
+				continue
+
+			parent_map[neighbor] = current
+			queue.append(neighbor)
+
+	var all_rooms_reachable: bool = parent_map.size() == room_count
+	var is_tree: bool = edge_count == room_count - 1
+
+	print("Rooms: ", room_count)
+	print("Connections: ", edge_count)
+	print("All rooms reachable: ", all_rooms_reachable)
+	print("Dungeon is a tree: ", is_tree)
+
+	if not all_rooms_reachable:
+		push_error("PROGRESSION VALIDATION FAILED: Some rooms are unreachable!")
+
+	if not is_tree:
+		push_warning("Dungeon is not a tree. Progression validation may need adjustment.")
+
+	var regions := get_progression_regions()
+	var all_regions_valid: bool = true
+
+	for i in range(regions.size()):
+		var region: Array = regions[i]
+		var outgoing_locks: int = 0
+		var region_chests: int = 0
+
+		for room_cell in region:
+
+			if room_cell in chest_rooms:
+				region_chests += 1
+
+			for neighbor in room_connections[room_cell]:
+
+				if not parent_map.has(neighbor):
+					continue
+
+				if parent_map[neighbor] != room_cell:
+					continue
+
+				var direction := get_first_marker(room_cell, neighbor)
+				var opposite_direction := get_opposite_marker(direction)
+
+				var current_locked: bool = spawned_rooms[room_cell].locked_doors.has(direction)
+				var neighbor_locked: bool = spawned_rooms[neighbor].locked_doors.has(opposite_direction)
+
+				if current_locked or neighbor_locked:
+					outgoing_locks += 1
+
+		var keys_required: int = outgoing_locks + region_chests
+		var keys_spawned: int = int(spawned_key_counts.get(i, 0))
+
+		var region_valid: bool = keys_spawned == keys_required
+
+		print("\nRegion ", i + 1)
+		print("Outgoing locks: ", outgoing_locks)
+		print("Chests: ", region_chests)
+		print("Keys required: ", keys_required)
+		print("Keys spawned: ", keys_spawned)
+		print("Valid: ", region_valid)
+
+		if not region_valid:
+			all_regions_valid = false
+			push_error(
+				"Region " + str(i + 1) +
+				" does not have the correct number of keys!"
+			)
+
+	var progression_valid: bool = (
+		all_rooms_reachable
+		and is_tree
+		and all_regions_valid
+	)
+
+	print("\nOVERALL PROGRESSION: ", progression_valid)
+	print("============================================\n")
