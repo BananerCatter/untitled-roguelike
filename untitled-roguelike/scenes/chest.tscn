@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cq5m7r3f7j3vx"]
 
-[ext_resource type="Texture2D" uid="uid://b3wlypjd8o0si" path="res://assets/img/tiles/tileset2.png" id="1_yhylo"]
+[ext_resource type="Texture2D" uid="uid://cm0vh4jq43qm1" path="res://assets/img/interactable/betterchest.png" id="1_yhylo"]
 [ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="2_w02o5"]
 [ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="3_ilhio"]
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="4_kg5gm"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="5_8me8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpp5k"]
-size = Vector2(28, 28)
+size = Vector2(28, 30)
 
 [sub_resource type="Resource" id="Resource_lfymr"]
 script = ExtResource("3_ilhio")
@@ -88,8 +88,9 @@ radius = 40.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=840863946]
 texture = ExtResource("1_yhylo")
+hframes = 4
 region_enabled = true
-region_rect = Rect2(192, 128, 32, 32)
+region_rect = Rect2(0, 0, 128, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1949761183]
 shape = SubResource("RectangleShape2D_lpp5k")

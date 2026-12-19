@@ -18,6 +18,9 @@ const MARKER_MENU_HEIGHT := 2 * MARKER_MENU_CELL_SIZE + MARKER_MENU_PADDING * 2
 
 const MARKER_CLICK_RADIUS := 8.0
 
+const KEY_ICON: Texture2D = preload("res://assets/img/ui/keyicon.png")
+var chest_sheet: Texture2D
+
 @export var background_color: Color=("#1c1c1c")
 @export_range(0.0,1.0) var background_opacity: float = 0.80
 
@@ -59,6 +62,9 @@ signal room_discovered(cell: Vector2i)
 var room_visibility: Dictionary = {}
 
 func _ready() -> void:
+	chest_sheet = preload("res://assets/img/interactable/betterchest.png")
+	print("Chest texture size: ", chest_sheet.get_size())
+
 	custom_minimum_size = Vector2(320,320)
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -236,6 +242,12 @@ func _draw() -> void:
 
 			draw_line(point_a,point_b,Color("#A0A9B8"), maxf(3.0, scale_factor * 5.0))
 
+	draw_room_items(
+		map_bounds,
+		scale_factor,
+		map_offset
+	)
+	
 	for marker in markers:
 		var marker_position = world_to_map(
 			marker["position"],
@@ -324,6 +336,77 @@ func map_to_world(map_position: Vector2) -> Vector2:
 	return last_draw_map_bounds.position + (
 		map_position - last_draw_offset
 	) / last_draw_scale
+
+func draw_room_items(
+	map_bounds: Rect2,
+	scale_factor: float,
+	map_offset: Vector2
+) -> void:
+	for cell in room_data:
+		if room_visibility[cell] != RoomVisibility.DISCOVERED:
+			continue
+
+		var room = room_data[cell]
+		var objects = room.find_children("*", "", true, false)
+
+		for object in objects:
+			var map_position := world_to_map(
+				object.global_position,
+				map_bounds,
+				scale_factor,
+				map_offset
+			)
+
+			var icon_size := Vector2(16.0, 16.0)
+
+			var destination_rect := Rect2(
+				map_position - icon_size / 2.0,
+				icon_size
+			)
+
+			if object is KeyPickup:
+				if object.collected:
+					continue
+
+				draw_texture_rect(
+					KEY_ICON,
+					destination_rect,
+					false
+				)
+
+			elif object is Interactable:
+				if object.interaction_type != Interactable.InteractionType.OBJECT:
+					continue
+
+				if object.object_opened:
+					continue
+
+				var chest_sprite: Sprite2D = object.get_parent().get_node_or_null("Sprite2D")
+				if chest_sprite != null:
+					print(
+						"Frame: ", chest_sprite.frame,
+						" | HFrames: ", chest_sprite.hframes,
+						" | VFrames: ", chest_sprite.vframes,
+						" | Texture size: ", chest_sprite.texture.get_size(),
+						" | Region enabled: ", chest_sprite.region_enabled,
+						" | Region rect: ", chest_sprite.region_rect
+					)
+
+				if chest_sprite == null:
+					continue
+
+				var source_rect := Rect2(
+					chest_sprite.frame * 32,
+					0,
+					32,
+					32
+				)
+
+				draw_texture_rect_region(
+					chest_sheet,
+					destination_rect,
+					source_rect
+				)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -586,12 +669,10 @@ func handle_marker_selection(mouse_position: Vector2) -> void:
 
 	var marker_index := row * MARKER_MENU_COLUMNS + column
 
-	# Remove any existing marker of this type, regardless of its room.
 	for i in range(markers.size() - 1, -1, -1):
 		if markers[i]["index"] == marker_index:
 			markers.remove_at(i)
 
-	# Place the new marker at the exact position where the menu was opened.
 	markers.append({
 		"cell": marker_menu_target,
 		"position": marker_menu_target_position,

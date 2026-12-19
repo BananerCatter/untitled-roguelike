@@ -109,6 +109,7 @@ func interact(interacting_player: Player) -> void:
 
 	interacting_player.get_items_from_chest(loot_table, key_item)
 	object_opened = true
+	play_chest_animation()
 	spawn_chest_money()
 	print("Chest opened!")
 
@@ -170,3 +171,20 @@ func spawn_chest_money() -> void:
 			print("No valid coin landing position found. Using chest position.")
 
 		coin.play_animation(offset)
+
+func play_chest_animation() -> void:
+	var chest_sprite: Sprite2D = get_parent().get_node_or_null("Sprite2D")
+
+	if chest_sprite == null:
+		return
+
+	chest_sprite.frame = 0
+
+	await get_tree().create_timer(0.06).timeout
+	chest_sprite.frame = 1
+
+	await get_tree().create_timer(0.06).timeout
+	chest_sprite.frame = 2
+
+	await get_tree().create_timer(0.06).timeout
+	chest_sprite.frame = 3

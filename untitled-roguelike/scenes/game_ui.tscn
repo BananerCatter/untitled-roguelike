@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://nq43bmotyqy5" path="res://scenes/progress_bar.tscn" id="2_rns2u"]
 [ext_resource type="Script" uid="uid://dueorwigpeuty" path="res://scripts/progress_bar.gd" id="3_u001w"]
 [ext_resource type="PackedScene" uid="uid://5k73nvky5g5v" path="res://scenes/inventory_dialogue.tscn" id="4_u2dgd"]
+[ext_resource type="Texture2D" uid="uid://8p1s68m2tfxv" path="res://assets/img/ui/keyicon.png" id="5_3huio"]
 [ext_resource type="PackedScene" uid="uid://cmqs5ppk6jh7q" path="res://scenes/ui/status_effects.tscn" id="5_bt76a"]
 [ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="5_e0pfi"]
 [ext_resource type="PackedScene" uid="uid://be0rdn0ddopxy" path="res://scenes/ui/DialogueBox.tscn" id="6_djwj0"]
@@ -119,21 +120,42 @@ offset_right = 40.0
 offset_bottom = 23.0
 metadata/_edit_use_anchors_ = true
 
-[node name="CurrencyLabel" type="Label" parent="." unique_id=671852869]
-offset_left = 53.0
-offset_top = 75.0
-offset_right = 250.0
-offset_bottom = 156.0
-theme_override_fonts/font = ExtResource("5_e0pfi")
-theme_override_font_sizes/font_size = 32
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1066450582]
+offset_left = 30.0
+offset_top = 100.0
+offset_right = 110.0
+offset_bottom = 180.0
+texture = ExtResource("5_3huio")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="SmallKeysLabel" type="Label" parent="." unique_id=1130548136]
-offset_left = 53.0
+offset_left = 130.0
 offset_top = 100.0
-offset_right = 250.0
-offset_bottom = 181.0
+offset_right = 210.00023
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 4
 theme_override_fonts/font = ExtResource("5_e0pfi")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 80
+
+[node name="CurrencyLabel" type="Label" parent="." unique_id=671852869]
+offset_left = 43.0
+offset_top = 56.0
+offset_right = 240.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("5_e0pfi")
+theme_override_font_sizes/font_size = 50
 
 [node name="StatusEffects" parent="." unique_id=2119364735 instance=ExtResource("5_bt76a")]
 unique_name_in_owner = true
@@ -141,7 +163,6 @@ offset_left = -2.0
 offset_top = -54.21997
 offset_right = 0.0
 offset_bottom = -52.21997
-icon_size = 64
 
 [node name="DialogueBox" parent="." unique_id=1808179620 instance=ExtResource("6_djwj0")]
 

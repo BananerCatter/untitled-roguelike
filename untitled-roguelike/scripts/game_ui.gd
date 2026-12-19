@@ -34,8 +34,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		inventory_dialogue.toggle(player.inventory)
 
 
-
-
 func _on_update_inventory():
 	
 	inventory_dialogue._on_update_inventory(player.inventory)
@@ -64,9 +62,8 @@ func _update_currency_display(value: float) -> void:
 	currency_label.text = "Coins: " + str(roundi(value))
 
 func _on_small_keys_changed(amount: int) -> void:
-	small_keys_label.text = "Keys: " + str(amount)
-
-
+	small_keys_label.text = str(amount)
+	
 func _on_inventory_dialogue_icon_selected(item:Item, icon: HotbarIcon) -> void:
 	
 	item_info_panel.global_position.y = icon.global_position.y 
