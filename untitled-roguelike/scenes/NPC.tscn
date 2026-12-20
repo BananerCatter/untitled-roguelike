@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://bf7ochexhkjp3"]
 
+[ext_resource type="Script" uid="uid://my5362nqgiqi" path="res://scripts/NPC.gd" id="1_jnjht"]
 [ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="1_mhefn"]
 [ext_resource type="Resource" uid="uid://bpwa7885g23fg" path="res://resources/dialogue/test_conversation.tres" id="2_6xvi5"]
 [ext_resource type="Resource" uid="uid://dgw2u08aq3nrj" path="res://resources/dialogue/quest_accepted_conversation_test.tres" id="3_ktgr7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxf2m"]
-size = Vector2(24, 54)
+size = Vector2(18, 50)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ctap"]
-size = Vector2(40, 78)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jnjht"]
+radius = 21.0
+height = 67.0
 
 [node name="Npc" type="Node2D" unique_id=1775890083]
+script = ExtResource("1_jnjht")
 
 [node name="Body" type="Polygon2D" parent="." unique_id=1378272356]
 color = Color(0.98802453, 0.7547116, 0.39860487, 1)
@@ -27,11 +30,11 @@ color = Color(0.18449518, 0.12664282, 0.08230776, 1)
 polygon = PackedVector2Array(-5, -25, 5, -25, 0, -21)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1335411587]
+scale = Vector2(1.5, 1.5)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1199184477]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1551298016]
-position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_xxf2m")
 
 [node name="Interactable" type="Area2D" parent="." unique_id=1392438127]
@@ -41,5 +44,4 @@ default_conversation = ExtResource("2_6xvi5")
 quest_accepted_conversation = ExtResource("3_ktgr7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=848485116]
-position = Vector2(0, -7)
-shape = SubResource("RectangleShape2D_0ctap")
+shape = SubResource("CapsuleShape2D_jnjht")

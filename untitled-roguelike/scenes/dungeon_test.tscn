@@ -170,8 +170,8 @@ sources/0 = SubResource("TileSetAtlasSource_bxlfd")
 script = ExtResource("1_bxlfd")
 key_pickup_scene = ExtResource("2_wu2nr")
 chest_scene = ExtResource("3_iviw2")
-start_cell = Vector2i(2, 3)
-end_cell = Vector2i(8, 5)
+start_cell = Vector2i(1, 1)
+end_cell = Vector2i(8, 1)
 locked_door_count = 3
 
 [node name="GeneratedHallways" type="TileMapLayer" parent="." unique_id=1692071806]
