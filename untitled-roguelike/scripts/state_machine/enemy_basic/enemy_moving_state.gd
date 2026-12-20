@@ -10,6 +10,7 @@ func enter_state() ->void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func physics_update(delta:float) -> void:
+	
 	if (character.player.global_position-character.global_position).length() < 30.0:
 		change_state.emit("station")
 
@@ -36,6 +37,7 @@ func _on_enter_area_body_entered(body: Node2D) -> void:
 	if body == character.player:
 		if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen:
 			await get_tree().create_timer(0.3).timeout
+			print("AWAWAWA")
 			if character.player_seen:
 				print("EEK!")
 				change_state.emit("retreat")
