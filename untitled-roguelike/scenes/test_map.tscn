@@ -14,14 +14,14 @@
 radius = 8.062152
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_6gsqv"]
-vertices = PackedVector2Array(887, 528, 887, 588, 882.21875, 581.21094, 882.21875, 525.21094, 1015, 464, 1015, 624, 979, 588, 979, 496, 855, 624, 1015, 300, 1015, 460, 979, 428, 979, 336, 855, 300, 887, 336, 851, 624, 819, 588, 826.21875, 581.21094, 819, 528, 826.21875, 525.21094, 851, 300, 851, 265.6875, 855, 265.71094, 691, 464, 656.84375, 464, 656.8594, 460, 691, 460, 1047.8438, 460, 1047.8516, 464, 855, 658.7031, 851, 658.71094, 691, 624, 727, 588, 727, 496, 887, 396, 819, 396, 819, 336, 691, 300, 727, 336, 727, 428, 787, 428, 787, 396, 919, 396, 919, 428, 919, 496, 919, 528, 787, 528, 787, 496)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(6, 5, 8, 1), PackedInt32Array(9, 10, 11, 12), PackedInt32Array(13, 9, 12, 14), PackedInt32Array(2, 1, 8, 15, 16, 17), PackedInt32Array(17, 16, 18, 19), PackedInt32Array(20, 21, 22, 13), PackedInt32Array(23, 24, 25, 26), PackedInt32Array(27, 28, 4, 10), PackedInt32Array(29, 30, 15, 8), PackedInt32Array(16, 15, 31, 32), PackedInt32Array(32, 31, 23, 33), PackedInt32Array(13, 14, 34, 19, 35, 36, 20), PackedInt32Array(37, 20, 36, 38), PackedInt32Array(26, 37, 38, 39), PackedInt32Array(40, 41, 35, 19), PackedInt32Array(19, 34, 42, 43, 3), PackedInt32Array(44, 45, 0, 3), PackedInt32Array(18, 46, 47, 19), PackedInt32Array(43, 11, 10, 4, 7, 44), PackedInt32Array(43, 44, 3), PackedInt32Array(40, 19, 47, 39), PackedInt32Array(26, 39, 47, 33, 23)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(643.6453, 250.91165, 1061.6434, 252.50354, 1062.0487, 672.5045, 642.0478, 672.9098)])
+vertices = PackedVector2Array(979, 428, 979, 336, 1013.03906, 301, 1013.96094, 622.1094, 887, 528, 887, 588, 882.21875, 582.21094, 882.21875, 524.21094, 979, 588, 794.53906, 624, 819, 588, 826.21875, 582.21094, 691.03906, 301, 887, 336, 819, 528, 826.21875, 524.21094, 727, 588, 691.96094, 624, 727, 496, 819, 396, 819, 336, 885, 395, 885, 463, 919, 496, 919, 528, 888, 468, 787, 528, 787, 496, 887, 395, 727, 336, 787, 428, 787, 396, 888, 463, 934, 468, 934, 463, 937, 463, 979, 496, 937, 428, 727, 428)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 3, 9, 5), PackedInt32Array(6, 5, 9, 10, 11), PackedInt32Array(12, 2, 1, 13), PackedInt32Array(11, 10, 14, 15), PackedInt32Array(16, 10, 9, 17), PackedInt32Array(16, 17, 12, 18), PackedInt32Array(19, 20, 21, 22), PackedInt32Array(23, 24, 4, 7, 25), PackedInt32Array(15, 14, 26, 27, 22), PackedInt32Array(13, 28, 21, 20), PackedInt32Array(12, 13, 20), PackedInt32Array(12, 20, 29), PackedInt32Array(30, 31, 19, 22), PackedInt32Array(22, 32, 25, 7, 15), PackedInt32Array(33, 34, 35, 36), PackedInt32Array(35, 37, 0, 36), PackedInt32Array(12, 29, 38), PackedInt32Array(18, 12, 38), PackedInt32Array(27, 18, 38, 30, 22), PackedInt32Array(23, 25, 33, 36), PackedInt32Array(36, 0, 3), PackedInt32Array(36, 3, 8)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(677, 287, 1027, 287, 1028, 636, 678, 639)])
 source_geometry_mode = 1
 source_geometry_group_name = &"enemy_navigation"
 agent_radius = 14.0
 
-[sub_resource type="Resource" id="Resource_4mr4y"]
+[sub_resource type="Resource" id="Resource_6gsqv"]
 resource_local_to_scene = true
 script = ExtResource("3_u56q5")
 damage_level = 2
@@ -31,7 +31,7 @@ base_defence = 10.0
 faction = 1
 metadata/_custom_type_script = "uid://cyurnsedhb28p"
 
-[sub_resource type="Resource" id="Resource_36mki"]
+[sub_resource type="Resource" id="Resource_u56q5"]
 resource_local_to_scene = true
 script = ExtResource("3_u56q5")
 damage_level = 2
@@ -77,14 +77,14 @@ navigation_polygon = SubResource("NavigationPolygon_6gsqv")
 
 [node name="BaseEnemy" parent="." unique_id=1743834607 instance=ExtResource("2_6gsqv")]
 top_level = true
-position = Vector2(852.4016, 423.20743)
-stats = SubResource("Resource_4mr4y")
+position = Vector2(1001, 601)
+stats = SubResource("Resource_6gsqv")
 chase_type = 1
 
 [node name="BaseEnemy2" parent="." unique_id=127901477 instance=ExtResource("2_6gsqv")]
 top_level = true
 position = Vector2(715, 346)
-stats = SubResource("Resource_36mki")
+stats = SubResource("Resource_u56q5")
 held_item_scene = ExtResource("9_6gsqv")
 item = null
 chase_type = 2
@@ -101,7 +101,7 @@ position = Vector2(752, 608)
 [node name="KeyPickup4" parent="." unique_id=1762121850 instance=ExtResource("10_u56q5")]
 position = Vector2(779, 605)
 
-[node name="Npc" parent="." unique_id=1775890083 instance=ExtResource("9_u56q5")]
+[node name="Npc" parent="." unique_id=1775890083 groups=["enemy_navigation"] instance=ExtResource("9_u56q5")]
 position = Vector2(911, 429)
 
 [connection signal="body_entered" from="PotionPickupTest/Area2D" to="PotionPickupTest" method="_on_area_2d_body_entered"]

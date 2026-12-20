@@ -23,10 +23,14 @@ func receive_hit(damage:):
 	else:
 		return
 
+func enable() -> void:
+	enabled = true
+
+func disable() -> void:
+	enabled = false
 
 func receive_status(status_effects: Array[PackedScene]) -> void:
 	print(status_effects)
 	for status:PackedScene in status_effects:
-		print("Applied")
-			
+		print("Applied")	
 		owner_status_handler.add_status_effect.call_deferred(status.instantiate())
