@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cwgguhtilirrv" path="res://assets/img/tiles/tileset3.png" id="2_wgowx"]
 [ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="2_wu2nr"]
 [ext_resource type="PackedScene" uid="uid://cq5m7r3f7j3vx" path="res://scenes/chest.tscn" id="3_iviw2"]
+[ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="4_iviw2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxlfd"]
 texture = ExtResource("2_wgowx")
@@ -170,6 +171,8 @@ sources/0 = SubResource("TileSetAtlasSource_bxlfd")
 script = ExtResource("1_bxlfd")
 key_pickup_scene = ExtResource("2_wu2nr")
 chest_scene = ExtResource("3_iviw2")
+npc_scene = ExtResource("4_iviw2")
+min_npcs = 2
 start_cell = Vector2i(1, 1)
 end_cell = Vector2i(8, 1)
 locked_door_count = 3

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NPCConversationSet" format=3 uid="uid://crrcjxelqly3b"]
+
+[ext_resource type="Resource" uid="uid://bpwa7885g23fg" path="res://resources/dialogue/test_conversation.tres" id="1_fk4ve"]
+[ext_resource type="Script" uid="uid://c1hltiiigcp1t" path="res://scripts/NPCConversationSet.gd" id="1_n0ss5"]
+[ext_resource type="Resource" uid="uid://dgw2u08aq3nrj" path="res://resources/dialogue/quest_accepted_conversation_test.tres" id="2_he8jy"]
+
+[resource]
+script = ExtResource("1_n0ss5")
+default_conversation = ExtResource("1_fk4ve")
+quest_accepted_conversation = ExtResource("2_he8jy")
+metadata/_custom_type_script = "uid://c1hltiiigcp1t"
