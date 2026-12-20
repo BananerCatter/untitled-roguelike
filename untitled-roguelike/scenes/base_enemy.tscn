@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://c6r77m58aorqd" path="res://scripts/state_machine/enemy_basic/enemy_retreat_state.gd" id="14_n7k8d"]
 [ext_resource type="Script" uid="uid://bihs2vepmsnup" path="res://scripts/state_machine/enemy_basic/enemy_heavy_attack_state.gd" id="14_ojwow"]
 [ext_resource type="Script" uid="uid://dae03dlkwihhd" path="res://scripts/state_machine/enemy_basic/enemy_bow_pull_state.gd" id="15_7mhd6"]
+[ext_resource type="Script" uid="uid://bu6g0f78b2ph6" path="res://scripts/state_machine/enemy_basic/enemy_stationary_state.gd" id="15_in7xy"]
 [ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
 [ext_resource type="Script" uid="uid://q1ieirtm7phy" path="res://scripts/enemy_movement_controller.gd" id="18_pa6us"]
 
@@ -83,7 +84,7 @@ radius = 100.0
 radius = 200.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2kb2m"]
-radius = 20.0
+radius = 60.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lpp5k"]
 radius = 25.0
@@ -223,6 +224,13 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 [node name="RETREAT" type="Node" parent="MovementStateMachine" unique_id=575768273 node_paths=PackedStringArray("movement_controller", "character")]
 script = ExtResource("14_n7k8d")
 movement_controller = NodePath("../../MovementController")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
+[node name="STATION" type="Node" parent="MovementStateMachine" unique_id=174061558 node_paths=PackedStringArray("movement_controller", "stop_area", "character")]
+script = ExtResource("15_in7xy")
+movement_controller = NodePath("../../MovementController")
+stop_area = NodePath("../../StopArea")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 

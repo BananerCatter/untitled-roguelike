@@ -16,7 +16,7 @@ func _ready() -> void:
 		call_deferred("actor_setup")
 
 func physics_update(delta:float):
-	var current_agent_pos:Vector2= desired_position
+	var current_agent_pos:Vector2= character.global_position
 	var next_path_pos:Vector2= navigation_agent.get_next_path_position()
 	character.direction=(current_agent_pos.direction_to(next_path_pos)).normalized()
 	character.speed = move_toward(character.speed, character.max_speed, character.acceleration*delta)
@@ -40,13 +40,20 @@ func actor_setup() ->void:
 	
 func set_target_position(position:Vector2) -> void:
 	navigation_agent.target_position = position
+	
+func set_desired_position(position:Vector2) -> void:
+	desired_position = position
 
 func weapon_follow_path(delta:float):
 	if character.player_seen:
-		character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, character.global_position.angle(), delta*character.held_item.rotation_speed)
-	else:
-		var direction = navigation_agent.target_position - character.held_item.global_position
+		var direction: Vector2 = character.player.global_position - character.global_position
 		character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, direction.angle(), delta*character.held_item.rotation_speed)
+	else:
+		var direction: Vector2= navigation_agent.target_position - character.held_item.global_position
+		if character.current_movement_state != "retreat": 
+			character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, direction.angle(), delta*character.held_item.rotation_speed)
+		else:
+			character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, -(direction.angle()), delta*character.held_item.rotation_speed)
 
 
 func _on_nav_recalc_timer_timeout() -> void:

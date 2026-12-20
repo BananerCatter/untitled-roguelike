@@ -1,9 +1,10 @@
 extends State
 @export var movement_controller: EnemyMovement
-@onready var stop_area: Area2D = $"../../EnterArea"
+@export var stop_area: Area2D
+
 
 func enter_state() ->void:
-	print("uhhh")
+
 	if stop_area.body_entered.is_connected(_retreat):
 		stop_area.body_entered.connect(_retreat)
 	movement_controller.set_desired_position(character.global_position)
@@ -15,6 +16,8 @@ func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed ,0 ,delta)
 	movement_controller.set_desired_position(character.global_position)
 	movement_controller.physics_update(delta)
+	if !character.player_seen or !character.player_found:
+		change_state.emit("idle")
 
 func _retreat(body:Node2D) -> void:
 	if body == character.player:

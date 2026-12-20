@@ -163,12 +163,12 @@ func spend_currency(amount: int) -> bool:
 	return true
 
 func _on_hurtbox_hit_received(_damage: float) -> void:
-	hurtbox.enabled = false
+	hurtbox.disable()
 	invulnerability_timer.start()
 
 
 func _on_invulnerability_timer_timeout() -> void:
-	hurtbox.enabled = true
+	hurtbox.enable()
 
 func add_small_key(amount: int = 1) -> void:
 	if amount <= 0:
