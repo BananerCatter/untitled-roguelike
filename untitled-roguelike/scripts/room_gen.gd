@@ -7,12 +7,18 @@ signal move_player
 
 @export var key_pickup_scene: PackedScene
 @export var chest_scene: PackedScene
+@export var npc_scene: PackedScene
+
+@export_group("NPC Generation")
+@export_range(0, 5) var min_npcs: int = 1
+@export_range(0, 5) var max_npcs: int = 2
 
 @export_group("Chest Generation")
 @export_range(0, 10) var max_chests: int = 3
 @export_range(0.0, 1.0, 0.05) var chest_spawn_chance: float = 0.6
 @export_range(1, 10) var min_chest_room_distance: int = 3
 
+@export_group("Generation Rules")
 @export var grid_width: int = 9
 @export var grid_height: int = 9
 
@@ -128,6 +134,7 @@ func _ready() -> void:
 		debug_progression_regions()
 		spawn_keys()
 		validate_progression()
+		spawn_npcs()
 		spawn_player()
 		create_minimap()
 		_on_room_entered(spawned_rooms[start_cell])
@@ -2140,3 +2147,133 @@ func validate_progression() -> void:
 
 	print("\nOVERALL PROGRESSION: ", progression_valid)
 	print("============================================\n")
+
+func spawn_npcs() -> void:
+	if npc_scene == null:
+		push_warning("NPC scene has not been assigned!")
+		return
+
+	var eligible_rooms: Array[Vector2i] = []
+
+	for room_cell in spawned_rooms:
+		if room_cell == start_cell or room_cell == end_cell:
+			continue
+
+		if room_cell in chest_rooms:
+			continue
+
+		eligible_rooms.append(room_cell)
+
+	eligible_rooms.shuffle()
+
+	var target_count := randi_range(
+		mini(min_npcs, max_npcs),
+		maxi(min_npcs, max_npcs)
+	)
+
+	var available_npc_types: Array[NPC.NPCType] = [
+		NPC.NPCType.VILLAGER,
+		NPC.NPCType.BUYER
+	]
+	available_npc_types.shuffle()
+
+	target_count = mini(target_count, available_npc_types.size())
+
+	var walkable_tiles: Array[Vector2i] = []
+
+	for y in range(6):
+		for x in range(6):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for y in range(3):
+		for x in range(7, 10):
+			walkable_tiles.append(Vector2i(x, y))
+
+	var spawned_count := 0
+
+	for room_cell in eligible_rooms:
+		if spawned_count >= target_count:
+			break
+
+		var room = spawned_rooms[room_cell]
+		var tilemap: TileMapLayer = room.get_node("tilemap")
+
+		var valid_cells: Array[Vector2i] = []
+
+		var used_rect := tilemap.get_used_rect()
+		var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
+		var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
+		var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
+		var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+
+		for cell in tilemap.get_used_cells():
+			if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+				continue
+
+			if cell.x < min_x or cell.x > max_x:
+				continue
+
+			if cell.y < min_y or cell.y > max_y:
+				continue
+
+			valid_cells.append(cell)
+
+		valid_cells.shuffle()
+
+		var chosen_cell := Vector2i.ZERO
+		var position_found := false
+
+		for cell in valid_cells:
+			var candidate_position := tilemap.to_global(
+				tilemap.map_to_local(cell)
+			)
+
+			var occupied := false
+
+			for child in room.get_children():
+				if not child is Node2D:
+					continue
+
+				var has_interactable := (
+					child.find_child("Interactable", true, false) != null
+				)
+
+				if child is KeyPickup or child is NPC or has_interactable:
+					if child.global_position.distance_to(candidate_position) < TILE_SIZE * 2:
+						occupied = true
+						break
+
+			if occupied:
+				continue
+
+			chosen_cell = cell
+			position_found = true
+			break
+
+		if not position_found:
+			continue
+
+		var npc_instance = npc_scene.instantiate() as NPC
+
+		if npc_instance == null:
+			push_warning("NPC scene root must have the NPC script attached!")
+			continue
+
+		npc_instance.npc_type = available_npc_types[spawned_count]
+
+		room.add_child(npc_instance)
+
+		npc_instance.global_position = tilemap.to_global(
+			tilemap.map_to_local(chosen_cell)
+		) + Vector2(0, -16)
+
+		spawned_count += 1
+
+		print(
+			"NPC spawned in room: ",
+			room_cell,
+			" | Type: ",
+			NPC.NPCType.keys()[npc_instance.npc_type]
+		)
+
+	print("Total NPCs spawned: ", spawned_count, "/", target_count)

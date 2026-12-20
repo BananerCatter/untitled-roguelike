@@ -13,6 +13,10 @@ enum NPCType {
 		if is_node_ready():
 			setup_npc()
 
+@export_group("Conversation Sets")
+@export var villager_conversations: NPCConversationSet
+@export var buyer_conversations: NPCConversationSet
+
 const VILLAGER_TEXTURE: Texture2D = preload("res://assets/img/interactable/villager.png")
 const BUYER_TEXTURE: Texture2D = preload("res://assets/img/interactable/buyer.png")
 
@@ -28,25 +32,39 @@ func _ready() -> void:
 	setup_npc()
 
 func setup_npc() -> void:
-	print("NPC type: ", npc_type)
-	print("NPC type name: ", NPCType.keys()[npc_type])
+	var conversation_set: NPCConversationSet
 
 	match npc_type:
 		NPCType.VILLAGER:
 			sprite.texture = VILLAGER_TEXTURE
+			conversation_set = villager_conversations
+
 		NPCType.BUYER:
 			sprite.texture = BUYER_TEXTURE
-
-	print("Assigned texture: ", sprite.texture.resource_path)
+			conversation_set = buyer_conversations
 
 	interactable.character_name = NPCType.keys()[npc_type]
-	
+
+	if conversation_set != null:
+		interactable.default_conversation = conversation_set.default_conversation
+		interactable.first_meeting_conversation = conversation_set.first_meeting_conversation
+		interactable.normal_conversation = conversation_set.normal_conversation
+		interactable.quest_accepted_conversation = conversation_set.quest_accepted_conversation
+		interactable.quest_completed_conversation = conversation_set.quest_completed_conversation
+
 	body.hide()
 	head.hide()
 	face.hide()
 
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(0, 0, 32, 32)
+
+func _process(_delta: float) -> void:
+	if not interactable.player_in_range or interactable.player == null:
+		return
+
+	var direction := interactable.player.global_position - global_position
+	set_direction(direction)
 
 func set_direction(direction: Vector2) -> void:
 	if absf(direction.x) > absf(direction.y):
@@ -67,11 +85,3 @@ func set_direction(direction: Vector2) -> void:
 			frame = 3
 
 	sprite.region_rect = Rect2(frame * 32, 0, 32, 32)
-
-
-func _process(_delta: float) -> void:
-	if not interactable.player_in_range or interactable.player == null:
-		return
-
-	var direction := interactable.player.global_position - global_position
-	set_direction(direction)
