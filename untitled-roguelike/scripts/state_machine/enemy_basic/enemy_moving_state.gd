@@ -6,8 +6,9 @@ extends State
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
 	character.sprite.play("chase")
-	character.to_global(character.to_local(character.player.global_position))
-	
+	movement_controller.set_desired_position(character.player.global_position)
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func physics_update(delta:float) -> void:
 	
@@ -16,27 +17,32 @@ func physics_update(delta:float) -> void:
 
 	if not character.player_found:
 		change_state.emit("idle")
+		
+	movement_controller.set_desired_position(character.player.global_position)
 	movement_controller.physics_update(delta)
 		
 
 	if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen:
 		if (character.global_position- character.player.global_position).length() >100.0:
-			
 			change_state.emit("station")
+			
 
 	
 	if character.held_item.animation_manager and character.chase_type != character.CHASE_TYPE.AVOID :
 		await character.held_item.animation_manager.anim_over
 		change_state.emit("retreat")
 
+
+
 func _on_movement_controller_stop_moving() -> void:
 	change_state.emit("idle")
+	print("a")
 
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
 	if body == character.player:
 		if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen:
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(2).timeout
 			print("AWAWAWA")
 			if character.player_seen:
 				print("EEK!")

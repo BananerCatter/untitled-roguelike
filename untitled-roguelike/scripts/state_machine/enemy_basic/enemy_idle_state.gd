@@ -8,12 +8,15 @@ func enter_state() ->void:
 	
 	
 func physics_update(delta: float) -> void:
-	character.speed = 0
+	character.speed = move_toward(character.speed ,0 ,delta)
 	if character.player_found && character.dash_brake.is_stopped():
+		
 		if character.chase_type == character.CHASE_TYPE.AVOID:
 			change_state.emit("retreat")
+
 		else:
 			change_state.emit("moving")
+
 		
 	
 	

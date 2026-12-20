@@ -8,12 +8,12 @@ func enter_state() ->void:
 	
 	character.sprite.play("chase")
 	await get_tree().physics_frame
-	movement_controller.set_target_position(character.to_global(-character.to_local(character.player.global_position)))
+	movement_controller.set_desired_position(character.to_global(-character.to_local(character.player.global_position)))
 
 	
 func physics_update(delta:float) -> void:
 	movement_controller.set_desired_position(character.to_global(-character.to_local(character.player.global_position)))
-
+	
 	movement_controller.physics_update(delta)
 	if not character.player_found:
 		change_state.emit("idle")
