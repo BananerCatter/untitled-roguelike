@@ -1,7 +1,7 @@
 extends State
 var last_speed: int
 signal can_release
-
+var release: bool
 func enter_state() ->void:
 	character.can_dash = false
 	last_speed = character.speed 
@@ -13,11 +13,17 @@ func enter_state() ->void:
 
 func _charge_over() -> void:
 	can_release.emit()
+	release = true
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("light_attack"):
-		await can_release
-		change_state.emit("bow_release")
+	if character.held_item:
+		if character.held_item.item_type == HeldItem.ITEM_TYPE.RANGED_WEAPON:
+			if event.is_action_released("light_attack"):
+				if can_release:
+					change_state.emit("bow_release")
+				else: 
+					await can_release
+					change_state.emit("bow_release")
 
 func exit_state() -> void:
 	character.speed = last_speed

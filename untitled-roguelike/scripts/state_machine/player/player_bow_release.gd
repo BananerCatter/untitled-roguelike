@@ -12,3 +12,4 @@ func physics_update(delta:float) -> void:
 
 func exit_state() -> void:
 	character.can_heavy= true
+	character.can_dash = true

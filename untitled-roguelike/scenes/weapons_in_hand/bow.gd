@@ -49,6 +49,7 @@ func on_release():
 	current_projectile._add_hitbox(_generate_hitbox(owner_stats, 5, 0.1, heavy_mult+charge_mult, current_projectile.projectile_data.base_damage, current_projectile.hitbox_template.shape, current_projectile.hitbox_template.position))
 	give_projectile.emit(current_projectile)
 	animation_manager._on_charge_let_go()
+	print(current_projectile.global_position)
 
 		
 		
