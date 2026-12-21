@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ba6yum2ks6yf8" path="res://scripts/items/pickup.gd" id="8_uutrq"]
 [ext_resource type="PackedScene" uid="uid://bhcxrioq1v16e" path="res://scenes/weapons_in_hand/bow.tscn" id="9_6gsqv"]
 [ext_resource type="PackedScene" uid="uid://bf7ochexhkjp3" path="res://scenes/NPC.tscn" id="9_u56q5"]
+[ext_resource type="Resource" uid="uid://dytayvjnalqg6" path="res://resources/items/bow.tres" id="10_4mr4y"]
 [ext_resource type="PackedScene" uid="uid://l2gbbp4mxl6p" path="res://scenes/KeyPickup.tscn" id="10_u56q5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b013q"]
@@ -104,5 +105,18 @@ position = Vector2(779, 605)
 [node name="Npc" parent="." unique_id=1775890083 groups=["enemy_navigation"] instance=ExtResource("9_u56q5")]
 position = Vector2(911, 429)
 
+[node name="BowPickup" type="Node2D" parent="." unique_id=1957885510]
+position = Vector2(946, 617)
+script = ExtResource("8_uutrq")
+item = ExtResource("10_4mr4y")
+metadata/_custom_type_script = "uid://ba6yum2ks6yf8"
+
+[node name="Area2D" type="Area2D" parent="BowPickup" unique_id=1208964142]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BowPickup/Area2D" unique_id=2032642920]
+position = Vector2(-6.112152e-05, 6.0948667e-05)
+shape = SubResource("CircleShape2D_b013q")
+
 [connection signal="body_entered" from="PotionPickupTest/Area2D" to="PotionPickupTest" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="PotionPickupTest2/Area2D" to="PotionPickupTest2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="BowPickup/Area2D" to="BowPickup" method="_on_area_2d_body_entered"]

@@ -6,6 +6,7 @@ signal update_inventory
 signal open_chest
 signal currency_changed(amount: int)
 signal small_keys_changed(amount: int)
+signal update_stats(stats:Stats)
 var currency: int = 0
 var small_keys: int = 0
 
@@ -29,7 +30,7 @@ var can_dash:bool = true
 
 @export var hitbox_shape: Shape2D
 
-var held_item: HeldWeapon
+var held_item: HeldItem
 @export var stamina_timer: Timer 
 @export var debug_status: PackedScene
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -59,7 +60,9 @@ func take_damage(damage:int) -> void:
 	stats.take_damage(damage)
 	
 	
+	
 func heal(damage:int) -> void:
+
 	stats.take_damage(-damage)
 
 func _input(event: InputEvent) -> void:
@@ -135,6 +138,7 @@ func _physics_process(delta: float) -> void:
 
 	if held_item:
 		weapon_orbit_mouse(delta)
+	update_stats.emit(stats)
 	move_and_slide()
 
 func _on_dash_cooldown_timeout() -> void:

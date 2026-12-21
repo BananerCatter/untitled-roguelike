@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponItem" format=3 uid="uid://dytayvjnalqg6"]
+
+[ext_resource type="Texture2D" uid="uid://par27wmqdjf4" path="res://assets/img/animation/bow.png" id="1_61e7b"]
+[ext_resource type="Script" uid="uid://doxsi2griyy8n" path="res://scripts/items/item_types/weapon.gd" id="1_keg3j"]
+[ext_resource type="PackedScene" uid="uid://csx3clvdt6gww" path="res://scenes/item_world_sprites/bow_sprite.tscn" id="2_lt2mt"]
+[ext_resource type="PackedScene" uid="uid://bhcxrioq1v16e" path="res://scenes/weapons_in_hand/bow.tscn" id="3_lt2mt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61e7b"]
+atlas = ExtResource("1_61e7b")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_keg3j")
+weapon_in_hand_scene = ExtResource("3_lt2mt")
+name = "Bow"
+scene = ExtResource("2_lt2mt")
+icon = SubResource("AtlasTexture_61e7b")
+description = "Bow. Too tired to figure out how arrows could work rn so it's infinite for now"
+metadata/_custom_type_script = "uid://doxsi2griyy8n"
