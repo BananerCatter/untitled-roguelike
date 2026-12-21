@@ -21,10 +21,13 @@ A 2d game made in godot, for Linux, Windows and MacOS.
 * Buffs and status effects (Currently the only one in use is a tier 3 heal which gets applied when loading the level) ```Bn```
 * Dialogue and interactions `2s`
 * Multiple attack types `Bn`
-* A ranged enemy `bn`
-* A line of sight system `bn`
-* An item preview when hovering in the inventory `bn`
+* A ranged enemy `Bn`
+* A line of sight system `Bn`
+* An item preview when hovering in the inventory `Bn`
 * Improvements to the key and currency systems `2s`
+* Ranged combat `Bn`
+* Very cowardly ranged enemies `Bn`
+* Weapon enchantments and status applications `Bn`
 ```I was really hard stuck this week ngl, spent a lot of time getting the animation tree and state machines to work nicely```
 
 ### Controls:
@@ -38,6 +41,9 @@ A 2d game made in godot, for Linux, Windows and MacOS.
 * ESC to pause/unpause
 * M to toggle fullscreen minimap (if loaded in dungeon)
 * F to interact with a dialogue having object
+* Hold left click to charge bow
+* Release left click to release bow
+* 4 to toggle the stat display (off by default)
 #### To use your weapon: Open the inventory, select it with left click, take it from the inventory with Q, left/right click to attack
 
 ### Debug controls:
@@ -52,7 +58,10 @@ For MacOS, please refer to [this page in the godot docs](https://docs.godotengin
 * Also, as advised by a reviewer, I should include that you need to remove the quarantine attribute using xattr and then run codesign (the last step in the Godot tutorial), along with a ready-to-use command.
 
 ### Screenshots:
-<img width="3770" height="2134" alt="Screenshot from 2026-12-14 19-53-28" src="https://github.com/user-attachments/assets/07ade61a-65df-4cd5-89e5-c5b528894635" />
-<img width="1861" height="1046" alt="Screenshot from 2026-12-14 19-55-11" src="https://github.com/user-attachments/assets/202873ae-cc5a-496f-97c6-9e4a655acbbe" />
+<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-11-18" src="https://github.com/user-attachments/assets/fea4cd49-56ba-45a3-a0ac-2190d480a508" />
+<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-22" src="https://github.com/user-attachments/assets/26d89301-d1a3-43df-83c3-85ed64821ab8" />
+<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-27" src="https://github.com/user-attachments/assets/061e89eb-6df5-4de4-99ce-01929127f4a4" />
+<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-36" src="https://github.com/user-attachments/assets/ac4a42ff-a091-4b95-9212-4001560ddf7b" />
+
 
 
