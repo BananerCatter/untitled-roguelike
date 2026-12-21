@@ -20,8 +20,9 @@
 [ext_resource type="Script" uid="uid://capf7a020fngu" path="res://scripts/status_effects/status_handler.gd" id="14_f1ej7"]
 [ext_resource type="Script" uid="uid://dld27gkwkoy7k" path="res://scripts/state_machine/player/player_reset_state.gd" id="14_qfm1y"]
 [ext_resource type="Script" uid="uid://xx1ecgqxoq76" path="res://scripts/state_machine/player/player_heavy_attack_state.gd" id="15_qfm1y"]
-[ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="16_a38lo"]
+[ext_resource type="Script" uid="uid://bxit4aw5slnci" path="res://scripts/state_machine/player/player_bow_pull.gd" id="16_4ni07"]
 [ext_resource type="Script" uid="uid://8h1xdd7eq3g" path="res://scripts/state_machine/player/player_charge_state.gd" id="16_fulsm"]
+[ext_resource type="Script" uid="uid://b20r37pumliaj" path="res://scripts/state_machine/player/player_bow_release.gd" id="17_l71n6"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
 script = ExtResource("2_jej6c")
@@ -121,12 +122,14 @@ script = ExtResource("15_qfm1y")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="BOW_PULL" type="Node" parent="AttackStateMachine" unique_id=55126200]
-script = ExtResource("16_a38lo")
+[node name="BOW_PULL" type="Node" parent="AttackStateMachine" unique_id=55126200 node_paths=PackedStringArray("character")]
+script = ExtResource("16_4ni07")
+character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="BOW_RELEASE" type="Node" parent="AttackStateMachine" unique_id=1312226365]
-script = ExtResource("16_a38lo")
+[node name="BOW_RELEASE" type="Node" parent="AttackStateMachine" unique_id=1312226365 node_paths=PackedStringArray("character")]
+script = ExtResource("17_l71n6")
+character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1082742204]

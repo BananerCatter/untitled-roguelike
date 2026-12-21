@@ -1,1 +1,24 @@
-extends Node
+extends State
+var last_speed: int
+signal can_release
+
+func enter_state() ->void:
+	character.can_dash = false
+	last_speed = character.speed 
+	character.held_item.owner_stats = character.stats
+	character.held_item.on_pull()
+	if not character.held_item.charge_over.is_connected(_charge_over):
+		character.held_item.charge_over.connect(_charge_over)
+	character.speed /=3 
+
+func _charge_over() -> void:
+	can_release.emit()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("light_attack"):
+		await can_release
+		change_state.emit("bow_release")
+
+func exit_state() -> void:
+	character.speed = last_speed
+		

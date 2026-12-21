@@ -36,15 +36,15 @@ func physics_update(delta:float) -> void:
 
 func _on_movement_controller_stop_moving() -> void:
 	change_state.emit("idle")
-	print("a")
+
 
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
 	if body == character.player:
 		if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen:
 			await get_tree().create_timer(2).timeout
-			print("AWAWAWA")
+	
 			if character.player_seen:
-				print("EEK!")
+
 				change_state.emit("retreat")
 		return
