@@ -6,6 +6,7 @@ signal update_inventory
 signal open_chest
 signal currency_changed(amount: int)
 signal small_keys_changed(amount: int)
+signal update_stats(stats:Stats)
 var currency: int = 0
 var small_keys: int = 0
 
@@ -29,7 +30,7 @@ var can_dash:bool = true
 
 @export var hitbox_shape: Shape2D
 
-var held_item: HeldWeapon
+var held_item: HeldItem
 @export var stamina_timer: Timer 
 @export var debug_status: PackedScene
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -54,12 +55,15 @@ func _ready() -> void:
 	await (get_tree().physics_frame)
 	if debug_status:
 		stats._add_status_effect.emit(debug_status.instantiate())
-
+	
+	
 func take_damage(damage:int) -> void:
 	stats.take_damage(damage)
 	
 	
+	
 func heal(damage:int) -> void:
+
 	stats.take_damage(-damage)
 
 func _input(event: InputEvent) -> void:
@@ -99,6 +103,8 @@ func _on_item_selected(item:Item):
 				held_item = item.held_weapon.instantiate()
 				held_item.item_from = item
 				add_child(held_item)
+				if held_item.has_signal("give_projectile"):
+					held_item.give_projectile.connect(_shoot_projectile)
 
 
 func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
@@ -110,10 +116,15 @@ func lose_stamina(lost_stamina:int):
 	stats.lose_stamina(lost_stamina)
 
 func weapon_orbit_mouse(delta:float):
-	if held_item.animation_manager.state_machine.get_current_node().to_lower() == "reset":
+	if held_item.animation_manager.state_machine.get_current_node().to_lower() == "reset" or held_item.animation_manager.state_machine.get_current_node().to_lower() == "pull":
 		var direction = get_global_mouse_position() - held_item.global_position
 		if direction.length() >8:
 			held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
+
+func _shoot_projectile(projectile:Projectile):
+	projectile.direction = held_item.transform.get_scale()
+	owner.add_child(projectile)
+	projectile.global_transform = held_item.muzzle.global_transform
 
 func _physics_process(delta: float) -> void:
 	
@@ -135,6 +146,7 @@ func _physics_process(delta: float) -> void:
 
 	if held_item:
 		weapon_orbit_mouse(delta)
+	update_stats.emit(stats)
 	move_and_slide()
 
 func _on_dash_cooldown_timeout() -> void:

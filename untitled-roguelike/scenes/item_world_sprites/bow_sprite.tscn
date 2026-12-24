@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://csx3clvdt6gww"]
+
+[ext_resource type="Texture2D" uid="uid://par27wmqdjf4" path="res://assets/img/animation/bow.png" id="1_yefxn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm1ho"]
+atlas = ExtResource("1_yefxn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b013q"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm1ho")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="BowSprite" type="AnimatedSprite2D" unique_id=787908242]
+sprite_frames = SubResource("SpriteFrames_b013q")
+animation = &"new_animation"

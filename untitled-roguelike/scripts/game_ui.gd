@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var currency_label: Label = $CurrencyLabel
 @onready var small_keys_label: Label = $SmallKeysLabel
 @export var item_info_panel: ItemInfoPanel
+@export var player_stats: StatPanel
 
 var displayed_currency: float = 0.0
 var currency_tween: Tween
@@ -16,6 +17,7 @@ func init_player(current_player:Player) -> void:
 	player.inventory.update_inventory.connect(_on_update_inventory)
 	player.status_handler.update.connect(status_effects._update_icons)
 	player.currency_changed.connect(_on_currency_changed)
+	player.update_stats.connect(player_stats._update_stats)
 	displayed_currency = player.currency
 	_on_currency_changed(player.currency)
 	player.small_keys_changed.connect(_on_small_keys_changed)
@@ -32,6 +34,8 @@ func _on_stamina_changed(new_stamina:float, max_stamina:float) ->void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("inventory"):
 		inventory_dialogue.toggle(player.inventory)
+	if event.is_action_pressed("show_stats"):
+		player_stats.toggle()
 
 
 func _on_update_inventory():

@@ -17,10 +17,13 @@ func physics_update(delta:float) -> void:
 		
 		
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_released("heavy_attack")  && character.stats.stamina  >0:
-		if character.held_item and character.can_heavy:
+	if event.is_action_released("heavy_attack")  && character.stats.stamina  >0 && get_parent().current_state == self: 
+		if character.held_item.item_type == HeldItem.ITEM_TYPE.MELEE_WEAPON and character.can_heavy:
 				character.can_heavy = false
+				print("HGHGHGHGH")
 				change_state.emit("heavy_attack")
+				
+				
 				
 func _charge_over() -> void:
 	character.can_heavy = false

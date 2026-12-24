@@ -1,4 +1,4 @@
-extends Node2D
+class_name Pickup extends Node2D
 @export var item:Item
 
 func _ready() -> void:

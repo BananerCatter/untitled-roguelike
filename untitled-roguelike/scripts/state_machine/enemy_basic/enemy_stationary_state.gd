@@ -21,7 +21,8 @@ func physics_update(delta:float) -> void:
 
 func _retreat(body:Node2D) -> void:
 	if body == character.player:
-		if character.chase_type == character.CHASE_TYPE.AVOID:
+		if character.chase_type == character.CHASE_TYPE.AVOID && character.player_seen:
 			await get_tree().create_timer(0.5).timeout
-			change_state.emit("retreat")
+			if character.player_seen:
+				change_state.emit("retreat")
 		return

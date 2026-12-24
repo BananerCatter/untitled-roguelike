@@ -7,6 +7,8 @@ signal anim_over
 @export var weapon: HeldRangedWeapon
 var state_machine: AnimationNodeStateMachinePlayback
 
+func _ready() -> void:
+		state_machine = animation_tree.get("parameters/playback")
 
 func _on_charge():
 	animation_tree.set("parameters/conditions/reset", false)

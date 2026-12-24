@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="5_e0pfi"]
 [ext_resource type="PackedScene" uid="uid://be0rdn0ddopxy" path="res://scenes/ui/DialogueBox.tscn" id="6_djwj0"]
 [ext_resource type="PackedScene" uid="uid://cwlq17rk5ao36" path="res://scenes/icons/item_info.tscn" id="8_o3bws"]
+[ext_resource type="PackedScene" uid="uid://c7tvau17thhhr" path="res://scenes/ui/player_stats.tscn" id="10_sjwyb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yubou"]
 
@@ -28,11 +29,12 @@ shadow_color = Color(0, 0, 0, 0.27450982)
 shadow_size = 1
 shadow_offset = Vector2(0, 1)
 
-[node name="GameUi" type="CanvasLayer" unique_id=1748888889 node_paths=PackedStringArray("item_info_panel")]
+[node name="GameUi" type="CanvasLayer" unique_id=1748888889 node_paths=PackedStringArray("item_info_panel", "player_stats")]
 process_mode = 1
 layer = 0
 script = ExtResource("1_yubou")
 item_info_panel = NodePath("ItemInfo")
+player_stats = NodePath("PlayerStats")
 
 [node name="HUD" type="Control" parent="." unique_id=1928020135]
 layout_mode = 3
@@ -172,6 +174,18 @@ offset_left = 220.0
 offset_top = 456.0
 offset_right = 476.0
 offset_bottom = 520.0
+
+[node name="PlayerStats" parent="." unique_id=1719953283 instance=ExtResource("10_sjwyb")]
+visible = false
+z_index = 2
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 293.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [connection signal="timeout" from="HUD/MarginContainer2/StaminaBar/Timer" to="HUD/MarginContainer2/StaminaBar" method="_on_timer_timeout"]
 [connection signal="icon_selected" from="InventoryDialogue" to="." method="_on_inventory_dialogue_icon_selected"]

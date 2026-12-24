@@ -53,7 +53,7 @@ func weapon_follow_path(delta:float):
 		if character.current_movement_state != "retreat": 
 			character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, direction.angle(), delta*character.held_item.rotation_speed)
 		else:
-			character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, -(direction.angle()), delta*character.held_item.rotation_speed)
+			character.held_item.global_rotation = lerp_angle(character.held_item.global_rotation, (direction.angle()+PI), delta*character.held_item.rotation_speed)
 
 
 func _on_nav_recalc_timer_timeout() -> void:
