@@ -29,6 +29,7 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
 [node name="StatsContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1726576892]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
 [node name="Stats" type="Label" parent="MarginContainer/StatsContainer" unique_id=1343387029]
@@ -37,6 +38,7 @@ theme_override_colors/font_color = Color(0.822325, 0.08422794, 0.8626752, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Stats"
+minimum_font_size = 32
 
 [node name="Health" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=1308620275]
 layout_mode = 2
@@ -47,6 +49,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Health:"
+minimum_font_size = 32
 
 [node name="HealthAmount" type="Label" parent="MarginContainer/StatsContainer/Health" unique_id=288576944]
 layout_mode = 2
@@ -54,6 +57,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32
 
 [node name="BaseDamage" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=99553774]
 layout_mode = 2
@@ -64,6 +68,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Damage:"
+minimum_font_size = 32
 
 [node name="DamageAmount" type="Label" parent="MarginContainer/StatsContainer/BaseDamage" unique_id=1174014781]
 layout_mode = 2
@@ -71,6 +76,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32
 
 [node name="Defence" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=203187467]
 layout_mode = 2
@@ -81,6 +87,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Defence:"
+minimum_font_size = 32
 
 [node name="DefenceAmount" type="Label" parent="MarginContainer/StatsContainer/Defence" unique_id=1167845211]
 layout_mode = 2
@@ -88,6 +95,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32
 
 [node name="Levels" type="Label" parent="MarginContainer/StatsContainer" unique_id=25753138]
 layout_mode = 2
@@ -96,6 +104,7 @@ theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "
 Levels"
+minimum_font_size = 32
 
 [node name="Vigor" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=277719424]
 layout_mode = 2
@@ -106,6 +115,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Vigor:"
+minimum_font_size = 32
 
 [node name="VigorAmount" type="Label" parent="MarginContainer/StatsContainer/Vigor" unique_id=1221997461]
 layout_mode = 2
@@ -113,6 +123,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32
 
 [node name="Strength" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=2113504577]
 layout_mode = 2
@@ -123,6 +134,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Strength:"
+minimum_font_size = 32
 
 [node name="StrengthAmount" type="Label" parent="MarginContainer/StatsContainer/Strength" unique_id=1544750017]
 layout_mode = 2
@@ -130,6 +142,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32
 
 [node name="Endurance" type="HBoxContainer" parent="MarginContainer/StatsContainer" unique_id=1432760426]
 layout_mode = 2
@@ -140,6 +153,7 @@ theme_override_colors/font_color = Color(0.96949327, 0.9018106, 0.5321355, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 text = "Strength:"
+minimum_font_size = 32
 
 [node name="EnduranceAmount" type="Label" parent="MarginContainer/StatsContainer/Endurance" unique_id=11763008]
 layout_mode = 2
@@ -147,3 +161,4 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_2svuy")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
+minimum_font_size = 32

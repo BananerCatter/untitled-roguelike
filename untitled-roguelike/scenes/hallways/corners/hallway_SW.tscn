@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bdeucdm1d1xtm"]
 
 [ext_resource type="Texture2D" uid="uid://cwgguhtilirrv" path="res://assets/img/tiles/tileset3.png" id="1_4dgwa"]
-[ext_resource type="Script" uid="uid://d4lq5wxgxnir8" path="res://scripts/hallway.gd" id="1_c4h1j"]
+[ext_resource type="Script" uid="uid://3iioonrqbium" path="res://scripts/hallway.gd" id="1_c4h1j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p3meu"]
 texture = ExtResource("1_4dgwa")
@@ -166,8 +166,6 @@ sources/0 = SubResource("TileSetAtlasSource_p3meu")
 
 [node name="HallwaySW" type="Node2D" unique_id=2094314505]
 script = ExtResource("1_c4h1j")
-hallway_width = 6
-hallway_height = 6
 
 [node name="tilemap" type="TileMapLayer" parent="." unique_id=1508131351]
 tile_map_data = PackedByteArray("AAAAAAAAAAAFAAkAADABAAAAAAAIAAMAAGACAAAAAAAIAAUAAGAEAAAAAAAIAAMAAGAFAAAAAAAIAAMAAGADAAIAAAAIAAUAAFADAAEAAAAFAAEAAAACAAIAAAAIAAMAAFABAAIAAAAIAAQAAFAEAAIAAAAFAAkAAAAGAAIAAAAIAAUAAAAFAAIAAAAEAAAAAAACAAEAAAAFAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAFAAEAAAABAAEAAAAFAAEAAAADAAAAAAAIAAUAAGAAAAIAAAAFAAkAAGAAAAEAAAAFAAEAAAAFAAMAAAAEAAAAAAAFAAQAAAAEAAAAAAAFAAUAAAAEAAAAAAAGAAAAAAAGAAYAADAGAAEAAAAIAAUAAAAGAAMAAAAIAAUAACAEAAQAAAAIAAYAADAGAAQAAAAIAAMAAAAEAAMAAAAIAAMAADAEAAUAAAAIAAMAADAGAAUAAAAIAAYAAAAEAAYAAAAEAAkAADAGAAYAAAAEAAkAAGAFAAYAAAAEAAAAAAA=")

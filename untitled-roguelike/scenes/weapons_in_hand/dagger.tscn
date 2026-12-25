@@ -480,6 +480,7 @@ parameters/conditions/is_done_charging = false
 parameters/conditions/light_attack = false
 parameters/conditions/reset_attack = false
 parameters/LightAttack/blend_position = 0.14598799
+parameters/LightAttack/observer = null
 
 [node name="AnimationManager" type="Node" parent="." unique_id=1852769980 node_paths=PackedStringArray("animation_tree", "animation_player", "weapon")]
 script = ExtResource("5_g5ps3")

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://d0soya31v2i7u"]
 
-[ext_resource type="Script" uid="uid://d4lq5wxgxnir8" path="res://scripts/hallway.gd" id="1_1sq4r"]
+[ext_resource type="Script" uid="uid://3iioonrqbium" path="res://scripts/hallway.gd" id="1_1sq4r"]
 [ext_resource type="Texture2D" uid="uid://cwgguhtilirrv" path="res://assets/img/tiles/tileset3.png" id="1_05bg2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_05bg2"]
