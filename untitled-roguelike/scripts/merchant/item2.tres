@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://c45l7tma8vh5g"]
+
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_hvm6e"]
+
+[resource]
+script = ExtResource("1_hvm6e")
+buy_price = 12
+sell_price = 4
+min_stock = 3
+max_stock = 8
+metadata/_custom_type_script = "uid://c5d88kj2baql"

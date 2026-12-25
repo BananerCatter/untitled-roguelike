@@ -25,8 +25,8 @@ signal move_player
 @export var start_cell: Vector2i = Vector2i(2,8)
 @export var end_cell: Vector2i = Vector2i(6,1)
 
-
 @onready var generated_hallways: TileMapLayer = $GeneratedHallways
+@export var buyer_merchant_stock: MerchantStock
 
 var player: CharacterBody2D
 
@@ -2260,7 +2260,10 @@ func spawn_npcs() -> void:
 			continue
 
 		npc_instance.npc_type = available_npc_types[spawned_count]
-
+		
+		if npc_instance.npc_type == NPC.NPCType.BUYER:
+			npc_instance.merchant_stock = buyer_merchant_stock
+			
 		room.add_child(npc_instance)
 
 		npc_instance.global_position = tilemap.to_global(

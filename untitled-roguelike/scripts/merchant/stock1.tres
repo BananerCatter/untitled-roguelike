@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MerchantStock" format=3 uid="uid://wml6here6q5m"]
+
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_jnifs"]
+[ext_resource type="Script" uid="uid://cyoxp1e0q681i" path="res://scripts/merchant/MerchantStock.gd" id="2_bhdrv"]
+[ext_resource type="Resource" uid="uid://jvmxdut3jonv" path="res://scripts/merchant/item1.tres" id="2_uyoyo"]
+[ext_resource type="Resource" uid="uid://c45l7tma8vh5g" path="res://scripts/merchant/item2.tres" id="3_14rj3"]
+[ext_resource type="Resource" uid="uid://dc4f325i32vbe" path="res://scripts/merchant/item3.tres" id="4_qw6vj"]
+
+[resource]
+script = ExtResource("2_bhdrv")
+possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_uyoyo"), ExtResource("3_14rj3"), ExtResource("4_qw6vj")])
+min_unique_items = 1
+max_unique_items = 3
+metadata/_custom_type_script = "uid://cyoxp1e0q681i"

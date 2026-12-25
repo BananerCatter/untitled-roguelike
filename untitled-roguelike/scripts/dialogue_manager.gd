@@ -12,6 +12,13 @@ var current_node: DialogueNode = null
 var dialogue_open: bool = false
 var waiting_for_choice: bool = false
 
+var displayed_choices: Array[DialogueChoice] = []
+
+var merchant_menu_type: int = -1
+var merchant_page: int = 0
+
+const MERCHANT_ITEMS_PER_PAGE: int = 4
+
 func setup(box: DialogueBox) -> void:
 	dialogue_box = box
 	dialogue_box.hide()
@@ -151,13 +158,13 @@ func go_to_node(node_id: String) -> void:
 	waiting_for_choice = false
 	display_current_node()
 
-
 func display_current_node() -> void:
 	if current_node == null or not is_instance_valid(active_interactable):
 		close_dialogue()
 		return
 
 	var displayed_node := current_node
+	displayed_choices.clear()
 
 	dialogue_box.display_dialogue(
 		active_interactable.character_name,
@@ -172,6 +179,7 @@ func display_current_node() -> void:
 
 	for choice in current_node.choices:
 		if choice != null:
+			displayed_choices.append(choice)
 			choice_labels.append(choice.choice_text)
 
 	if choice_labels.is_empty():
@@ -200,16 +208,20 @@ func advance_dialogue() -> void:
 func _on_choice_selected(index: int) -> void:
 	if not waiting_for_choice:
 		return
-	if current_node == null:
-		return
-	if index < 0 or index >= current_node.choices.size():
+
+	if index < 0 or index >= displayed_choices.size():
 		return
 
-	var selected_choice: DialogueChoice = current_node.choices[index]
+	var selected_choice := displayed_choices[index]
+
 	if selected_choice == null:
 		return
 
 	waiting_for_choice = false
+
+	if selected_choice.destination_type == DialogueChoice.DestinationType.MERCHANT_ACTION:
+		handle_merchant_action(selected_choice)
+		return
 
 	match selected_choice.destination_type:
 		DialogueChoice.DestinationType.NODE:
@@ -269,6 +281,238 @@ func close_dialogue() -> void:
 	current_conversation = null
 	current_node = null
 	active_interactable = null
+	displayed_choices.clear()
+	merchant_menu_type = -1
+	merchant_page = 0
 
 	if dialogue_box != null:
 		dialogue_box.close_dialogue()
+
+func handle_merchant_action(choice: DialogueChoice) -> void:
+	var buyer := get_active_buyer()
+
+	if buyer == null or active_interactable.player == null:
+		return
+
+	match choice.merchant_action:
+		DialogueChoice.MerchantAction.OPEN_BUY:
+			merchant_menu_type = DialogueChoice.MerchantAction.OPEN_BUY
+			merchant_page = 0
+			display_merchant_menu("Take a look at my wares.")
+
+		DialogueChoice.MerchantAction.OPEN_SELL:
+			merchant_menu_type = DialogueChoice.MerchantAction.OPEN_SELL
+			merchant_page = 0
+
+			if buyer.sales_completed >= buyer.MAX_SALES:
+				display_merchant_refusal()
+			else:
+				display_merchant_menu("What have you got for me?")
+
+		DialogueChoice.MerchantAction.BUY_ITEM:
+			if buyer.buy_item(choice.merchant_item, active_interactable.player):
+				display_merchant_menu("Pleasure doing business!")
+			else:
+				display_merchant_menu("You can't make that purchase.")
+
+		DialogueChoice.MerchantAction.SELL_ITEM:
+			if buyer.sell_item(choice.merchant_item, active_interactable.player):
+				if buyer.sales_completed >= buyer.MAX_SALES:
+					display_merchant_refusal()
+				else:
+					display_merchant_menu("Pleasure doing business!")
+			else:
+				display_merchant_menu("I can't make that trade.")
+
+		DialogueChoice.MerchantAction.NEXT_PAGE:
+			merchant_page += 1
+			display_merchant_menu("Take your time.")
+
+		DialogueChoice.MerchantAction.PREVIOUS_PAGE:
+			merchant_page = maxi(merchant_page - 1, 0)
+			display_merchant_menu("Take your time.")
+
+		DialogueChoice.MerchantAction.BACK:
+			merchant_menu_type = -1
+			merchant_page = 0
+			display_current_node()
+
+
+func get_active_buyer() -> NPC:
+	if not is_instance_valid(active_interactable):
+		return null
+
+	return active_interactable.get_parent() as NPC
+
+
+func create_merchant_choice(
+	text: String,
+	action: DialogueChoice.MerchantAction,
+	item: Item = null
+) -> DialogueChoice:
+	var choice := DialogueChoice.new()
+	choice.choice_text = text
+	choice.destination_type = DialogueChoice.DestinationType.MERCHANT_ACTION
+	choice.merchant_action = action
+	choice.merchant_item = item
+
+	return choice
+
+
+func display_merchant_menu(message: String) -> void:
+	var buyer := get_active_buyer()
+
+	if buyer == null or not is_instance_valid(active_interactable.player):
+		close_dialogue()
+		return
+
+	displayed_choices.clear()
+
+	var available_items: Array[Dictionary] = []
+
+	if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
+		for stock_entry in buyer.current_merchant_stock:
+			if stock_entry["quantity"] > 0:
+				available_items.append(stock_entry)
+
+	elif merchant_menu_type == DialogueChoice.MerchantAction.OPEN_SELL:
+		if buyer.merchant_stock != null:
+			var seen_items: Array[Item] = []
+
+			for slot in active_interactable.player.inventory.get_slots():
+				if slot.item == null or seen_items.has(slot.item):
+					continue
+
+				var sell_price := get_merchant_sell_price(buyer, slot.item)
+
+				if sell_price <= 0:
+					continue
+
+				seen_items.append(slot.item)
+
+				available_items.append({
+					"item": slot.item,
+					"quantity": slot.amount,
+					"sell_price": sell_price
+				})
+
+	var total_pages := maxi(
+		1,
+		int(ceil(float(available_items.size()) / MERCHANT_ITEMS_PER_PAGE))
+	)
+
+	merchant_page = clampi(merchant_page, 0, total_pages - 1)
+
+	var start_index := merchant_page * MERCHANT_ITEMS_PER_PAGE
+	var end_index := mini(
+		start_index + MERCHANT_ITEMS_PER_PAGE,
+		available_items.size()
+	)
+
+	for i in range(start_index, end_index):
+		var data: Dictionary = available_items[i]
+		var item: Item
+		var price: int
+		var quantity: int
+
+		if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
+			var entry: MerchantItemEntry = data["entry"]
+			item = entry.item
+			price = entry.buy_price
+			quantity = data["quantity"]
+		else:
+			item = data["item"]
+			price = data["sell_price"]
+			quantity = data["quantity"]
+
+		var action: DialogueChoice.MerchantAction
+
+		if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
+			action = DialogueChoice.MerchantAction.BUY_ITEM
+		else:
+			action = DialogueChoice.MerchantAction.SELL_ITEM
+
+		var choice_text := item.name + " - " + str(price) + " coins"
+
+		if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
+			choice_text += " (Stock: " + str(quantity) + ")"
+		else:
+			choice_text += " (Owned: " + str(quantity) + ")"
+
+		displayed_choices.append(
+			create_merchant_choice(choice_text, action, item)
+		)
+
+	if merchant_page > 0:
+		displayed_choices.append(
+			create_merchant_choice(
+				"Previous page",
+				DialogueChoice.MerchantAction.PREVIOUS_PAGE
+			)
+		)
+
+	if end_index < available_items.size():
+		displayed_choices.append(
+			create_merchant_choice(
+				"Next page",
+				DialogueChoice.MerchantAction.NEXT_PAGE
+			)
+		)
+
+	displayed_choices.append(
+		create_merchant_choice(
+			"Back",
+			DialogueChoice.MerchantAction.BACK
+		)
+	)
+
+	display_merchant_choices(message)
+
+
+func get_merchant_sell_price(buyer: NPC, item: Item) -> int:
+	for entry in buyer.merchant_stock.possible_items:
+		if entry != null and entry.item == item:
+			return entry.sell_price
+
+	return -1
+
+
+func display_merchant_refusal() -> void:
+	displayed_choices.clear()
+
+	displayed_choices.append(
+		create_merchant_choice(
+			"Back",
+			DialogueChoice.MerchantAction.BACK
+		)
+	)
+
+	display_merchant_choices(
+		"I've done enough business for today. I need to keep some money for myself. No more trading!"
+	)
+
+
+func display_merchant_choices(message: String) -> void:
+	if not is_instance_valid(active_interactable):
+		close_dialogue()
+		return
+
+	dialogue_box.display_dialogue(
+		active_interactable.character_name,
+		message,
+		35.0
+	)
+
+	waiting_for_choice = true
+
+	await dialogue_box.typing_completed
+
+	if not dialogue_open:
+		return
+
+	var choice_labels: Array[String] = []
+
+	for choice in displayed_choices:
+		choice_labels.append(choice.choice_text)
+
+	dialogue_box.display_choices(choice_labels)
