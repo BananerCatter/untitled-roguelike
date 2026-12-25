@@ -3,15 +3,13 @@ extends Node
 @export var main_menu: Control
 
 
-var main_level: Node2D
+var main_level: MainLevel
 @export var pause_menu: CanvasLayer
 
 var can_pause: bool = false
 # Called when the node enters the scene tree for the first time.
 
-func quicksave() ->void:
-	pass
-	# As with like, idk, balatro, this is supposed to save where you are in the run, but you cannot make multiple saves
+
 
 func add_pausable_child(child:Node) ->void:
 	child.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -24,14 +22,16 @@ func _ready() -> void:
 
 
 func _on_main_menu_game_start() -> void:
-	print("start")
 	var dungeon_start: bool = %MainMenu.start_in_dungeon
-	print (dungeon_start)
 	%MainMenu.queue_free()
 	main_level.start_in_dungeon = dungeon_start
 	add_pausable_child(main_level)
-
-	
+	var data:Dictionary = SaveManager.load_game()
+	if data != {}:
+		print(data)
+		await get_tree().physics_frame
+		main_level.player.global_position = Vector2(data["player_position"])
+		main_level.start_in_dungeon = bool(data["start_in_dungeon"])
 	can_pause = true
 
 func toggle_pause() -> void:
@@ -51,4 +51,10 @@ func _on_pause_menu_restart_game() -> void:
 	
 func _on_game_over() -> void:
 	get_tree().paused = false
+	SaveManager.reset_save()
 	get_tree().reload_current_scene()
+	
+	
+func _exit_tree() -> void:
+	
+	SaveManager.save_game({ "start_in_dungeon":bool(main_level.start_in_dungeon),"player_position" : Vector2(main_level.player.global_position),})

@@ -1,4 +1,4 @@
-extends Node2D
+class_name MainLevel extends Node2D
 var dungeon_test: Node2D
 var test_room: Node2D
 @onready var UI: CanvasLayer= $GameUi
