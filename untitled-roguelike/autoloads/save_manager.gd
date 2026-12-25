@@ -1,32 +1,49 @@
 extends Node
 
-const save_file_name: String = "user://save.json"
-const default_dictionary: Dictionary[String,Variant]={}
+const  SAVE_DIR: String = "user://saves/"
+const SAVE_FILE_NAME: String = "save.tres"
+const OPTIONS_FILE_NAME: String = "options.tres"
+var save_file = SaveFile.new()
+var settings_file = SettingsFile.new()
 
-func save_game(data: Dictionary) -> void:
-	var save_file: FileAccess = FileAccess.open(save_file_name,FileAccess.WRITE)
-	if save_file == null:
-		push_error("Error opening save file")
+func _ready() -> void:
+	verify_save_dir(SAVE_DIR)
+
+	
+func save_json_data(path:String) ->void:
+# Thought daughter or JSON?
+	var file = FileAccess.open_compressed(path,FileAccess.WRITE)
+	if file == null:
+		print(FileAccess.get_open_error())
 		return
-	var string_data:String = JSON.stringify(data)
-	save_file.store_line(string_data)
-	save_file.close()
+	var data:Dictionary = {
+		"options":{
+			"spawn_in_dungeon" : settings_file.spawn_in_dungeon
+		}
+	}
+	var json_string:String = JSON.stringify(data, "\t")
+	file.store_string(json_string)
+	file.close()
+
+func save_resource_data(path:String) -> void:
+	ResourceSaver.save(save_file, path)
 	
-func load_game() -> Dictionary:
-	if FileAccess.file_exists(save_file_name):
-		var save_file: FileAccess = FileAccess.open(save_file_name,FileAccess.READ)
-		if save_file == null:
-			push_error("Error reading save file")
-		
-		var json = JSON.new()
-		var string_data: String =save_file.get_line()
-		if json.parse(string_data) == OK:
-		
-			var data: Dictionary = json.get_data()
-			save_file.close()
-			return data
-		push_error("Corrupted data.")
-	return default_dictionary
-	
-func reset_save() ->void:
-	save_game(default_dictionary)
+func load_json_data(path:String)->void:
+	if FileAccess.file_exists(path):
+		var file = FileAccess.open_compressed(path, FileAccess.READ)
+		if file == null:
+			print(FileAccess.get_open_error())
+			return
+		var contents = file.get_as_text()
+		var data = JSON.parse_string(contents)
+		if data == null:
+			printerr("Cannot parse %s as a json_string: (%s). Have you tried using the medicine drug?" %[path,contents])
+			return
+	else:
+		print("Cannot open non existent file at %s! What did you do?!" %[path])
+
+func load_resource_data(path:String) ->void:
+	ResourceLoader.load(save_file,path)
+
+func verify_save_dir(save_dir:String) ->void:
+	DirAccess.make_dir_absolute(save_dir)
