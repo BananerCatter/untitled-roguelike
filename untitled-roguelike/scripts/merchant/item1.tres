@@ -5,6 +5,8 @@
 
 [sub_resource type="Resource" id="Resource_dyscm"]
 script = ExtResource("1_dyscm")
+name = "something1"
+description = "Something1"
 metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
 
 [resource]

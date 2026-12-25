@@ -1,9 +1,17 @@
 [gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://dc4f325i32vbe"]
 
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="1_gfn1d"]
 [ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_p4rd7"]
+
+[sub_resource type="Resource" id="Resource_14rj3"]
+script = ExtResource("1_gfn1d")
+name = "something3"
+description = "something3"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
 
 [resource]
 script = ExtResource("1_p4rd7")
+item = SubResource("Resource_14rj3")
 buy_price = 50
 sell_price = 30
 max_stock = 2

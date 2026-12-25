@@ -19,6 +19,8 @@ var merchant_page: int = 0
 
 const MERCHANT_ITEMS_PER_PAGE: int = 4
 
+var merchant_menu_generation: int = 0
+
 func setup(box: DialogueBox) -> void:
 	dialogue_box = box
 	dialogue_box.hide()
@@ -276,6 +278,7 @@ func close_dialogue() -> void:
 		if interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
 			interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
 
+	merchant_menu_generation +=1
 	dialogue_open = false
 	waiting_for_choice = false
 	current_conversation = null
@@ -289,9 +292,18 @@ func close_dialogue() -> void:
 		dialogue_box.close_dialogue()
 
 func handle_merchant_action(choice: DialogueChoice) -> void:
+	if not is_instance_valid(active_interactable):
+		close_dialogue()
+		return
+
+	if not is_instance_valid(active_interactable.player):
+		close_dialogue()
+		return
+
 	var buyer := get_active_buyer()
 
-	if buyer == null or active_interactable.player == null:
+	if buyer == null:
+		close_dialogue()
 		return
 
 	match choice.merchant_action:
@@ -310,10 +322,21 @@ func handle_merchant_action(choice: DialogueChoice) -> void:
 				display_merchant_menu("What have you got for me?")
 
 		DialogueChoice.MerchantAction.BUY_ITEM:
-			if buyer.buy_item(choice.merchant_item, active_interactable.player):
-				display_merchant_menu("Pleasure doing business!")
-			else:
-				display_merchant_menu("You can't make that purchase.")
+			match buyer.buy_item(choice.merchant_item, active_interactable.player):
+				NPC.PurchaseResult.SUCCESS:
+					display_merchant_menu("Pleasure doing business!")
+
+				NPC.PurchaseResult.OUT_OF_STOCK:
+					display_merchant_menu("Sorry, I'm all out of that item.")
+
+				NPC.PurchaseResult.NOT_ENOUGH_MONEY:
+					display_merchant_menu("You don't have enough money.")
+
+				NPC.PurchaseResult.INVENTORY_FULL:
+					display_merchant_menu("Make some room in your inventory first.")
+
+				_:
+					display_merchant_menu("Something went wrong with that purchase.")
 
 		DialogueChoice.MerchantAction.SELL_ITEM:
 			if buyer.sell_item(choice.merchant_item, active_interactable.player):
@@ -337,7 +360,6 @@ func handle_merchant_action(choice: DialogueChoice) -> void:
 			merchant_page = 0
 			display_current_node()
 
-
 func get_active_buyer() -> NPC:
 	if not is_instance_valid(active_interactable):
 		return null
@@ -347,7 +369,7 @@ func get_active_buyer() -> NPC:
 
 func create_merchant_choice(
 	text: String,
-	action: DialogueChoice.MerchantAction,
+	action: int,
 	item: Item = null
 ) -> DialogueChoice:
 	var choice := DialogueChoice.new()
@@ -358,7 +380,6 @@ func create_merchant_choice(
 
 	return choice
 
-
 func display_merchant_menu(message: String) -> void:
 	var buyer := get_active_buyer()
 
@@ -366,20 +387,30 @@ func display_merchant_menu(message: String) -> void:
 		close_dialogue()
 		return
 
+	var player := active_interactable.player
+
+	if player.inventory == null:
+		close_dialogue()
+		return
+
 	displayed_choices.clear()
 
 	var available_items: Array[Dictionary] = []
+	
+	print("Merchant menu type: ", merchant_menu_type)
+	print("Generated stock: ", buyer.current_merchant_stock)
+	print("Merchant stock resource: ", buyer.merchant_stock)
+	print("Player inventory slots: ", player.inventory.get_slots())
 
 	if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
 		for stock_entry in buyer.current_merchant_stock:
-			if stock_entry["quantity"] > 0:
-				available_items.append(stock_entry)
+			available_items.append(stock_entry)
 
 	elif merchant_menu_type == DialogueChoice.MerchantAction.OPEN_SELL:
 		if buyer.merchant_stock != null:
 			var seen_items: Array[Item] = []
 
-			for slot in active_interactable.player.inventory.get_slots():
+			for slot in player.inventory.get_slots():
 				if slot.item == null or seen_items.has(slot.item):
 					continue
 
@@ -425,7 +456,7 @@ func display_merchant_menu(message: String) -> void:
 			price = data["sell_price"]
 			quantity = data["quantity"]
 
-		var action: DialogueChoice.MerchantAction
+		var action: int
 
 		if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
 			action = DialogueChoice.MerchantAction.BUY_ITEM
@@ -435,7 +466,10 @@ func display_merchant_menu(message: String) -> void:
 		var choice_text := item.name + " - " + str(price) + " coins"
 
 		if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
-			choice_text += " (Stock: " + str(quantity) + ")"
+			if quantity > 0:
+				choice_text += " (Stock: " + str(quantity) + ")"
+			else:
+				choice_text += " (Out of stock)"
 		else:
 			choice_text += " (Owned: " + str(quantity) + ")"
 
@@ -468,7 +502,6 @@ func display_merchant_menu(message: String) -> void:
 
 	display_merchant_choices(message)
 
-
 func get_merchant_sell_price(buyer: NPC, item: Item) -> int:
 	for entry in buyer.merchant_stock.possible_items:
 		if entry != null and entry.item == item:
@@ -491,11 +524,13 @@ func display_merchant_refusal() -> void:
 		"I've done enough business for today. I need to keep some money for myself. No more trading!"
 	)
 
-
 func display_merchant_choices(message: String) -> void:
 	if not is_instance_valid(active_interactable):
 		close_dialogue()
 		return
+
+	merchant_menu_generation += 1
+	var current_generation := merchant_menu_generation
 
 	dialogue_box.display_dialogue(
 		active_interactable.character_name,
@@ -507,7 +542,10 @@ func display_merchant_choices(message: String) -> void:
 
 	await dialogue_box.typing_completed
 
-	if not dialogue_open:
+	if current_generation != merchant_menu_generation:
+		return
+
+	if not dialogue_open or not is_instance_valid(active_interactable):
 		return
 
 	var choice_labels: Array[String] = []

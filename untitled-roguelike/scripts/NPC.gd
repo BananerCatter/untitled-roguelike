@@ -6,6 +6,14 @@ enum NPCType {
 	BUYER
 }
 
+enum PurchaseResult {
+	SUCCESS,
+	OUT_OF_STOCK,
+	NOT_ENOUGH_MONEY,
+	INVENTORY_FULL,
+	FAILED
+}
+
 @export var npc_type: NPCType = NPCType.VILLAGER:
 	set(value):
 		npc_type = value
@@ -136,12 +144,12 @@ func generate_merchant_stock() -> void:
 
 	print("Generated merchant stock: ", current_merchant_stock.size(), " unique items")
 
-func buy_item(item: Item, player: Player) -> bool:
+func buy_item(item: Item, player: Player) -> PurchaseResult:
 	if npc_type != NPCType.BUYER:
-		return false
+		return PurchaseResult.FAILED
 
 	if item == null or player == null or player.inventory == null:
-		return false
+		return PurchaseResult.FAILED
 
 	for i in range(current_merchant_stock.size()):
 		var stock_entry: Dictionary = current_merchant_stock[i]
@@ -153,24 +161,24 @@ func buy_item(item: Item, player: Player) -> bool:
 		var quantity: int = stock_entry["quantity"]
 
 		if quantity <= 0:
-			return false
+			return PurchaseResult.OUT_OF_STOCK
 
 		if player.currency < entry.buy_price:
-			return false
+			return PurchaseResult.NOT_ENOUGH_MONEY
 
 		if not player.inventory.add_item(item):
-			return false
+			return PurchaseResult.INVENTORY_FULL
 
-		if not player.spend_currency(entry.buy_price):
+		if entry.buy_price > 0 and not player.spend_currency(entry.buy_price):
 			player.inventory.remove_item(item)
-			return false
+			return PurchaseResult.FAILED
 
 		stock_entry["quantity"] = quantity - 1
 		current_merchant_stock[i] = stock_entry
 
-		return true
+		return PurchaseResult.SUCCESS
 
-	return false
+	return PurchaseResult.FAILED
 
 func sell_item(item: Item, player: Player) -> bool:
 	if npc_type != NPCType.BUYER:
@@ -182,7 +190,7 @@ func sell_item(item: Item, player: Player) -> bool:
 	if item == null or player == null or player.inventory == null:
 		return false
 
-	if not player.inventory.has_item(item):
+	if merchant_stock == null or not player.inventory.has_item(item):
 		return false
 
 	for entry in merchant_stock.possible_items:

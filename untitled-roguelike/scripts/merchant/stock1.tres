@@ -5,10 +5,13 @@
 [ext_resource type="Resource" uid="uid://jvmxdut3jonv" path="res://scripts/merchant/item1.tres" id="2_uyoyo"]
 [ext_resource type="Resource" uid="uid://c45l7tma8vh5g" path="res://scripts/merchant/item2.tres" id="3_14rj3"]
 [ext_resource type="Resource" uid="uid://dc4f325i32vbe" path="res://scripts/merchant/item3.tres" id="4_qw6vj"]
+[ext_resource type="Resource" uid="uid://dbc8cv5voytcx" path="res://scripts/merchant/item4.tres" id="5_dpecs"]
+[ext_resource type="Resource" uid="uid://bdafats0q45sj" path="res://scripts/merchant/item5.tres" id="6_tt3r6"]
+[ext_resource type="Resource" uid="uid://bshl6g7kj20l2" path="res://scripts/merchant/item6.tres" id="7_4fs2q"]
+[ext_resource type="Resource" uid="uid://blmy73hr4ptxv" path="res://scripts/merchant/item7.tres" id="8_lrnl1"]
 
 [resource]
 script = ExtResource("2_bhdrv")
-possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_uyoyo"), ExtResource("3_14rj3"), ExtResource("4_qw6vj")])
-min_unique_items = 1
-max_unique_items = 3
+possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_uyoyo"), ExtResource("3_14rj3"), ExtResource("4_qw6vj"), ExtResource("5_dpecs"), ExtResource("6_tt3r6"), ExtResource("7_4fs2q"), ExtResource("8_lrnl1")])
+min_unique_items = 5
 metadata/_custom_type_script = "uid://cyoxp1e0q681i"

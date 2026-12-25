@@ -5,10 +5,30 @@
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="2_554bw"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="3_lfy7p"]
 
+[sub_resource type="Resource" id="Resource_55dm5"]
+script = ExtResource("2_554bw")
+choice_text = "Buy"
+destination_type = 4
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_pcbcw"]
+script = ExtResource("2_554bw")
+choice_text = "Sell"
+destination_type = 4
+merchant_action = 1
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_kw1gl"]
+script = ExtResource("2_554bw")
+choice_text = "Leave"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
 [sub_resource type="Resource" id="Resource_we7f3"]
 script = ExtResource("1_o33kl")
 node_id = "hello"
-dialogue_text = "Hello its me merchant hello buy something hello bye bye."
+dialogue_text = "Hello its me merchant hello buy sell or LEAVE!!!"
+choices = Array[ExtResource("2_554bw")]([SubResource("Resource_55dm5"), SubResource("Resource_pcbcw"), SubResource("Resource_kw1gl")])
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [sub_resource type="Resource" id="Resource_h6w2b"]

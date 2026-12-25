@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://my5362nqgiqi" path="res://scripts/NPC.gd" id="1_jnjht"]
 [ext_resource type="Script" uid="uid://2qpn53thocu5" path="res://scripts/interactable.gd" id="1_mhefn"]
 [ext_resource type="Resource" uid="uid://bpwa7885g23fg" path="res://resources/dialogue/test_conversation.tres" id="2_6xvi5"]
+[ext_resource type="Resource" uid="uid://wml6here6q5m" path="res://scripts/merchant/stock1.tres" id="2_slm4e"]
 [ext_resource type="Resource" uid="uid://crrcjxelqly3b" path="res://resources/dialogue/VillagerConversations.tres" id="2_x6c3r"]
 [ext_resource type="Resource" uid="uid://dgw2u08aq3nrj" path="res://resources/dialogue/quest_accepted_conversation_test.tres" id="3_ktgr7"]
 [ext_resource type="Resource" uid="uid://5pfjjouv804h" path="res://resources/dialogue/BuyerConversations.tres" id="3_slm4e"]
@@ -17,6 +18,7 @@ height = 86.0
 [node name="Npc" type="Node2D" unique_id=1775890083]
 script = ExtResource("1_jnjht")
 npc_type = 1
+merchant_stock = ExtResource("2_slm4e")
 villager_conversations = ExtResource("2_x6c3r")
 buyer_conversations = ExtResource("3_slm4e")
 
