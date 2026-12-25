@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://p1twermopnho"]
+
+[ext_resource type="Script" uid="uid://c51e72cvflms1" path="res://scripts/quests/QuestObjective.gd" id="1_di5ct"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_hgogk"]
+[ext_resource type="Script" uid="uid://br6xhkha0g7pq" path="res://scripts/quests/Quest.gd" id="3_6ik5o"]
+
+[sub_resource type="Resource" id="Resource_di5ct"]
+script = ExtResource("1_di5ct")
+objective_type = 1
+description = "Defeat 5 skeletons."
+target_id = &"skeleton"
+required_amount = 5
+metadata/_custom_type_script = "uid://c51e72cvflms1"
+
+[resource]
+script = ExtResource("3_6ik5o")
+quest_id = &"dangerous_threat"
+title = "A Dangerous Threat"
+description = "Skeletons have been terrorizing the area close to the dungeon entrance. Defeat 5 of them."
+objectives = Array[ExtResource("1_di5ct")]([SubResource("Resource_di5ct")])
+reward_currency = 100
+metadata/_custom_type_script = "uid://br6xhkha0g7pq"

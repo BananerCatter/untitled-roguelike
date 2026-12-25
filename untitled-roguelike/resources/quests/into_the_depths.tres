@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://bpk4qcj7lk7qk"]
+
+[ext_resource type="Script" uid="uid://c51e72cvflms1" path="res://scripts/quests/QuestObjective.gd" id="1_1e7a6"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_c4yyq"]
+[ext_resource type="Script" uid="uid://br6xhkha0g7pq" path="res://scripts/quests/Quest.gd" id="3_j2ju4"]
+
+[sub_resource type="Resource" id="Resource_rh0vc"]
+script = ExtResource("1_1e7a6")
+objective_type = 3
+description = "Find the villager's daughter in dungeon level 3."
+target_id = &"dungeon_level_3"
+metadata/_custom_type_script = "uid://c51e72cvflms1"
+
+[resource]
+script = ExtResource("3_j2ju4")
+quest_id = &"into_the_depths"
+title = "Into the Depths"
+description = "Find the villager's daughter in the third level of the dungeon."
+objectives = Array[ExtResource("1_1e7a6")]([SubResource("Resource_rh0vc")])
+reward_currency = 150
+metadata/_custom_type_script = "uid://br6xhkha0g7pq"

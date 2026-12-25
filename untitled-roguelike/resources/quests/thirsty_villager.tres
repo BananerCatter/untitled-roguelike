@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://dp4jg4uhihhxt"]
+
+[ext_resource type="Script" uid="uid://c51e72cvflms1" path="res://scripts/quests/QuestObjective.gd" id="1_ct383"]
+[ext_resource type="Resource" uid="uid://bj6axf72wwwpp" path="res://resources/items/basic_potion.tres" id="2_acqt3"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_xcidp"]
+[ext_resource type="Script" uid="uid://br6xhkha0g7pq" path="res://scripts/quests/Quest.gd" id="3_acqt3"]
+
+[sub_resource type="Resource" id="Resource_1pcbj"]
+script = ExtResource("1_ct383")
+description = "Deliver 2 health potions."
+target_item = ExtResource("2_acqt3")
+required_amount = 2
+metadata/_custom_type_script = "uid://c51e72cvflms1"
+
+[resource]
+script = ExtResource("3_acqt3")
+quest_id = &"thirsty_villager"
+title = "The Thirsty Villager"
+description = "A villager's family is in need of medicine. Bring them 2 health potions."
+objectives = Array[ExtResource("1_ct383")]([SubResource("Resource_1pcbj")])
+reward_currency = 50
+metadata/_custom_type_script = "uid://br6xhkha0g7pq"

@@ -1,0 +1,208 @@
+extends Node
+
+signal quest_updated(quest: Quest)
+signal objective_updated(quest: Quest, objective_index: int, progress: int)
+signal quest_completed(quest: Quest)
+
+var active_quests: Dictionary = {}
+var completed_quests: Dictionary = {}
+
+func accept_quest(quest: Quest) -> bool:
+	if quest == null:
+		return false
+
+	if quest.quest_id == &"":
+		push_warning("Cannot accept a quest without a quest ID.")
+		return false
+
+	if active_quests.has(quest.quest_id) or completed_quests.has(quest.quest_id):
+		return false
+
+	if quest.objectives.is_empty():
+		push_warning("Cannot accept a quest without objectives: " + quest.title)
+		return false
+
+	var progress: Array[int] = []
+	var completed: Array[bool] = []
+
+	for objective in quest.objectives:
+		if objective == null:
+			push_warning("Quest contains a null objective: " + quest.title)
+			return false
+
+		progress.append(0)
+		completed.append(false)
+
+	active_quests[quest.quest_id] = {
+		"quest": quest,
+		"progress": progress,
+		"completed": completed
+	}
+
+	quest_updated.emit(quest)
+
+	print("Quest accepted: ", quest.title)
+
+	return true
+
+func get_quest_progress(quest_id: StringName, objective_index: int) -> int:
+	if not active_quests.has(quest_id):
+		return 0
+
+	var quest_state: Dictionary = active_quests[quest_id]
+	var progress: Array = quest_state["progress"]
+
+	if objective_index < 0 or objective_index >= progress.size():
+		return 0
+
+	return progress[objective_index]
+
+func deliver_item(
+	quest_id: StringName,
+	objective_index: int,
+	player: Player
+) -> bool:
+	if not active_quests.has(quest_id):
+		return false
+
+	if player == null or player.inventory == null:
+		return false
+
+	var quest_state: Dictionary = active_quests[quest_id]
+	var quest: Quest = quest_state["quest"]
+
+	if objective_index < 0 or objective_index >= quest.objectives.size():
+		return false
+
+	var objective: QuestObjective = quest.objectives[objective_index]
+
+	if objective.objective_type != QuestObjective.ObjectiveType.DELIVER_ITEM:
+		return false
+
+	if objective.target_item == null:
+		return false
+
+	var progress: Array = quest_state["progress"]
+	var completed: Array = quest_state["completed"]
+
+	if completed[objective_index]:
+		return false
+
+	var remaining: int = objective.required_amount - progress[objective_index]
+	var item_slot: ItemSlot = player.inventory.get_item_slot(objective.target_item)
+
+	if item_slot == null or item_slot.amount < remaining:
+		return false
+
+	for i in range(remaining):
+		player.inventory.remove_item(objective.target_item)
+
+	_update_objective_progress(quest_id, objective_index, remaining)
+
+	return true
+
+func record_enemy_defeated(enemy_id: StringName) -> void:
+	_advance_matching_objectives(
+		QuestObjective.ObjectiveType.DEFEAT_ENEMY,
+		enemy_id
+	)
+
+func record_object_found(object_id: StringName) -> void:
+	_advance_matching_objectives(
+		QuestObjective.ObjectiveType.FIND_OBJECT,
+		object_id
+	)
+
+func record_location_reached(location_id: StringName) -> void:
+	_advance_matching_objectives(
+		QuestObjective.ObjectiveType.REACH_LOCATION,
+		location_id
+	)
+
+func _advance_matching_objectives(
+	objective_type: QuestObjective.ObjectiveType,
+	target_id: StringName
+) -> void:
+	for quest_id in active_quests.keys():
+		var quest_state: Dictionary = active_quests[quest_id]
+		var quest: Quest = quest_state["quest"]
+
+		for i in range(quest.objectives.size()):
+			var objective: QuestObjective = quest.objectives[i]
+
+			if objective.objective_type != objective_type:
+				continue
+
+			if objective.target_id != target_id:
+				continue
+
+			_update_objective_progress(quest_id, i, 1)
+
+func _update_objective_progress(
+	quest_id: StringName,
+	objective_index: int,
+	amount: int
+) -> void:
+	if not active_quests.has(quest_id):
+		return
+
+	var quest_state: Dictionary = active_quests[quest_id]
+	var quest: Quest = quest_state["quest"]
+
+	var progress: Array = quest_state["progress"]
+	var completed: Array = quest_state["completed"]
+
+	if completed[objective_index]:
+		return
+
+	var objective: QuestObjective = quest.objectives[objective_index]
+
+	progress[objective_index] = mini(
+		progress[objective_index] + amount,
+		objective.required_amount
+	)
+
+	if progress[objective_index] >= objective.required_amount:
+		completed[objective_index] = true
+
+	objective_updated.emit(
+		quest,
+		objective_index,
+		progress[objective_index]
+	)
+
+	quest_updated.emit(quest)
+
+	print(
+		"Quest progress: ",
+		quest.title,
+		" - ",
+		objective.description,
+		" (",
+		progress[objective_index],
+		"/",
+		objective.required_amount,
+		")"
+	)
+
+	_check_quest_completion(quest_id)
+
+func _check_quest_completion(quest_id: StringName) -> void:
+	if not active_quests.has(quest_id):
+		return
+
+	var quest_state: Dictionary = active_quests[quest_id]
+	var completed: Array = quest_state["completed"]
+
+	for objective_completed in completed:
+		if not objective_completed:
+			return
+
+	var quest: Quest = quest_state["quest"]
+
+	completed_quests[quest_id] = quest_state
+	active_quests.erase(quest_id)
+
+	print("Quest completed: ", quest.title)
+
+	quest_completed.emit(quest)

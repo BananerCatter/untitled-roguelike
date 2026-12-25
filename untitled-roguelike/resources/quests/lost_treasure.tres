@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://c7q36aoy4nmrt"]
+
+[ext_resource type="Script" uid="uid://c51e72cvflms1" path="res://scripts/quests/QuestObjective.gd" id="1_dc1lo"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_bhdto"]
+[ext_resource type="Script" uid="uid://br6xhkha0g7pq" path="res://scripts/quests/Quest.gd" id="3_7a10l"]
+
+[sub_resource type="Resource" id="Resource_5kh4o"]
+script = ExtResource("1_dc1lo")
+objective_type = 2
+description = "Find the family heirloom"
+target_id = &"ancient_chest"
+metadata/_custom_type_script = "uid://c51e72cvflms1"
+
+[resource]
+script = ExtResource("3_7a10l")
+quest_id = &"lost_treasure"
+title = "Lost Treasure"
+description = "A family heirloom has been lost somewhere in the dungeon. Find and retrieve it."
+objectives = Array[ExtResource("1_dc1lo")]([SubResource("Resource_5kh4o")])
+metadata/_custom_type_script = "uid://br6xhkha0g7pq"
