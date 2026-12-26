@@ -8,7 +8,9 @@ func _ready() -> void:
 	options.get_popup().hide_on_checkable_item_selection =false
 	options.get_popup().add_check_item("Spawn In Dungeon",1)
 	options.get_popup().id_pressed.connect(_on_option_pressed)
-
+	await get_tree().physics_frame
+	options.get_popup().set_item_checked(1,start_in_dungeon)	
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -27,3 +29,4 @@ func _on_option_pressed(id:int) -> void:
 		1:
 			options.get_popup().toggle_item_checked(0)
 			start_in_dungeon = !start_in_dungeon
+			SaveManager.settings_file.spawn_in_dungeon = start_in_dungeon

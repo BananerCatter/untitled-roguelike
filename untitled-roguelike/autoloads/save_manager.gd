@@ -5,6 +5,7 @@ const SAVE_FILE_NAME: String = "save.tres"
 const OPTIONS_FILE_NAME: String = "options.json"
 var save_file = SaveFile.new()
 var settings_file = SettingsFile.new()
+signal data_loaded
 
 func _ready() -> void:
 	verify_save_dir(SAVE_DIR)
@@ -59,6 +60,7 @@ func save_data() ->void:
 func load_data() -> void:
 	load_json_data(SAVE_DIR+OPTIONS_FILE_NAME)
 	load_resource_data(SAVE_DIR+SAVE_FILE_NAME)
+	data_loaded.emit()
 
 func reset_save() -> void:
 	save_file= SaveFile.new()
