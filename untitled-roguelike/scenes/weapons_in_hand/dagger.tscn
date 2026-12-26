@@ -541,7 +541,6 @@ script = ExtResource("4_72jd1")
 weapon = NodePath("..")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=798000752]
-active = false
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/charge = false

@@ -55,7 +55,7 @@ func on_release():
 		
 		
 func _generate_hitbox(character_stats: Stats, duration:float, delay:float, damage_buff:float = 1.0, projectile_damage: float = 0.0, shape:Shape2D= null, pos:Vector2=Vector2.ZERO) -> Hitbox:
-	var hitbox:Hitbox = Hitbox.new (character_stats, duration, shape, damage+projectile_damage, Hitlog.new(), pos)
+	var hitbox:Hitbox = Hitbox.new (character_stats, duration, shape, damage+projectile_damage, Hitlog.new(), pos,[], false)
 	hitbox.total_damage*=damage_buff
 
 	return hitbox

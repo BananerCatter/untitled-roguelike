@@ -13,8 +13,10 @@ func _ready() -> void:
 	match owner_stats.faction:
 		Stats.factions.PLAYER:
 			set_collision_layer_value(2,true)
+
 		Stats.factions.ENEMY:
 			set_collision_layer_value(1,true)
+
 	
 func receive_hit(damage:):
 	if enabled:

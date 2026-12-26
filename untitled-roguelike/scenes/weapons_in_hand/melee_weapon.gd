@@ -84,7 +84,7 @@ func on_heavy_attack():
 
 	
 func on_parry() -> void:
-	attack_manager._generate_parry(0.1, 0.15)
+	attack_manager._generate_parry(0.1, 0.7)
 	animation_manager._on_parry()	
 	
 func _physics_process(_delta: float) -> void:

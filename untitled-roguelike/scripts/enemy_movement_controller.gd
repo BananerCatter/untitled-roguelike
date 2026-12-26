@@ -35,7 +35,8 @@ func physics_update(delta:float):
 	
 
 func actor_setup() ->void:
-	await get_tree().physics_frame
+	if get_tree():
+		await get_tree().physics_frame
 	set_target_position(character.player.global_position)
 	
 func set_target_position(position:Vector2) -> void:

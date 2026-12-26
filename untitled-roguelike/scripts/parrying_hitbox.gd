@@ -14,7 +14,7 @@ func _init(_attacker_stats:Stats, _hitbox_lifetime:float, _shape: Shape2D, _hitb
 	hitbox_position = _hitbox_position
 
 func _ready() -> void:
-	monitorable= false
+	monitoring= false
 
 	if hitbox_lifetime > 0.0:
 		var new_timer = Timer.new()

@@ -9,7 +9,7 @@ func _ready() -> void:
 	options.get_popup().add_check_item("Spawn In Dungeon",1)
 	options.get_popup().id_pressed.connect(_on_option_pressed)
 	await get_tree().physics_frame
-	options.get_popup().set_item_checked(1,start_in_dungeon)	
+	options.get_popup().set_item_checked(0,start_in_dungeon)	
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
