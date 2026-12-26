@@ -1,4 +1,4 @@
-extends Control
+class_name MainMenu extends Control
 
 signal game_start
 @onready var options: MenuButton = $Buttons/Options

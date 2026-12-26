@@ -2,7 +2,7 @@ extends Node
 
 const  SAVE_DIR: String = "user://saves/"
 const SAVE_FILE_NAME: String = "save.tres"
-const OPTIONS_FILE_NAME: String = "options.tres"
+const OPTIONS_FILE_NAME: String = "options.json"
 var save_file = SaveFile.new()
 var settings_file = SettingsFile.new()
 
@@ -11,8 +11,8 @@ func _ready() -> void:
 
 	
 func save_json_data(path:String) ->void:
-# Thought daughter or JSON?
-	var file = FileAccess.open_compressed(path,FileAccess.WRITE)
+
+	var file = FileAccess.open(path,FileAccess.WRITE)
 	if file == null:
 		print(FileAccess.get_open_error())
 		return
@@ -30,7 +30,7 @@ func save_resource_data(path:String) -> void:
 	
 func load_json_data(path:String)->void:
 	if FileAccess.file_exists(path):
-		var file = FileAccess.open_compressed(path, FileAccess.READ)
+		var file = FileAccess.open(path, FileAccess.READ)
 		if file == null:
 			print(FileAccess.get_open_error())
 			return
@@ -39,11 +39,27 @@ func load_json_data(path:String)->void:
 		if data == null:
 			printerr("Cannot parse %s as a json_string: (%s). Have you tried using the medicine drug?" %[path,contents])
 			return
+		settings_file = SettingsFile.new()
+		settings_file.spawn_in_dungeon = data.options.spawn_in_dungeon
+		print (settings_file.spawn_in_dungeon)
 	else:
 		print("Cannot open non existent file at %s! What did you do?!" %[path])
 
 func load_resource_data(path:String) ->void:
-	ResourceLoader.load(save_file,path)
+	save_file = ResourceLoader.load(path,"SaveFile")
 
 func verify_save_dir(save_dir:String) ->void:
 	DirAccess.make_dir_absolute(save_dir)
+
+
+func save_data() ->void:
+	save_json_data(SAVE_DIR+OPTIONS_FILE_NAME)
+	save_resource_data(SAVE_DIR+SAVE_FILE_NAME)	
+
+func load_data() -> void:
+	load_json_data(SAVE_DIR+OPTIONS_FILE_NAME)
+	load_resource_data(SAVE_DIR+SAVE_FILE_NAME)
+
+func reset_save() -> void:
+	save_file= SaveFile.new()
+	
