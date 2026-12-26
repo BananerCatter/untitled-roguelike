@@ -40,7 +40,15 @@ func _ready():
 		Stats.factions.ENEMY:
 			set_collision_mask_value(2,true)
 	
+	print("Hitbox attacker faction: ", attacker_stats.faction)
+	print("Hitbox layer: ", collision_layer)
+	print("Hitbox mask: ", collision_mask)
+
 func _on_area_entered(area: Area2D):
+	print("Hitbox detected area: ", area.name)
+	print("Area script: ", area.get_script())
+	print("Has receive_hit: ", area.has_method("receive_hit"))
+	
 	if not area.has_method("receive_hit"):
 		return
 	

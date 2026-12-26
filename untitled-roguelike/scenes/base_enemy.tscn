@@ -153,7 +153,6 @@ collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StopArea" unique_id=1435666555]
 shape = SubResource("CircleShape2D_2kb2m")
-disabled = true
 
 [node name="DashDuration" type="Timer" parent="." unique_id=1628053114]
 wait_time = 0.6

@@ -1,8 +1,10 @@
 extends CharacterBody2D
+signal enemy_died(enemy_id: StringName)
 
 @export var stats: Stats
+@export var enemy_id : StringName = &"skeleton"
 
-@onready var player: CharacterBody2D = owner.get_tree().get_first_node_in_group("player")
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 @export var sprite: AnimatedSprite2D
 @export var max_speed: float
 @export var speed: float
@@ -70,7 +72,11 @@ func _ready() -> void:
 		if !held_item.give_projectile.is_connected(_shoot_projectile):
 			held_item.give_projectile.connect(_shoot_projectile)
 	
-	
+	print("Enemy: ", name)
+	print("Stats ID: ", stats.get_instance_id())
+	print("Faction: ", stats.faction)
+	print("Hurtbox layer: ", $Hurtbox.collision_layer)
+	print("Hurtbox monitorable: ", $Hurtbox.monitorable)
 
 func spawn_money() -> void:
 	var coin_count := randi_range(min_money_drops, max_money_drops)
@@ -89,14 +95,11 @@ func spawn_money() -> void:
 		coin.play_animation(offset)
 		coin.global_position.y += offset.y
 
-
-func _shoot_projectile(projectile:Projectile):
+func _shoot_projectile(projectile: Projectile) -> void:
 	projectile.direction = held_item.transform.get_scale()
 	owner.add_child(projectile)
 	projectile.global_transform = held_item.muzzle.global_transform
 
-	
-	
 func _physics_process(_delta: float) -> void:
 		velocity = speed * direction
 		move_and_slide()
@@ -138,11 +141,12 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 		can_attack = false
 		
 func on_death() ->void:
+	enemy_died.emit(enemy_id)
+	QuestManager.record_enemy_defeated(enemy_id)
 	spawn_money()
 	queue_free()
 	
-
-
+	
 func _on_movement_state_machine_changed_state(state_name: String) -> void:
 	current_movement_state = state_name
 

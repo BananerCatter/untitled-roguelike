@@ -15,6 +15,8 @@ var locked_doors: Dictionary = {}
 var connected_doors: Dictionary = {}
 var encounter_active: bool = false
 var encounter_completed: bool = false
+var living_enemies: int = 0
+var enemies_spawned: bool = false
 
 func _ready() -> void:
 	for door in get_exits():
@@ -100,11 +102,13 @@ func close_doors() -> void:
 
 		door_blockers[door.name] = blocker
 
-func start_encounter() -> void:
+func start_encounter(enemy_scene: PackedScene, enemy_count: int) -> void:
 	if encounter_active or encounter_completed:
 		return
+
 	encounter_active = true
-	call_deferred("close_doors")
+	close_doors.call_deferred()
+	_spawn_enemies.call_deferred(enemy_scene, enemy_count)
 
 func open_doors() -> void:
 	if not encounter_active:
@@ -145,3 +149,106 @@ func unlock_door(direction: String) -> void:
 func unlock_door_local(direction: String) -> void:
 	locked_doors.erase(direction)
 	open_door(direction)
+
+
+func _spawn_enemies(enemy_scene: PackedScene, enemy_count: int) -> void:
+	if enemies_spawned:
+		return
+
+	enemies_spawned = true
+
+	if enemy_scene == null:
+		push_warning("Enemy scene has not been assigned!")
+		return
+
+	var walkable_tiles: Array[Vector2i] = []
+
+	for y in range(6):
+		for x in range(6):
+			walkable_tiles.append(Vector2i(x, y))
+
+	for y in range(3):
+		for x in range(7, 10):
+			walkable_tiles.append(Vector2i(x, y))
+
+	var tilemap: TileMapLayer = get_node("tilemap")
+	var used_rect := tilemap.get_used_rect()
+
+	var min_x := used_rect.position.x + int(used_rect.size.x * 0.35)
+	var max_x := used_rect.position.x + int(used_rect.size.x * 0.65)
+	var min_y := used_rect.position.y + int(used_rect.size.y * 0.35)
+	var max_y := used_rect.position.y + int(used_rect.size.y * 0.65)
+
+	var valid_cells: Array[Vector2i] = []
+
+	for cell in tilemap.get_used_cells():
+		if tilemap.get_cell_atlas_coords(cell) not in walkable_tiles:
+			continue
+
+		if cell.x < min_x or cell.x > max_x:
+			continue
+
+		if cell.y < min_y or cell.y > max_y:
+			continue
+
+		valid_cells.append(cell)
+
+	valid_cells.shuffle()
+
+	var player: Node2D = get_tree().get_first_node_in_group("player")
+	var spawned_positions: Array[Vector2] = []
+
+	for cell in valid_cells:
+		if living_enemies >= enemy_count:
+			break
+
+		var candidate_position := tilemap.to_global(
+			tilemap.map_to_local(cell)
+		)
+
+		if player != null and candidate_position.distance_to(player.global_position) < TILE_SIZE * 3:
+			continue
+
+		var occupied := false
+
+		for child in get_children():
+			if not child is Node2D:
+				continue
+
+			if child is KeyPickup or child is NPC:
+				if child.global_position.distance_to(candidate_position) < TILE_SIZE * 2:
+					occupied = true
+					break
+
+			if child.find_child("Interactable", true, false) != null:
+				if child.global_position.distance_to(candidate_position) < TILE_SIZE * 2:
+					occupied = true
+					break
+
+		for position in spawned_positions:
+			if position.distance_to(candidate_position) < TILE_SIZE * 2:
+				occupied = true
+				break
+
+		if occupied:
+			continue
+
+		var enemy = enemy_scene.instantiate()
+		enemy.connect("enemy_died", _on_enemy_died)
+
+		add_child.call_deferred(enemy)
+		enemy.set_deferred("global_position", candidate_position)
+
+		spawned_positions.append(candidate_position)
+		living_enemies += 1
+
+	print("Enemies spawned in ", name, ": ", living_enemies)
+
+
+func _on_enemy_died(_enemy_id: StringName) -> void:
+	living_enemies = maxi(living_enemies - 1, 0)
+
+	print("Enemies remaining in ", name, ": ", living_enemies)
+
+	if living_enemies == 0:
+		open_doors()

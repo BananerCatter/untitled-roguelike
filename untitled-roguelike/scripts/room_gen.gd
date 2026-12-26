@@ -9,6 +9,11 @@ signal move_player
 @export var chest_scene: PackedScene
 @export var npc_scene: PackedScene
 
+@export_group("Enemy Generation")
+@export var enemy_scene: PackedScene = preload("res://scenes/base_enemy.tscn")
+@export_range(1, 5) var min_enemies: int = 2
+@export_range(1, 5) var max_enemies: int = 4
+
 @export_group("NPC Generation")
 @export_range(0, 5) var min_npcs: int = 1
 @export_range(0, 5) var max_npcs: int = 2
@@ -137,7 +142,6 @@ func _ready() -> void:
 		spawn_npcs()
 		spawn_player()
 		create_minimap()
-		_on_room_entered(spawned_rooms[start_cell])
 
 func grid_create() -> void:
 	grid.clear()
@@ -1562,11 +1566,20 @@ func _on_room_discovered(cell: Vector2i) -> void:
 		room.reveal()
 
 func _on_room_entered(room: Node2D) -> void:
-	if room.encounter_active:
+	if room == spawned_rooms.get(start_cell):
+		return
+
+	if room.encounter_active or room.encounter_completed:
 		return
 
 	active_encounter_room = room
-	room.start_encounter()
+
+	var enemy_count := randi_range(
+		mini(min_enemies, max_enemies),
+		maxi(min_enemies, max_enemies)
+	)
+
+	room.start_encounter(enemy_scene, enemy_count)
 
 func open_active_room() -> void:
 	if active_encounter_room == null:

@@ -350,6 +350,9 @@ func draw_room_items(
 		var objects = room.find_children("*", "", true, false)
 
 		for object in objects:
+			if not object is Node2D:
+				continue
+			
 			var map_position := world_to_map(
 				object.global_position,
 				map_bounds,

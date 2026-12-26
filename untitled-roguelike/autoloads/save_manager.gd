@@ -46,12 +46,23 @@ func load_json_data(path:String)->void:
 	else:
 		print("Cannot open non existent file at %s! What did you do?!" %[path])
 
-func load_resource_data(path:String) ->void:
-	save_file = ResourceLoader.load(path,"SaveFile")
+func load_resource_data(path: String) -> void:
+	if not ResourceLoader.exists(path):
+		save_file = SaveFile.new()
+		return
 
-func verify_save_dir(save_dir:String) ->void:
-	DirAccess.make_dir_absolute(save_dir)
+	var loaded_resource = ResourceLoader.load(path, "SaveFile")
 
+	if loaded_resource == null:
+		save_file = SaveFile.new()
+		push_warning("Failed to load save file. Using default save data.")
+		return
+
+	save_file = loaded_resource
+
+func verify_save_dir(save_dir: String) -> void:
+	if not DirAccess.dir_exists_absolute(save_dir):
+		DirAccess.make_dir_recursive_absolute(save_dir)
 
 func save_data() ->void:
 	save_json_data(SAVE_DIR+OPTIONS_FILE_NAME)
