@@ -7,6 +7,9 @@ signal quest_completed(quest: Quest)
 var active_quests: Dictionary = {}
 var completed_quests: Dictionary = {}
 
+func _ready() -> void:
+	test_quest_system()
+
 func accept_quest(quest: Quest) -> bool:
 	if quest == null:
 		return false
@@ -206,3 +209,28 @@ func _check_quest_completion(quest_id: StringName) -> void:
 	print("Quest completed: ", quest.title)
 
 	quest_completed.emit(quest)
+
+func test_quest_system() -> void:
+	var threat_quest: Quest = preload("res://resources/quests/dangerous_threat.tres")
+
+	accept_quest(threat_quest)
+
+	print("Initial progress: ", get_quest_progress(&"dangerous_threat", 0))
+
+	record_enemy_defeated(&"skeleton")
+	print("After 1 skeleton: ", get_quest_progress(&"dangerous_threat", 0))
+
+	record_enemy_defeated(&"skeleton")
+	print("After 2 skeletons: ", get_quest_progress(&"dangerous_threat", 0))
+
+	record_enemy_defeated(&"skeleton")
+	print("After 3 skeletons: ", get_quest_progress(&"dangerous_threat", 0))
+
+	record_enemy_defeated(&"skeleton")
+	print("After 4 skeletons: ", get_quest_progress(&"dangerous_threat", 0))
+
+	record_enemy_defeated(&"skeleton")
+	print("After 5 skeletons: ", get_quest_progress(&"dangerous_threat", 0))
+
+	print("Active quests: ", active_quests.size())
+	print("Completed quests: ", completed_quests.size())

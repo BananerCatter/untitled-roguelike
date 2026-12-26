@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @export var stats: Stats
+@export var enemy_id: StringName = &"skeleton"
 
 @onready var player: CharacterBody2D = owner.get_tree().get_first_node_in_group("player")
 @export var sprite: AnimatedSprite2D
@@ -138,10 +139,9 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 		can_attack = false
 		
 func on_death() ->void:
+	QuestManager.record_enemy_defeated(enemy_id)
 	spawn_money()
 	queue_free()
-	
-
 
 func _on_movement_state_machine_changed_state(state_name: String) -> void:
 	current_movement_state = state_name
