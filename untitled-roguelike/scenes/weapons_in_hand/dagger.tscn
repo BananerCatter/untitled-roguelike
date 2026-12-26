@@ -476,7 +476,7 @@ advance_condition = &"reset_attack"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oibr8"]
 advance_mode = 2
-advance_condition = &"Parry"
+advance_condition = &"parry"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
 resource_local_to_scene = true
@@ -544,10 +544,10 @@ weapon = NodePath("..")
 active = false
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
-parameters/conditions/Parry = false
 parameters/conditions/charge = false
 parameters/conditions/is_done_charging = false
 parameters/conditions/light_attack = false
+parameters/conditions/parry = false
 parameters/conditions/reset_attack = false
 parameters/LightAttack/blend_position = 0.14598799
 parameters/LightAttack/observer = null

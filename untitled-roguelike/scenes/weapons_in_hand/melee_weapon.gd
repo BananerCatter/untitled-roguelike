@@ -83,6 +83,10 @@ func on_heavy_attack():
 	animation_manager._on_charge_let_go()
 
 	
+func on_parry() -> void:
+	attack_manager._generate_parry(0.1, 0.15)
+	animation_manager._on_parry()	
+	
 func _physics_process(_delta: float) -> void:
 		if weapon_trail_handler:
 			weapon_trail_handler.update_trail(trail_spawn_point.global_position)

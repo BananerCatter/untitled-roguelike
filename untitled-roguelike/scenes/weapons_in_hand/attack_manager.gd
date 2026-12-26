@@ -27,6 +27,9 @@ func _generate_hitbox(_character_stats: Stats, duration:float, delay:float, _sta
 	weapon.sprite.add_child(hitbox)
 	hitbox.total_damage*=damage_buff
 
+func _generate_parry(duration:float, delay:float)-> void:
+	await get_tree().create_timer(delay).timeout
+	var parry: ParryHitbox = ParryHitbox.new(character_stats, duration, weapon.hitbox_shape, weapon.hitbox_position)
 
 
 
