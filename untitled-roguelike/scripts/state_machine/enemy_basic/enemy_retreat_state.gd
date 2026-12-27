@@ -5,7 +5,7 @@ extends State
 
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
-	
+	print("retreat")
 	character.sprite.play("chase")
 	await get_tree().physics_frame
 	movement_controller.set_desired_position(character.to_global(-character.to_local(character.player.global_position)))

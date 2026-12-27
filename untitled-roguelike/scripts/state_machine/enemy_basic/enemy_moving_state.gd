@@ -16,6 +16,7 @@ func physics_update(delta:float) -> void:
 		change_state.emit("station")
 
 	if not character.player_found:
+		print("HAHHHHHHHHHHHH")
 		change_state.emit("idle")
 		
 	movement_controller.set_desired_position(character.player.global_position)
@@ -35,7 +36,7 @@ func physics_update(delta:float) -> void:
 
 
 func _on_movement_controller_stop_moving() -> void:
-	change_state.emit("idle")
+	change_state.emit("station")
 
 
 

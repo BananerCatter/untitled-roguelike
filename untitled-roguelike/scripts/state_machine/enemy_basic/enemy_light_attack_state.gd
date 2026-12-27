@@ -20,8 +20,8 @@ func physics_update(delta:float) -> void:
 	character.speed = move_toward(character.speed, 0, character.acceleration*delta)
 
 
-func exit_state() -> void:
-	character.dash_cooldown.start()
+
 
 func _on_got_parried():
+	change_state.emit("reset")
 	change_state.emit("parried")

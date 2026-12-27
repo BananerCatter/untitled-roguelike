@@ -4,8 +4,8 @@ extends State
 
 
 func enter_state() ->void:
-
-	if stop_area.body_entered.is_connected(_retreat):
+	print ("Can attack: ",character.can_attack)
+	if !stop_area.body_entered.is_connected(_retreat):
 		stop_area.body_entered.connect(_retreat)
 	movement_controller.set_desired_position(character.global_position)
 	await get_tree().physics_frame
@@ -13,10 +13,12 @@ func enter_state() ->void:
 
 
 func physics_update(delta:float) -> void:
-	character.speed = move_toward(character.speed ,0 ,delta)
+	character.speed = move_toward(character.speed ,0 ,delta*character.acceleration)
 	movement_controller.set_desired_position(character.global_position)
 	movement_controller.physics_update(delta)
-	if !character.player_seen or !character.player_found:
+	if !character.player_seen and !character.player_found:
+		change_state.emit("idle")
+	if !character.player_found:
 		change_state.emit("idle")
 
 func _retreat(body:Node2D) -> void:
