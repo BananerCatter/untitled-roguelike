@@ -106,9 +106,6 @@ func _physics_process(_delta: float) -> void:
 
 #--------------------------------------------------------------
 
-func _on_exit_area_body_exited(body: Node2D) -> void:
-	if body==player:
-		player_found=false
 
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
@@ -151,3 +148,8 @@ func _on_exit_area_player_detected(_can_see:bool) -> void:
 			can_attack = _can_see
 	else:
 		can_attack = false
+
+
+func _on_exit_area_body_exited(body: Node2D) -> void:
+	if body==player:
+		player_found=false

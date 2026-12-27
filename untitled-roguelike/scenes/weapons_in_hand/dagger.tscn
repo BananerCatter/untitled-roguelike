@@ -29,6 +29,8 @@ region = Rect2(0, 0, 16, 0)
 radius = 4.0
 height = 14.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y83r8"]
+
 [sub_resource type="Animation" id="Animation_63bi6"]
 resource_name = "Charge"
 length = 0.5
@@ -538,7 +540,7 @@ states/Start/position = Vector2(-295.06668, 205.89255)
 transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8"), "Parry", "RESET", SubResource("AnimationNodeStateMachineTransition_r20wh"), "RESET", "Parry", SubResource("AnimationNodeStateMachineTransition_oibr8"), "RESET", "GetParried", SubResource("AnimationNodeStateMachineTransition_oa1jo"), "GetParried", "RESET", SubResource("AnimationNodeStateMachineTransition_ddro0")]
 graph_offset = Vector2(-423, 120)
 
-[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer", "parry_template")]
 script = ExtResource("1_n2p8t")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -556,6 +558,7 @@ animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
+parry_template = NodePath("PivotPoint/WeaponSprite/Area2D/ParryTemplate")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
@@ -572,6 +575,10 @@ position = Vector2(-3.059797e-07, -7)
 [node name="HitboxTemplate" type="CollisionShape2D" parent="PivotPoint/WeaponSprite/Area2D" unique_id=2004372711]
 position = Vector2(-8.742279e-08, -2)
 shape = SubResource("CapsuleShape2D_lpp5k")
+
+[node name="ParryTemplate" type="CollisionShape2D" parent="PivotPoint/WeaponSprite/Area2D" unique_id=2046479768]
+position = Vector2(2.6226832e-07, 6)
+shape = SubResource("CapsuleShape2D_y83r8")
 
 [node name="WeaponTrailHandler" parent="." unique_id=151786550 instance=ExtResource("3_ub7w6")]
 max_trail_size = 300

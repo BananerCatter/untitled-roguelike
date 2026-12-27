@@ -11,8 +11,7 @@ func enter_state() ->void:
 func physics_update(delta: float) -> void:
 	character.speed = move_toward(character.speed ,0 ,delta*character.acceleration*60)
 	character.velocity = character.direction * character.speed
-	if character.player_found && character.dash_brake.is_stopped():
-		
+	if character.player_found:
 		if character.chase_type == character.CHASE_TYPE.AVOID:
 			change_state.emit("retreat")
 

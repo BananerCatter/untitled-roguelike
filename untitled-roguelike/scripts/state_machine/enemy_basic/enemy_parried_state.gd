@@ -3,12 +3,16 @@ extends State
 var last_speed :int
 
 func _enter_state() -> void:
-	last_speed = character.speed
+	last_speed = character.max_speed
+	character.max_speed = 0
+	print("get parried nerd")
+	character.held_item._on_get_parried()
 	
-func physics_update(delta:float) -> void:
-	character.speed  = move_toward(character.speed, 0 , character.acceleration)	
 
-func update(delta:float) -> void:
+func update(_delta:float) -> void:
 	if character.held_item.animation_manager:
 		await character.held_item.animation_manager.anim_over
 	change_state.emit("reset")
+
+func _exit_state() -> void:
+	character.max_speed = last_speed

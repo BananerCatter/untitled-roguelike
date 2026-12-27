@@ -1,3 +1,5 @@
+@icon("res://addons/at-icons/node/arrow_cross.svg")
+
 class_name EnemyMovement extends Node
 signal stop_moving
 @export var character:CharacterBody2D

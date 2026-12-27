@@ -23,5 +23,7 @@ func physics_update(delta:float) -> void:
 
 
 func _on_got_parried():
-	change_state.emit("reset")
 	change_state.emit("parried")
+
+func exit_state() -> void:
+	character.held_item.parried.disconnect(_on_got_parried)

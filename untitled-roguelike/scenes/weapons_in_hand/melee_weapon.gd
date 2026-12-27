@@ -33,13 +33,16 @@ var heavy_buff: StatBuff
 var charge_mult: float = 0
 var status_effects:Array[PackedScene]
 const ENCHANTED_SHADER_MATERIAL = preload("uid://886hxm7a06eq")
-
-
+@export var parry_template: CollisionShape2D
+var parry_position:Vector2
+var parry_shape:Shape2D
 
 
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape
+	parry_position = parry_template.position
+	parry_shape = parry_template.shape
 
 	for anim:String in animation.get_animation_list():
 		if anim.begins_with("LightAttack"):
@@ -105,4 +108,6 @@ func _on_charge_timer_timeout() -> void:
 
 func _on_get_parried() -> void:
 	animation_manager._on_get_parried()	
-	parried.emit()
+
+func emit_get_parried() -> void:
+		parried.emit()
