@@ -19,10 +19,10 @@ func physics_update(delta:float) -> void:
 		change_state.emit("idle")
 		
 	if not character.player_seen:
-		await get_tree().create_timer(0.3).timeout
+		await  get_tree().create_timer(0.2).timeout
 		change_state.emit("moving")
 		
-	if (character.global_position - character.player.global_position).length() >= 100.0:
+	if (character.global_position - character.player.global_position).length() >= 120.0:
 		change_state.emit("station")
 
 		

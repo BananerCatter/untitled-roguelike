@@ -4,7 +4,7 @@ extends State
 
 
 func enter_state() ->void:
-	print ("Can attack: ",character.can_attack)
+	print ("stationnn")
 	if !stop_area.body_entered.is_connected(_retreat):
 		stop_area.body_entered.connect(_retreat)
 	movement_controller.set_desired_position(character.global_position)
@@ -22,6 +22,7 @@ func physics_update(delta:float) -> void:
 		change_state.emit("idle")
 
 func _retreat(body:Node2D) -> void:
+	
 	if body == character.player:
 		if character.chase_type == character.CHASE_TYPE.AVOID && character.player_seen:
 			await get_tree().create_timer(0.5).timeout

@@ -86,5 +86,3 @@ func _on_nav_recalc_timer_timeout() -> void:
 		character.CHASE_TYPE.AVOID:
 			if character.player_seen:
 				set_target_position(desired_position)
-			else:
-				set_target_position(character.player.global_position)

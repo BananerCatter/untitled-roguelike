@@ -5,6 +5,7 @@ extends State
 
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
+	print("moviiing")
 	character.sprite.play("chase")
 	movement_controller.set_desired_position(character.player.global_position)
 
@@ -23,10 +24,10 @@ func physics_update(delta:float) -> void:
 	movement_controller.physics_update(delta)
 		
 
-	if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen:
-		if (character.global_position- character.player.global_position).length() >100.0:
+	if character.chase_type == character.CHASE_TYPE.AVOID and character.player_seen and character.player_found:
+		if (character.global_position- character.player.global_position).length() >100.0 :
 			change_state.emit("station")
-			
+
 
 	
 	if character.held_item.animation_manager and character.chase_type != character.CHASE_TYPE.AVOID :
@@ -36,7 +37,8 @@ func physics_update(delta:float) -> void:
 
 
 func _on_movement_controller_stop_moving() -> void:
-	change_state.emit("station")
+	await get_tree().create_timer(0.2).timeout
+	change_state.emit("idle")
 
 
 
