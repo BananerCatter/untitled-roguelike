@@ -82,8 +82,6 @@ func take_damage_fractional(fraction:float) -> void:
 	var to_damage:int = fraction*current_max_health
 	_on_health_set(health-to_damage)
 
-
-	
 func heal(hp:int) -> void:
 	
 	_on_health_set(health+hp)

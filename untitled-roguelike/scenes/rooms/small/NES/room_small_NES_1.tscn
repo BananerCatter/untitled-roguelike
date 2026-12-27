@@ -164,6 +164,11 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_w7133")
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_w7133"]
+vertices = PackedVector2Array(309, 246, 42, 246, 42, 75, 309, 75)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 65, 319, 65, 319, 256, 32, 256)])
+
 [node name="RoomSmallNes1" type="Node2D" unique_id=1675882068]
 script = ExtResource("1_w7133")
 room_width = 10
@@ -183,3 +188,6 @@ position = Vector2(368, 144)
 
 [node name="SouthH" type="Marker2D" parent="." unique_id=105547869]
 position = Vector2(112, 304)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=969197009 groups=["enemy_navigation"]]
+navigation_polygon = SubResource("NavigationPolygon_w7133")

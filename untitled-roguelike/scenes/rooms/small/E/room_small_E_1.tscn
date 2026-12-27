@@ -159,6 +159,11 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0ds7e")
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xxf2m"]
+vertices = PackedVector2Array(341, 74.96094, 341, 245, 42, 245, 42, 74.03125)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 64, 351, 65, 351, 255, 32, 255)])
+
 [node name="room_small_E_1" type="Node2D" unique_id=823819235]
 script = ExtResource("1_4gmkk")
 room_width = 11
@@ -178,3 +183,6 @@ position = Vector2(69, 207)
 
 [node name="PressurePlate" parent="." unique_id=825021059 instance=ExtResource("9_oejaf")]
 position = Vector2(240, 112)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1620454416 groups=["enemy_navigation"]]
+navigation_polygon = SubResource("NavigationPolygon_xxf2m")

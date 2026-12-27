@@ -1532,8 +1532,8 @@ func create_minimap() -> void:
 			minimap_button.text = "Show Map"
 	)
 	var open_doors_button = Button.new()
-	open_doors_button.name = "OpenDoorsButton"
-	open_doors_button.text = "OPEN DOORS"
+	open_doors_button.name = "killEnemiesButton"
+	open_doors_button.text = "Kill enemies"
 	open_doors_button.position = Vector2(8, 40)
 	canvas_layer.add_child(open_doors_button)
 
@@ -1585,8 +1585,7 @@ func open_active_room() -> void:
 	if active_encounter_room == null:
 		return
 
-	active_encounter_room.open_doors()
-	active_encounter_room = null
+	active_encounter_room.kill_all_enemies()
 
 
 @export var locked_door_count: int = 2

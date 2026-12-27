@@ -17,6 +17,7 @@ var encounter_active: bool = false
 var encounter_completed: bool = false
 var living_enemies: int = 0
 var enemies_spawned: bool = false
+var spawned_enemies: Array[Node2D] = []
 
 func _ready() -> void:
 	for door in get_exits():
@@ -113,6 +114,15 @@ func start_encounter(enemy_scene: PackedScene, enemy_count: int) -> void:
 func open_doors() -> void:
 	if not encounter_active:
 		return
+
+	var enemies: Array[Node] = []
+
+	for child in get_children():
+		if child.is_in_group("enemy"):
+			enemies.append(child)
+
+	for enemy in enemies:
+		enemy.force_death()
 
 	for direction in door_blockers.keys():
 		if locked_doors.has(direction):
@@ -234,6 +244,7 @@ func _spawn_enemies(enemy_scene: PackedScene, enemy_count: int) -> void:
 			continue
 
 		var enemy = enemy_scene.instantiate()
+		spawned_enemies.append(enemy)
 		enemy.connect("enemy_died", _on_enemy_died)
 
 		add_child.call_deferred(enemy)
@@ -252,3 +263,11 @@ func _on_enemy_died(_enemy_id: StringName) -> void:
 
 	if living_enemies == 0:
 		open_doors()
+
+func kill_all_enemies() -> void:
+	if not encounter_active:
+		return
+
+	for enemy in spawned_enemies.duplicate():
+		if is_instance_valid(enemy):
+			enemy.force_death()
