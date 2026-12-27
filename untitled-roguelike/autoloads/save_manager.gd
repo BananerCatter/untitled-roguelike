@@ -25,9 +25,15 @@ func save_json_data(path:String) ->void:
 	var json_string:String = JSON.stringify(data, "\t")
 	file.store_string(json_string)
 	file.close()
+	print ("Settings saved to %s !" %[path])
+	#Ok so you DO work!
 
 func save_resource_data(path:String) -> void:
 	ResourceSaver.save(save_file, path)
+	if save_file != null:
+		print ("Game saved to %s !" %[path])	
+	else:
+		print("Not an error, just nothing to save! ")
 	
 func load_json_data(path:String)->void:
 	if FileAccess.file_exists(path):

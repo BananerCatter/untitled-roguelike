@@ -7,7 +7,11 @@ var weapon_damage: float
 var hitbox_position: Vector2
 var total_damage: float
 var status_effects: Array[PackedScene]
-func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog, _position: Vector2 = Vector2.ZERO ,_status_effects: Array[PackedScene]= []) -> void:
+var parryable: bool 
+signal parried
+
+
+func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _weapon_damage: int, _hitlog:Hitlog, _position: Vector2 = Vector2.ZERO ,_status_effects: Array[PackedScene]= [], _parryable: bool = true) -> void:
 	attacker_stats=_attacker_stats
 	hitbox_lifetime=_hitbox_lifetime
 	shape=_shape
@@ -15,6 +19,7 @@ func _init(_attacker_stats: Stats, _hitbox_lifetime: float, _shape: Shape2D, _we
 	hitlog = _hitlog
 	hitbox_position = _position
 	status_effects = _status_effects
+	parryable = _parryable
 
 func _ready():
 	monitorable= false
@@ -50,6 +55,7 @@ func _on_area_entered(area: Area2D):
 	print("Has receive_hit: ", area.has_method("receive_hit"))
 	
 	if not area.has_method("receive_hit"):
+		print("no receive")
 		return
 	
 	var hurbox_owner = area.owner
@@ -61,5 +67,6 @@ func _on_area_entered(area: Area2D):
 	area.receive_hit(total_damage)
 	if not area.has_method("receive_status"):
 		return
+	print("Hit")
 	area.receive_status(status_effects)
 	
