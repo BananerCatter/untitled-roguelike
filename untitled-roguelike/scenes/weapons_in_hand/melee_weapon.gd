@@ -1,6 +1,7 @@
 class_name HeldWeapon extends HeldItem
 signal animation_over
 signal charge_over
+signal parried
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -24,7 +25,7 @@ var owner_stats: Stats
 var hitbox_position: Vector2
 @export var attack_manager: AttackManager
 @export var animation_tree: AnimationTree
-var state_machine: AnimationNodeStateMachinePlayback
+@onready var state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
 @export var animation_manager: Node
 @export var heavy_mult: float
 @export var charge_timer: Timer
@@ -32,12 +33,17 @@ var heavy_buff: StatBuff
 var charge_mult: float = 0
 var status_effects:Array[PackedScene]
 const ENCHANTED_SHADER_MATERIAL = preload("uid://886hxm7a06eq")
-
+@export var parry_template: CollisionShape2D
+var parry_position:Vector2
+var parry_shape:Shape2D
 
 
 func _ready() -> void:
 	hitbox_position = hitbox_template.position
 	hitbox_shape = hitbox_template.shape
+	parry_position = parry_template.position
+	parry_shape = parry_template.shape
+	
 
 	for anim:String in animation.get_animation_list():
 		if anim.begins_with("LightAttack"):
@@ -84,7 +90,7 @@ func on_heavy_attack():
 
 	
 func on_parry() -> void:
-	attack_manager._generate_parry(0.1, 0.7)
+	attack_manager._generate_parry(owner_stats, 0.7,0.1)
 	animation_manager._on_parry()	
 	
 func _physics_process(_delta: float) -> void:
@@ -99,6 +105,10 @@ func _on_animation_player_animation_started(anim_name: StringName) -> void:
 
 func _on_charge_timer_timeout() -> void:
 	charge_over.emit()
-
-
 	
+
+func _on_get_parried() -> void:
+	animation_manager._on_get_parried()	
+
+func emit_get_parried() -> void:
+		parried.emit()

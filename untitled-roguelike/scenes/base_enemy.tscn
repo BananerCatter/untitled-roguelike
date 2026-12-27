@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bu6g0f78b2ph6" path="res://scripts/state_machine/enemy_basic/enemy_stationary_state.gd" id="15_in7xy"]
 [ext_resource type="Script" uid="uid://bsq7khtht5k43" path="res://scripts/state_machine/enemy_basic/enemy_bow_release_state.gd" id="16_iix1n"]
 [ext_resource type="Script" uid="uid://q1ieirtm7phy" path="res://scripts/enemy_movement_controller.gd" id="18_pa6us"]
+[ext_resource type="Script" uid="uid://b60uqwi3u1fvg" path="res://scripts/state_machine/enemy_basic/enemy_parried_state.gd" id="22_te2xr"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -99,7 +100,7 @@ stats = SubResource("Resource_2rhgx")
 sprite = NodePath("AnimatedSprite2D")
 max_speed = 100.0
 speed = 80.0
-acceleration = 50.0
+acceleration = 160.0
 dash_mult = 4.0
 item = ExtResource("3_rfapk")
 hitbox_shape = SubResource("CircleShape2D_64ljx")
@@ -279,6 +280,11 @@ script = ExtResource("16_iix1n")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
+[node name="PARRIED" type="Node" parent="AttackStateMachine" unique_id=421942253 node_paths=PackedStringArray("character")]
+script = ExtResource("22_te2xr")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_entered" from="EnterArea" to="ExitArea" method="_on_enter_area_body_entered"]
 [connection signal="body_entered" from="EnterArea" to="MovementStateMachine/MOVING" method="_on_enter_area_body_entered"]
@@ -286,7 +292,6 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 [connection signal="body_exited" from="ExitArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_exited" from="ExitArea" to="ExitArea" method="_on_body_exited"]
 [connection signal="player_detected" from="ExitArea" to="." method="_on_exit_area_player_detected"]
-[connection signal="body_exited" from="StopArea" to="." method="_on_exit_area_body_exited"]
 [connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
 [connection signal="stop_moving" from="MovementController" to="MovementStateMachine/MOVING" method="_on_movement_controller_stop_moving"]

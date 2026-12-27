@@ -5,6 +5,7 @@ var weapon_type: HeldItem.ITEM_TYPE
 
 func enter_state() ->void:
 
+
 	await get_tree().physics_frame
 	weapon_type = character.held_item.item_type
 	decide_attack()
@@ -24,5 +25,6 @@ func physics_update(delta:float) -> void:
 	if character.can_attack and character.current_movement_state !="dash" and next_attack != "bow_pull" :
 		await get_tree().create_timer(0.1).timeout
 		change_state.emit(next_attack)
-	elif next_attack == "bow_pull" and character.can_heavy and character.velocity != Vector2.ZERO and character.can_attack:
+	elif next_attack == "bow_pull" and character.can_heavy and character.current_movement_state != "idle" and character.can_attack:
 		change_state.emit(next_attack)
+	

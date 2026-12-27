@@ -106,9 +106,6 @@ func _physics_process(_delta: float) -> void:
 
 #--------------------------------------------------------------
 
-func _on_exit_area_body_exited(body: Node2D) -> void:
-	if body==player:
-		player_found=false
 
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
@@ -119,17 +116,6 @@ func _on_enter_area_body_entered(body: Node2D) -> void:
 func _on_enter_area_body_exited(body: Node2D) -> void:
 	if body==player:
 		can_dash=true
-
-
-func _on_stop_area_body_entered(body: Node2D) -> void:
-	if body == player:
-		stop=true
-
-
-func _on_stop_area_body_exited(body: Node2D) -> void:
-	if body == player:
-		stop=false
-		player_found=true
 
 
 func _on_attack_range_body_entered(body: Node2D) -> void:

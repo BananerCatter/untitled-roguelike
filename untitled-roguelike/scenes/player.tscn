@@ -133,8 +133,9 @@ script = ExtResource("17_l71n6")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
-[node name="PARRY" type="Node" parent="AttackStateMachine" unique_id=1012673374]
+[node name="PARRY" type="Node" parent="AttackStateMachine" unique_id=1012673374 node_paths=PackedStringArray("character")]
 script = ExtResource("18_l71n6")
+character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1082742204]

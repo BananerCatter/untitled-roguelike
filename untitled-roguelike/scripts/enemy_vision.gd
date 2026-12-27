@@ -25,6 +25,7 @@ func _physics_process(_delta: float) -> void:
 		return		
 
 	if look_for_player:
+		await  get_tree().create_timer(0.1).timeout
 		player_detected.emit(_is_detected(player))
 
 	

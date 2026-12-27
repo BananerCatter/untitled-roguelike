@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://hj8j1jpm28pc" path="res://scenes/weapons_in_hand/weapon_trail_handler.tscn" id="3_ub7w6"]
 [ext_resource type="Script" uid="uid://d2wksbkxt3o1a" path="res://scenes/weapons_in_hand/attack_manager.gd" id="4_72jd1"]
 [ext_resource type="Script" uid="uid://c4cbdrxvup733" path="res://scenes/weapons_in_hand/animation_manager.gd" id="5_g5ps3"]
-[ext_resource type="PackedScene" uid="uid://ddr44qq2plbm0" path="res://scenes/status_effects/poison_tier_1.tscn" id="6_63bi6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b013q"]
 radius = 4.0
@@ -29,6 +28,8 @@ region = Rect2(0, 0, 16, 0)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lpp5k"]
 radius = 4.0
 height = 14.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y83r8"]
 
 [sub_resource type="Animation" id="Animation_63bi6"]
 resource_name = "Charge"
@@ -56,6 +57,36 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(6, 6)]
+}
+
+[sub_resource type="Animation" id="Animation_msy8k"]
+resource_name = "GetParried"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PivotPoint:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.47999996, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -2.2689280275926285, -2.303834612632515, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationManager")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_attack_over"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_0hfqq"]
@@ -406,6 +437,7 @@ tracks/6/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g5ps3"]
 _data = {
 &"Charge": SubResource("Animation_63bi6"),
+&"GetParried": SubResource("Animation_msy8k"),
 &"HeavyAttack1": SubResource("Animation_0hfqq"),
 &"LightAttack1": SubResource("Animation_ub7w6"),
 &"LightAttack2": SubResource("Animation_n2p8t"),
@@ -416,6 +448,9 @@ _data = {
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_72jd1"]
 animation = &"Charge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r67np"]
+animation = &"GetParried"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5ps3"]
 animation = &"HeavyAttack1"
@@ -478,24 +513,34 @@ advance_condition = &"reset_attack"
 advance_mode = 2
 advance_condition = &"parry"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ddro0"]
+advance_mode = 2
+advance_condition = &"reset_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g5ps3"]
+advance_mode = 2
+advance_condition = &"get_parried"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
 resource_local_to_scene = true
 states/Charge/node = SubResource("AnimationNodeAnimation_72jd1")
-states/Charge/position = Vector2(271.33334, 274.6667)
+states/Charge/position = Vector2(265.73334, 352.2667)
 states/End/position = Vector2(892, 144.37038)
+states/GetParried/node = SubResource("AnimationNodeAnimation_r67np")
+states/GetParried/position = Vector2(331.8, 82.80002)
 states/HeavyAttack1/node = SubResource("AnimationNodeAnimation_g5ps3")
-states/HeavyAttack1/position = Vector2(656, 260.4445)
+states/HeavyAttack1/position = Vector2(291.2, 200.44449)
 states/LightAttack/node = SubResource("AnimationNodeBlendSpace1D_diuo8")
-states/LightAttack/position = Vector2(331.6667, 162)
+states/LightAttack/position = Vector2(75.666695, 83.6)
 states/Parry/node = SubResource("AnimationNodeAnimation_diuo8")
-states/Parry/position = Vector2(-132.20001, 273.2)
+states/Parry/position = Vector2(-62.600014, 487.6)
 states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
 states/RESET/position = Vector2(45.333332, 205.99315)
-states/Start/position = Vector2(-156.66669, 183.09009)
-transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8"), "Parry", "RESET", SubResource("AnimationNodeStateMachineTransition_r20wh"), "RESET", "Parry", SubResource("AnimationNodeStateMachineTransition_oibr8")]
-graph_offset = Vector2(-423, 120)
+states/Start/position = Vector2(-295.06668, 205.89255)
+transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8"), "Parry", "RESET", SubResource("AnimationNodeStateMachineTransition_r20wh"), "RESET", "Parry", SubResource("AnimationNodeStateMachineTransition_oibr8"), "GetParried", "RESET", SubResource("AnimationNodeStateMachineTransition_ddro0"), "LightAttack", "GetParried", SubResource("AnimationNodeStateMachineTransition_g5ps3")]
+graph_offset = Vector2(-557, 8)
 
-[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer")]
+[node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer", "parry_template")]
 script = ExtResource("1_n2p8t")
 pivot_point = NodePath("PivotPoint")
 hitbox_shape = SubResource("CapsuleShape2D_b013q")
@@ -513,6 +558,7 @@ animation_tree = NodePath("AnimationTree")
 animation_manager = NodePath("AnimationManager")
 heavy_mult = 1.5
 charge_timer = NodePath("ChargeTimer")
+parry_template = NodePath("PivotPoint/WeaponSprite/Area2D/ParryTemplate")
 
 [node name="PivotPoint" type="Marker2D" parent="." unique_id=1162009274]
 
@@ -530,6 +576,10 @@ position = Vector2(-3.059797e-07, -7)
 position = Vector2(-8.742279e-08, -2)
 shape = SubResource("CapsuleShape2D_lpp5k")
 
+[node name="ParryTemplate" type="CollisionShape2D" parent="PivotPoint/WeaponSprite/Area2D" unique_id=2046479768]
+position = Vector2(2.6226832e-07, 6)
+shape = SubResource("CapsuleShape2D_y83r8")
+
 [node name="WeaponTrailHandler" parent="." unique_id=151786550 instance=ExtResource("3_ub7w6")]
 max_trail_size = 300
 
@@ -544,6 +594,7 @@ weapon = NodePath("..")
 tree_root = SubResource("AnimationNodeStateMachine_g5ps3")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/charge = false
+parameters/conditions/get_parried = false
 parameters/conditions/is_done_charging = false
 parameters/conditions/light_attack = false
 parameters/conditions/parry = false
@@ -559,8 +610,6 @@ weapon = NodePath("..")
 
 [node name="ChargeTimer" type="Timer" parent="." unique_id=1988517868]
 one_shot = true
-
-[node name="PoisonTier1" parent="." unique_id=714957585 instance=ExtResource("6_63bi6")]
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
