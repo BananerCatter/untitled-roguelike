@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://bshl6g7kj20l2"]
+
+[ext_resource type="Texture2D" uid="uid://c0pwdf1qmcrxg" path="res://assets/img/itempngs/Ring of Protection.png" id="1_g7g3n"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_chfnd"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_fydui"]
+
+[sub_resource type="Resource" id="Resource_vkn6v"]
+script = ExtResource("2_chfnd")
+name = "Ring of Protection"
+icon = ExtResource("1_g7g3n")
+description = "Your defense is increased by 10% against fire"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("3_fydui")
+item = SubResource("Resource_vkn6v")
+buy_price = 100
+sell_price = 50
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://blmy73hr4ptxv"]
+
+[ext_resource type="Texture2D" uid="uid://d1j3d5bmuocoa" path="res://assets/img/itempngs/Ring of Vitality.png" id="1_v1m4b"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_py1qy"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_b2q2g"]
+
+[sub_resource type="Resource" id="Resource_fxc2e"]
+script = ExtResource("2_py1qy")
+name = "Ring of Vitality"
+icon = ExtResource("1_v1m4b")
+description = "Your maximum health is increased by 15% and slowly regenerates when out of combat (0.5hp/s)"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("3_b2q2g")
+item = SubResource("Resource_fxc2e")
+buy_price = 115
+sell_price = 55
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

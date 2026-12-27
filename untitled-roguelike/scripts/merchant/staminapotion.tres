@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://jvmxdut3jonv"]
+
+[ext_resource type="Texture2D" uid="uid://qjnmmnjfop4l" path="res://assets/img/itempngs/staminapotion.png" id="1_8mmeo"]
+[ext_resource type="Script" uid="uid://bwjee2merqgod" path="res://scripts/items/item_types/consumable.gd" id="2_8mmeo"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_r4asg"]
+
+[sub_resource type="Resource" id="Resource_ihk8b"]
+script = ExtResource("2_8mmeo")
+_stats_function = "restore_stamina"
+name = "Stamina Potion"
+icon = ExtResource("1_8mmeo")
+max_stack_size = 3
+description = "A simple stamina potion. Instantly replenishes all stamina"
+metadata/_custom_type_script = "uid://bwjee2merqgod"
+
+[resource]
+script = ExtResource("3_r4asg")
+item = SubResource("Resource_ihk8b")
+buy_price = 35
+sell_price = 17
+max_stock = 3
+metadata/_custom_type_script = "uid://c5d88kj2baql"

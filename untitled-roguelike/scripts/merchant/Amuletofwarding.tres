@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://bu4cg886rudwo"]
+
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_ji7be"]
+[ext_resource type="Texture2D" uid="uid://iwbju07nwiu0" path="res://assets/img/itempngs/Amuletofwarding.png" id="1_lcxmo"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_7id1y"]
+
+[sub_resource type="Resource" id="Resource_m20ug"]
+script = ExtResource("2_7id1y")
+name = "Amulet of Warding"
+icon = ExtResource("1_lcxmo")
+description = "Reduces incoming status-effect duration by 30%"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("1_ji7be")
+item = SubResource("Resource_m20ug")
+buy_price = 220
+sell_price = 105
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

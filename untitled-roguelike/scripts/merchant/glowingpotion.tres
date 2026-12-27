@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://cla7ojew7v2os"]
+
+[ext_resource type="Texture2D" uid="uid://cirxpnoqjfs0" path="res://assets/img/itempngs/glowing potion.png" id="1_avk3n"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_wruta"]
+[ext_resource type="Script" uid="uid://bwjee2merqgod" path="res://scripts/items/item_types/consumable.gd" id="2_skaii"]
+
+[sub_resource type="Resource" id="Resource_unl31"]
+script = ExtResource("2_skaii")
+name = "Glowing Potion"
+icon = ExtResource("1_avk3n")
+max_stack_size = 3
+description = "This weird elixir reveals undiscovered adjacent rooms for 30 seconds on the minimap. "
+metadata/_custom_type_script = "uid://bwjee2merqgod"
+
+[resource]
+script = ExtResource("1_wruta")
+item = SubResource("Resource_unl31")
+buy_price = 55
+sell_price = 25
+max_stock = 2
+metadata/_custom_type_script = "uid://c5d88kj2baql"

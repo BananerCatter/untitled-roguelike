@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://4hxb0c87luq6"]
+
+[ext_resource type="Texture2D" uid="uid://ciimjsjyixrha" path="res://assets/img/itempngs/Ring of Swiftness.png" id="1_j4b2n"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_w7d3n"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_kan72"]
+
+[sub_resource type="Resource" id="Resource_s2do4"]
+script = ExtResource("2_kan72")
+name = "Ring of Swiftness"
+icon = ExtResource("1_j4b2n")
+description = "Your movement speed is increased by 6% and gain a 15% chance for enemy attacks to miss"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("1_w7d3n")
+item = SubResource("Resource_s2do4")
+buy_price = 150
+sell_price = 75
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

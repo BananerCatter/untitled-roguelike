@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://bdafats0q45sj"]
+
+[ext_resource type="Texture2D" uid="uid://co51lnrgrtah" path="res://assets/img/itempngs/Ring of Strength.png" id="1_7bmnm"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_l08tj"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_2oqv4"]
+
+[sub_resource type="Resource" id="Resource_p6lrr"]
+script = ExtResource("2_l08tj")
+name = "Ring of Strength"
+icon = ExtResource("1_7bmnm")
+description = "Deal 10% more damage and 25% more with charged attacks."
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("3_2oqv4")
+item = SubResource("Resource_p6lrr")
+buy_price = 100
+sell_price = 50
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

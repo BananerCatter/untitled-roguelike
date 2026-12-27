@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://dbc8cv5voytcx"]
+
+[ext_resource type="Texture2D" uid="uid://dvmesqihdb6e0" path="res://assets/img/itempngs/bomb.png" id="1_4hem6"]
+[ext_resource type="Script" uid="uid://bwjee2merqgod" path="res://scripts/items/item_types/consumable.gd" id="2_4hem6"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_da1ab"]
+
+[sub_resource type="Resource" id="Resource_87776"]
+script = ExtResource("2_4hem6")
+name = "Bomb"
+icon = ExtResource("1_4hem6")
+max_stack_size = 5
+description = "Quick and effective bomb that deals AOE damage equal to 150% of your weapon's base damage"
+metadata/_custom_type_script = "uid://bwjee2merqgod"
+
+[resource]
+script = ExtResource("3_da1ab")
+item = SubResource("Resource_87776")
+buy_price = 75
+sell_price = 40
+max_stock = 3
+metadata/_custom_type_script = "uid://c5d88kj2baql"

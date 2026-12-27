@@ -2,16 +2,27 @@
 
 [ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_jnifs"]
 [ext_resource type="Script" uid="uid://cyoxp1e0q681i" path="res://scripts/merchant/MerchantStock.gd" id="2_bhdrv"]
-[ext_resource type="Resource" uid="uid://jvmxdut3jonv" path="res://scripts/merchant/item1.tres" id="2_uyoyo"]
-[ext_resource type="Resource" uid="uid://c45l7tma8vh5g" path="res://scripts/merchant/item2.tres" id="3_14rj3"]
-[ext_resource type="Resource" uid="uid://dc4f325i32vbe" path="res://scripts/merchant/item3.tres" id="4_qw6vj"]
-[ext_resource type="Resource" uid="uid://dbc8cv5voytcx" path="res://scripts/merchant/item4.tres" id="5_dpecs"]
-[ext_resource type="Resource" uid="uid://bdafats0q45sj" path="res://scripts/merchant/item5.tres" id="6_tt3r6"]
-[ext_resource type="Resource" uid="uid://bshl6g7kj20l2" path="res://scripts/merchant/item6.tres" id="7_4fs2q"]
-[ext_resource type="Resource" uid="uid://blmy73hr4ptxv" path="res://scripts/merchant/item7.tres" id="8_lrnl1"]
+[ext_resource type="Resource" uid="uid://jvmxdut3jonv" path="res://scripts/merchant/staminapotion.tres" id="2_cegks"]
+[ext_resource type="Resource" uid="uid://c45l7tma8vh5g" path="res://scripts/merchant/greaterstaminapotion.tres" id="3_o8dvl"]
+[ext_resource type="Resource" uid="uid://dc4f325i32vbe" path="res://scripts/merchant/antidote.tres" id="4_71uqr"]
+[ext_resource type="Resource" uid="uid://dbc8cv5voytcx" path="res://scripts/merchant/bomb.tres" id="5_nrrro"]
+[ext_resource type="Resource" uid="uid://bdafats0q45sj" path="res://scripts/merchant/Ringofstrength.tres" id="6_4pcgb"]
+[ext_resource type="Resource" uid="uid://bshl6g7kj20l2" path="res://scripts/merchant/Ringofprotection.tres" id="7_kglrd"]
+[ext_resource type="Resource" uid="uid://blmy73hr4ptxv" path="res://scripts/merchant/Ringofvitality.tres" id="8_heh85"]
+[ext_resource type="Resource" uid="uid://di5tsy3r0qhrd" path="res://scripts/merchant/Ringoffortune.tres" id="9_f61wl"]
+[ext_resource type="Resource" uid="uid://brukvvd7rf4mr" path="res://scripts/merchant/RingofEndurance.tres" id="10_yiwd3"]
+[ext_resource type="Resource" uid="uid://4hxb0c87luq6" path="res://scripts/merchant/RingofSwiftness.tres" id="11_225hn"]
+[ext_resource type="Resource" uid="uid://j6vhdr0e0vr4" path="res://scripts/merchant/Ringofprecision.tres" id="12_826oc"]
+[ext_resource type="Resource" uid="uid://cla7ojew7v2os" path="res://scripts/merchant/glowingpotion.tres" id="13_73hqr"]
+[ext_resource type="Resource" uid="uid://cpoot3sgllhyy" path="res://scripts/merchant/lapisamulet.tres" id="14_kglrd"]
+[ext_resource type="Resource" uid="uid://cungyrrnl68dn" path="res://scripts/merchant/amuletoffocus.tres" id="15_heh85"]
+[ext_resource type="Resource" uid="uid://b5dwabo3ihvo4" path="res://scripts/merchant/amuletofresilience.tres" id="16_f61wl"]
+[ext_resource type="Resource" uid="uid://dmcf4dgjgf5yy" path="res://scripts/merchant/amuletofrestoration.tres" id="17_yiwd3"]
+[ext_resource type="Resource" uid="uid://bu4cg886rudwo" path="res://scripts/merchant/Amuletofwarding.tres" id="18_225hn"]
+[ext_resource type="Resource" uid="uid://cewpu7hlfui83" path="res://scripts/merchant/amuletofluck.tres" id="19_heh85"]
 
 [resource]
 script = ExtResource("2_bhdrv")
-possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_uyoyo"), ExtResource("3_14rj3"), ExtResource("4_qw6vj"), ExtResource("5_dpecs"), ExtResource("6_tt3r6"), ExtResource("7_4fs2q"), ExtResource("8_lrnl1")])
+possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_cegks"), ExtResource("3_o8dvl"), ExtResource("4_71uqr"), ExtResource("5_nrrro"), ExtResource("6_4pcgb"), ExtResource("7_kglrd"), ExtResource("8_heh85"), ExtResource("9_f61wl"), ExtResource("10_yiwd3"), ExtResource("11_225hn"), ExtResource("12_826oc"), ExtResource("13_73hqr"), ExtResource("14_kglrd"), ExtResource("15_heh85"), ExtResource("16_f61wl"), ExtResource("17_yiwd3"), ExtResource("18_225hn"), ExtResource("19_heh85")])
 min_unique_items = 5
 metadata/_custom_type_script = "uid://cyoxp1e0q681i"

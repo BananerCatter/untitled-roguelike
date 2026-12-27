@@ -2189,7 +2189,9 @@ func spawn_npcs() -> void:
 	]
 	available_npc_types.shuffle()
 
+	target_count = mini(target_count, 2)
 	target_count = mini(target_count, available_npc_types.size())
+	target_count = mini(target_count, eligible_rooms.size())
 
 	var walkable_tiles: Array[Vector2i] = []
 

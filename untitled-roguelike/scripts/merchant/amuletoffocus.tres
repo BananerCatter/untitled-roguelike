@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://cungyrrnl68dn"]
+
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_nen0d"]
+[ext_resource type="Texture2D" uid="uid://b0lo7xs81ax3x" path="res://assets/img/itempngs/Amulet of Focus.png" id="1_waccg"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_yyd5x"]
+
+[sub_resource type="Resource" id="Resource_eyu52"]
+script = ExtResource("2_yyd5x")
+name = "Amulet of Focus"
+icon = ExtResource("1_waccg")
+description = "Stamina regeneration increased by 20%"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("1_nen0d")
+item = SubResource("Resource_eyu52")
+buy_price = 200
+sell_price = 100
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

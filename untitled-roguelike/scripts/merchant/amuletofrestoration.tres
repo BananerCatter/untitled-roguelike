@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://dmcf4dgjgf5yy"]
+
+[ext_resource type="Texture2D" uid="uid://binl1fi7uq5c7" path="res://assets/img/itempngs/amuletofrestoration.png" id="1_3vfu4"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="1_5qqlt"]
+[ext_resource type="Script" uid="uid://ccvw3e1f6ksos" path="res://scripts/items/item.gd" id="2_q2t06"]
+
+[sub_resource type="Resource" id="Resource_y4qdr"]
+script = ExtResource("2_q2t06")
+name = "Amulet of Restoration"
+icon = ExtResource("1_3vfu4")
+description = "All healing received is increased by 25%"
+metadata/_custom_type_script = "uid://ccvw3e1f6ksos"
+
+[resource]
+script = ExtResource("1_5qqlt")
+item = SubResource("Resource_y4qdr")
+buy_price = 170
+sell_price = 80
+max_stock = 1
+metadata/_custom_type_script = "uid://c5d88kj2baql"

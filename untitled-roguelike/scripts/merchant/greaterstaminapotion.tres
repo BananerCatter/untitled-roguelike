@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MerchantItemEntry" format=3 uid="uid://c45l7tma8vh5g"]
+
+[ext_resource type="Texture2D" uid="uid://b2nenhhkyk0ke" path="res://assets/img/itempngs/staminapotion+.png" id="1_d6rgj"]
+[ext_resource type="Script" uid="uid://bwjee2merqgod" path="res://scripts/items/item_types/consumable.gd" id="2_vdmre"]
+[ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_0n1oq"]
+
+[sub_resource type="Resource" id="Resource_4hem6"]
+script = ExtResource("2_vdmre")
+_stats_function = "restore_stamina_and_enable_unlimited_stamina"
+_stats_function_args = [60.0]
+name = "Greater Stamina Potion"
+icon = ExtResource("1_d6rgj")
+max_stack_size = 3
+description = "An improved version of the stamina potion. Replenishes all stamina and provides unlimited stamina for 1 minute"
+metadata/_custom_type_script = "uid://bwjee2merqgod"
+
+[resource]
+script = ExtResource("3_0n1oq")
+item = SubResource("Resource_4hem6")
+buy_price = 65
+sell_price = 30
+max_stock = 2
+metadata/_custom_type_script = "uid://c5d88kj2baql"
