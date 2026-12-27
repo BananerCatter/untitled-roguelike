@@ -25,7 +25,7 @@ var owner_stats: Stats
 var hitbox_position: Vector2
 @export var attack_manager: AttackManager
 @export var animation_tree: AnimationTree
-var state_machine: AnimationNodeStateMachinePlayback
+@onready var state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/playback")
 @export var animation_manager: Node
 @export var heavy_mult: float
 @export var charge_timer: Timer
@@ -43,6 +43,7 @@ func _ready() -> void:
 	hitbox_shape = hitbox_template.shape
 	parry_position = parry_template.position
 	parry_shape = parry_template.shape
+	
 
 	for anim:String in animation.get_animation_list():
 		if anim.begins_with("LightAttack"):
@@ -104,7 +105,7 @@ func _on_animation_player_animation_started(anim_name: StringName) -> void:
 
 func _on_charge_timer_timeout() -> void:
 	charge_over.emit()
-
+	
 
 func _on_get_parried() -> void:
 	animation_manager._on_get_parried()	

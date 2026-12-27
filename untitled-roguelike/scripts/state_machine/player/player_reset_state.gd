@@ -8,7 +8,7 @@ func enter_state() ->void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if take_input:
+
 		if character.held_item:
 			match  character.held_item.item_type:
 			

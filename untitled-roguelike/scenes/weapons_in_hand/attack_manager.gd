@@ -31,7 +31,7 @@ func _generate_hitbox(_character_stats: Stats, duration:float, delay:float, _sta
 func _generate_parry(_character_stats: Stats, duration:float, delay:float)-> void:
 	await get_tree().create_timer(delay).timeout
 	var parry: ParryHitbox = ParryHitbox.new(_character_stats, duration, weapon.parry_shape, weapon.parry_position)
-	weapon.pivot_point.add_child(parry)
+	weapon.add_child(parry)
 	parry.rotation = -weapon.sprite.rotation
 
 

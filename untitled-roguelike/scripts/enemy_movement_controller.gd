@@ -31,8 +31,8 @@ func physics_update(delta:float):
 	#print("Enemy direction: ", character.direction)
 	#print("Next path position: ", next_path_pos)
 	#print("Navigation finished: ", navigation_agent.is_navigation_finished())
-
-	character.direction = (current_agent_pos.direction_to(next_path_pos)).normalized()
+	if (current_agent_pos.direction_to(next_path_pos)).normalized() != Vector2.ZERO:
+		character.direction = (current_agent_pos.direction_to(next_path_pos)).normalized()
 	
 	#print("Updated direction: ", character.direction)
 	#print("Enemy speed: ", character.speed)

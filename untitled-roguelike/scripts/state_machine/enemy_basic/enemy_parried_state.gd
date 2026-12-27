@@ -12,6 +12,8 @@ func _enter_state() -> void:
 func update(_delta:float) -> void:
 	if character.held_item.animation_manager:
 		await character.held_item.animation_manager.anim_over
+		if character.held_item.state_machine.get_current_node().to_lower() == "reset":
+			change_state.emit("reset")
 	change_state.emit("reset")
 
 func _exit_state() -> void:

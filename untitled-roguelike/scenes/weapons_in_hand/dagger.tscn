@@ -513,13 +513,13 @@ advance_condition = &"reset_attack"
 advance_mode = 2
 advance_condition = &"parry"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oa1jo"]
-advance_mode = 2
-advance_condition = &"get_parried"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ddro0"]
 advance_mode = 2
 advance_condition = &"reset_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g5ps3"]
+advance_mode = 2
+advance_condition = &"get_parried"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g5ps3"]
 resource_local_to_scene = true
@@ -527,7 +527,7 @@ states/Charge/node = SubResource("AnimationNodeAnimation_72jd1")
 states/Charge/position = Vector2(265.73334, 352.2667)
 states/End/position = Vector2(892, 144.37038)
 states/GetParried/node = SubResource("AnimationNodeAnimation_r67np")
-states/GetParried/position = Vector2(507.8, 378.8)
+states/GetParried/position = Vector2(331.8, 82.80002)
 states/HeavyAttack1/node = SubResource("AnimationNodeAnimation_g5ps3")
 states/HeavyAttack1/position = Vector2(291.2, 200.44449)
 states/LightAttack/node = SubResource("AnimationNodeBlendSpace1D_diuo8")
@@ -537,8 +537,8 @@ states/Parry/position = Vector2(-62.600014, 487.6)
 states/RESET/node = SubResource("AnimationNodeAnimation_63bi6")
 states/RESET/position = Vector2(45.333332, 205.99315)
 states/Start/position = Vector2(-295.06668, 205.89255)
-transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8"), "Parry", "RESET", SubResource("AnimationNodeStateMachineTransition_r20wh"), "RESET", "Parry", SubResource("AnimationNodeStateMachineTransition_oibr8"), "RESET", "GetParried", SubResource("AnimationNodeStateMachineTransition_oa1jo"), "GetParried", "RESET", SubResource("AnimationNodeStateMachineTransition_ddro0")]
-graph_offset = Vector2(-423, 120)
+transitions = ["Charge", "HeavyAttack1", SubResource("AnimationNodeStateMachineTransition_msy8k"), "RESET", "Charge", SubResource("AnimationNodeStateMachineTransition_wvlji"), "HeavyAttack1", "RESET", SubResource("AnimationNodeStateMachineTransition_diuo8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_ufb4k"), "RESET", "LightAttack", SubResource("AnimationNodeStateMachineTransition_r67np"), "LightAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_py0n8"), "Parry", "RESET", SubResource("AnimationNodeStateMachineTransition_r20wh"), "RESET", "Parry", SubResource("AnimationNodeStateMachineTransition_oibr8"), "GetParried", "RESET", SubResource("AnimationNodeStateMachineTransition_ddro0"), "LightAttack", "GetParried", SubResource("AnimationNodeStateMachineTransition_g5ps3")]
+graph_offset = Vector2(-557, 8)
 
 [node name="Dagger" type="Node2D" unique_id=1896490673 node_paths=PackedStringArray("pivot_point", "animation", "sprite", "weapon_trail_handler", "trail_spawn_point", "hitbox_template", "attack_manager", "animation_tree", "animation_manager", "charge_timer", "parry_template")]
 script = ExtResource("1_n2p8t")

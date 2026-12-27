@@ -16,10 +16,6 @@ func _ready() -> void:
 	state_machine = animation_tree.get("parameters/playback")
 
 
-	
-
-
-
 
 func _on_light_attack() -> void:
 	animation_tree.set("parameters/conditions/parry", false)
@@ -68,6 +64,7 @@ func _on_parry() -> void:
 
 
 func _on_get_parried() -> void:
+
 	animation_tree.set("parameters/conditions/parry", false)
 	animation_tree.set("parameters/conditions/is_done_charging", false)
 	animation_tree.set("parameters/conditions/light_attack", false)
