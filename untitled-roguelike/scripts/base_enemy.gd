@@ -121,17 +121,6 @@ func _on_enter_area_body_exited(body: Node2D) -> void:
 		can_dash=true
 
 
-func _on_stop_area_body_entered(body: Node2D) -> void:
-	if body == player:
-		stop=true
-
-
-func _on_stop_area_body_exited(body: Node2D) -> void:
-	if body == player:
-		stop=false
-		player_found=true
-
-
 func _on_attack_range_body_entered(body: Node2D) -> void:
 	if body == player:
 		can_attack = true

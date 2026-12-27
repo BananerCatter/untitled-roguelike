@@ -5,6 +5,8 @@ var hitbox:Hitbox
 func enter_state() ->void:
 	character.held_item.owner_stats = character.stats
 	character.held_item.on_light_attack()
+	if !character.held_item.parried.is_connected(_on_got_parried):
+		character.held_item.parried.connect(_on_got_parried)
 
 	
 	
@@ -20,3 +22,6 @@ func physics_update(delta:float) -> void:
 
 func exit_state() -> void:
 	character.dash_cooldown.start()
+
+func _on_got_parried():
+	change_state.emit("parried")

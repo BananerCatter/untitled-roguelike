@@ -1,6 +1,7 @@
 class_name HeldWeapon extends HeldItem
 signal animation_over
 signal charge_over
+signal parried
 
 @export var pivot_point: Marker2D
 @export var hitbox_shape: Shape2D
@@ -32,6 +33,7 @@ var heavy_buff: StatBuff
 var charge_mult: float = 0
 var status_effects:Array[PackedScene]
 const ENCHANTED_SHADER_MATERIAL = preload("uid://886hxm7a06eq")
+
 
 
 
@@ -84,7 +86,7 @@ func on_heavy_attack():
 
 	
 func on_parry() -> void:
-	attack_manager._generate_parry(0.1, 0.7)
+	attack_manager._generate_parry(owner_stats, 0.7,0.1)
 	animation_manager._on_parry()	
 	
 func _physics_process(_delta: float) -> void:
@@ -101,4 +103,6 @@ func _on_charge_timer_timeout() -> void:
 	charge_over.emit()
 
 
-	
+func _on_get_parried() -> void:
+	animation_manager._on_get_parried()	
+	parried.emit()

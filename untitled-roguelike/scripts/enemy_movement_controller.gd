@@ -19,22 +19,22 @@ func physics_update(delta:float):
 	var current_agent_pos:Vector2 = character.global_position
 	var next_path_pos:Vector2 = navigation_agent.get_next_path_position()
 	
-	print("Agent map: ", navigation_agent.get_navigation_map())
-	print("Agent parent position: ", navigation_agent.get_parent().global_position)
-	print("Character position: ", character.global_position)
-	print("Target position: ", navigation_agent.target_position)
-	print("Path length: ", navigation_agent.get_current_navigation_path().size())
-	print("Path index: ", navigation_agent.get_current_navigation_path_index())
-
-	print("Enemy direction: ", character.direction)
-	print("Next path position: ", next_path_pos)
-	print("Navigation finished: ", navigation_agent.is_navigation_finished())
+	#print("Agent map: ", navigation_agent.get_navigation_map())
+	#print("Agent parent position: ", navigation_agent.get_parent().global_position)
+	#print("Character position: ", character.global_position)
+	#print("Target position: ", navigation_agent.target_position)
+	#print("Path length: ", navigation_agent.get_current_navigation_path().size())
+	#print("Path index: ", navigation_agent.get_current_navigation_path_index())
+#
+	#print("Enemy direction: ", character.direction)
+	#print("Next path position: ", next_path_pos)
+	#print("Navigation finished: ", navigation_agent.is_navigation_finished())
 
 	character.direction = (current_agent_pos.direction_to(next_path_pos)).normalized()
 	
-	print("Updated direction: ", character.direction)
-	print("Enemy speed: ", character.speed)
-	print("Enemy position: ", character.global_position)
+	#print("Updated direction: ", character.direction)
+	#print("Enemy speed: ", character.speed)
+	#print("Enemy position: ", character.global_position)
 
 	character.speed = move_toward(character.speed, character.max_speed, character.acceleration * delta)
 	clamp(character.speed, 0, character.max_speed)

@@ -54,6 +54,12 @@ func _on_area_entered(area: Area2D):
 	print("Area script: ", area.get_script())
 	print("Has receive_hit: ", area.has_method("receive_hit"))
 	
+	if area.has_method("parry"):
+		area.parry()
+		parried.emit()
+		queue_free()	
+	
+	
 	if not area.has_method("receive_hit"):
 		print("no receive")
 		return

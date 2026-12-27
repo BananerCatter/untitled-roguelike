@@ -26,16 +26,18 @@ func _ready() -> void:
 		collision_shape.shape = shape
 		collision_shape.position = hitbox_position
 		add_child(collision_shape)
+		collision_shape.debug_color = Color.from_rgba8(0, 229, 0, 255)
 		
 	set_collision_layer_value(1,false)
 	set_collision_mask_value(1,false)
 	
+	
 	match attacker_stats.faction:
 		Stats.factions.PLAYER:
-			set_collision_mask_value(1,true)
-		Stats.factions.ENEMY:
-			set_collision_mask_value(2,true)
+			set_collision_layer_value(2,true)
 
+		Stats.factions.ENEMY:
+			set_collision_layer_value(1,true)
 
 func parry() -> void:
 	print("W PARRY")
