@@ -111,4 +111,5 @@ func _on_get_parried() -> void:
 	animation_manager._on_get_parried()	
 
 func emit_get_parried() -> void:
+		print("Should GET parried")
 		parried.emit()

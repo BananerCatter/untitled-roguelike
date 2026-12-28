@@ -11,7 +11,10 @@ func update(delta:float) -> void:
 	
 	
 func physics_update(delta:float) -> void:
-	character.speed= move_toward(character.speed, character.max_speed, character.acceleration*delta)
+	if character.current_attacking_state != "charge":
+		character.speed= move_toward(character.speed, character.max_speed, character.acceleration*delta)
+	else:
+		character.speed= move_toward(character.speed, character.max_speed/3, character.acceleration*3*delta)
 	if character.get_input() == Vector2.ZERO:
 		change_state.emit("idle")
 	if Input.is_action_just_pressed("dash") && character.can_dash && character.stats.stamina >0:

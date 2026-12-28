@@ -4,7 +4,7 @@ extends State
 
 
 func enter_state() ->void:
-	print ("stationnn")
+	#print ("stationnn")
 	if !stop_area.body_entered.is_connected(_retreat):
 		stop_area.body_entered.connect(_retreat)
 	movement_controller.set_desired_position(character.global_position)

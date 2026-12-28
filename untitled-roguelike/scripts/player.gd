@@ -37,6 +37,8 @@ var held_item: HeldItem
 @onready var invulnerability_timer: Timer = $InvulnerabilityTimer
 var can_heavy:bool
 
+var current_movement_state: String
+var current_attacking_state: String
 
 func _ready() -> void:
 	can_heavy = true
@@ -198,3 +200,11 @@ func use_small_key() -> bool:
 	small_keys_changed.emit(small_keys)
 	print("Small keys: ", small_keys)
 	return true
+
+
+func _on_movement_state_machine_changed_state(state_name: String) -> void:
+	current_movement_state = state_name
+
+
+func _on_attack_state_machine_changed_state(state_name: String) -> void:
+	current_attacking_state = state_name

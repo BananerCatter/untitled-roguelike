@@ -3,7 +3,7 @@ extends State
 
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
-	print("idleee")
+	#print("idleee")
 	character.sprite.play("idle")
 	character.direction=Vector2.ZERO
 	
