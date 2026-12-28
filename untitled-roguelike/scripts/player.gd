@@ -38,6 +38,8 @@ var held_item: HeldItem
 @onready var invulnerability_timer: Timer = $InvulnerabilityTimer
 var can_heavy:bool
 
+var current_movement_state: String
+var current_attacking_state: String
 
 func _ready() -> void:
 	can_heavy = true

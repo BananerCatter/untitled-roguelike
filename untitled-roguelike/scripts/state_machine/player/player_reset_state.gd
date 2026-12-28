@@ -8,7 +8,7 @@ func enter_state() ->void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-
+	if take_input:
 		if character.held_item:
 			match  character.held_item.item_type:
 			
@@ -22,9 +22,8 @@ func _unhandled_input(event: InputEvent) -> void:
 						if character.held_item and not character.held_item.animation.is_playing() and character.can_heavy:
 							print("CHARGEEE")
 							change_state.emit("charge")
-						
-					if event.is_action_released("heavy_attack"):
-						character.can_heavy=true
+
+
 					
 					if event.is_action_pressed("parry") && character.stats.stamina>20:
 						print("AGHTHTHGGHH")

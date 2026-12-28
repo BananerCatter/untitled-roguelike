@@ -5,7 +5,7 @@ extends State
 
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
-	print("moviiing")
+	#print("moviiing")
 	character.sprite.play("chase")
 	movement_controller.set_desired_position(character.player.global_position)
 

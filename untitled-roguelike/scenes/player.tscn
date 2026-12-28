@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://8h1xdd7eq3g" path="res://scripts/state_machine/player/player_charge_state.gd" id="16_fulsm"]
 [ext_resource type="Script" uid="uid://b20r37pumliaj" path="res://scripts/state_machine/player/player_bow_release.gd" id="17_l71n6"]
 [ext_resource type="Script" uid="uid://mittgsah70hd" path="res://scripts/state_machine/player/player_parry.gd" id="18_l71n6"]
+[ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="19_ke2ow"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
 script = ExtResource("2_jej6c")
@@ -138,6 +139,10 @@ script = ExtResource("18_l71n6")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 
+[node name="PARRIED" type="Node" parent="AttackStateMachine" unique_id=781877784]
+script = ExtResource("19_ke2ow")
+metadata/_custom_type_script = "uid://e2i2umk5fsrq"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1082742204]
 scale = Vector2(0.125, 0.125)
 sprite_frames = SubResource("SpriteFrames_b013q")
@@ -202,7 +207,9 @@ metadata/_custom_type_script = "uid://capf7a020fngu"
 [node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=2108368383]
 one_shot = true
 
+[connection signal="changed_state" from="AttackStateMachine" to="." method="_on_attack_state_machine_changed_state"]
 [connection signal="timeout" from="DashTime" to="." method="_on_dash_time_timeout"]
 [connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="hit_received" from="Hurtbox" to="." method="_on_hurtbox_hit_received"]
+[connection signal="changed_state" from="MovementStateMachine" to="." method="_on_movement_state_machine_changed_state"]
 [connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

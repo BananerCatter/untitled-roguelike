@@ -16,4 +16,5 @@ func enter_state():
 		
 		
 func exit_state():
+	character.can_heavy=true
 	character.dash_cooldown.start()
