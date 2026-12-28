@@ -23,7 +23,6 @@
 [ext_resource type="Script" uid="uid://q1ieirtm7phy" path="res://scripts/enemy_movement_controller.gd" id="18_pa6us"]
 [ext_resource type="Script" uid="uid://b60uqwi3u1fvg" path="res://scripts/state_machine/enemy_basic/enemy_parried_state.gd" id="22_te2xr"]
 [ext_resource type="Script" uid="uid://e2i2umk5fsrq" path="res://scripts/state_machine/state.gd" id="23_y83r8"]
-[ext_resource type="Script" uid="uid://d2tbcsveogif6" path="res://scenes/attack_state_debug.gd" id="24_c6s26"]
 
 [sub_resource type="Resource" id="Resource_2rhgx"]
 resource_local_to_scene = true
@@ -291,14 +290,6 @@ metadata/_custom_type_script = "uid://e2i2umk5fsrq"
 [node name="PARRY" type="Node" parent="AttackStateMachine" unique_id=558228277]
 script = ExtResource("23_y83r8")
 metadata/_custom_type_script = "uid://e2i2umk5fsrq"
-
-[node name="ATTACK STATE" type="Label" parent="." unique_id=76068273 node_paths=PackedStringArray("character")]
-offset_left = -21.0
-offset_top = -38.0
-offset_right = 19.0
-offset_bottom = -15.0
-script = ExtResource("24_c6s26")
-character = NodePath("..")
 
 [connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]
 [connection signal="body_entered" from="EnterArea" to="ExitArea" method="_on_enter_area_body_entered"]
