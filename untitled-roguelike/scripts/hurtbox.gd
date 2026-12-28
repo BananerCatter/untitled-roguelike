@@ -20,10 +20,7 @@ func _ready() -> void:
 	
 func receive_hit(damage:):
 	if enabled:
-		print("Hurtbox faction: ", owner_stats.faction)
-		print("Health before damage: ", owner_stats.health)
 		owner_stats.take_damage(damage)
-		print("Health after damage: ", owner_stats.health)
 		hit_received.emit(damage)
 	else:
 		return

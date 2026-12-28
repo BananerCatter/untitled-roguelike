@@ -114,8 +114,8 @@ stamina_recovery = 24.0
 enter_area = NodePath("EnterArea")
 exit_area = NodePath("ExitArea")
 status_handler = NodePath("StatusHandler")
-min_money_drops = 1
-max_money_drops = 2
+min_money_drops = 4
+max_money_drops = 6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329525684]
 sprite_frames = SubResource("SpriteFrames_t1as8")

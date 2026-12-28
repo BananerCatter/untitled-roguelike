@@ -55,10 +55,10 @@ var current_attack_state: String
 var player_seen: bool
 
 func _ready() -> void:
-	#stats._init()
-	stats.health_changed.connect(_on_health_changed)
+	stats._init()
+	stats.health_changed.connect(damage_bar._get_value)
 	stats.on_death.connect(on_death)
-	_on_health_changed(stats.health, stats.current_max_health)
+	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
 	exit_area.player=player
 	if item:
@@ -149,10 +149,7 @@ func _on_exit_area_player_detected(_can_see:bool) -> void:
 	else:
 		can_attack = false
 
-func _on_health_changed(current_health: int, max_health: int) -> void:
-	damage_bar.max_value = max_health
-	damage_bar.value = current_health
 
-func force_death() -> void:
-	if stats.health > 0:
-		stats.take_damage(stats.health)
+func _on_exit_area_body_exited(body: Node2D) -> void:
+	if body==player:
+		player_found=false

@@ -5,7 +5,6 @@ signal  on_death()
 signal  health_changed(current_health: int, max_health: int)
 signal  stamina_changed(new_stamina:float, max_stamina:float)
 signal  _add_status_effect(status_effect: StatusEffect)
-signal unlimited_stamina_requested(duration: float)
 
 signal  start_stamina_timer()
 enum  buffable_stats{
@@ -42,7 +41,6 @@ var current_defence: float
 var health: int =base_max_health: set = _on_health_set
 var stamina: float: set = _on_stamina_set
 var stamina_cooldown_over: bool = true
-var unlimited_stamina: bool = false
 
 var stat_buffs: Array[StatBuff] = []
 var status_effects: Array[StatusEffect] =[]
@@ -84,6 +82,8 @@ func take_damage_fractional(fraction:float) -> void:
 	var to_damage:int = fraction*current_max_health
 	_on_health_set(health-to_damage)
 
+
+	
 func heal(hp:int) -> void:
 	
 	_on_health_set(health+hp)
@@ -93,12 +93,11 @@ func heal_fractional(fraction:float) -> void:
 	_on_health_set(health+to_heal)
 
 func lose_stamina(stm:float) -> void:
-	if unlimited_stamina:
-		return
-	
 	stamina -= stm
 	stamina_cooldown_over = false
 	start_stamina_timer.emit()
+
+
 
 func recover_stamina(delta:float) -> void:
 	_on_stamina_set(stamina+stamina_recovery*delta)
@@ -180,13 +179,3 @@ func  _on_defence_level_set(new_value:int) ->void:
 func use_consumable(consumable_func:Dictionary[String,Array]) -> void:
 		for key in consumable_func:
 				callv(key, consumable_func[key]) 
-
-
-func restore_stamina() -> void:
-	_on_stamina_set(current_stamina)
-
-
-func restore_stamina_and_enable_unlimited_stamina(duration: float = 60.0) -> void:
-	restore_stamina()
-	unlimited_stamina = true
-	unlimited_stamina_requested.emit(duration)
