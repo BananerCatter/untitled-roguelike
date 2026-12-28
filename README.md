@@ -28,6 +28,9 @@ A 2d game made in godot, for Linux, Windows and MacOS.
 * Ranged combat `Bn`
 * Very cowardly ranged enemies `Bn`
 * Weapon enchantments and status applications `Bn`
+* Parrying `Bn`
+* Merchants `2s`
+* Settings saving `Bn`
 ```I was really hard stuck this week ngl, spent a lot of time getting the animation tree and state machines to work nicely```
 
 ### Controls:
@@ -58,10 +61,11 @@ For MacOS, please refer to [this page in the godot docs](https://docs.godotengin
 * Also, as advised by a reviewer, I should include that you need to remove the quarantine attribute using xattr and then run codesign (the last step in the Godot tutorial), along with a ready-to-use command.
 
 ### Screenshots:
-<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-11-18" src="https://github.com/user-attachments/assets/fea4cd49-56ba-45a3-a0ac-2190d480a508" />
+
 <img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-22" src="https://github.com/user-attachments/assets/26d89301-d1a3-43df-83c3-85ed64821ab8" />
-<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-27" src="https://github.com/user-attachments/assets/061e89eb-6df5-4de4-99ce-01929127f4a4" />
-<img width="1842" height="1041" alt="Screenshot from 2026-12-21 03-14-36" src="https://github.com/user-attachments/assets/ac4a42ff-a091-4b95-9212-4001560ddf7b" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/11cbbd2e-1360-4c35-9faf-a81881ca2360" />
+<img width="3770" height="2134" alt="image" src="https://github.com/user-attachments/assets/9c6c5ffb-b95a-4571-9323-e3eb30530c33" />
+
 
 
 
