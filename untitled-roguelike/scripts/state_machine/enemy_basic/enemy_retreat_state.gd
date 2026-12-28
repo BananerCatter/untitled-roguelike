@@ -27,5 +27,5 @@ func physics_update(delta:float) -> void:
 
 		
 	if character.chase_type != character.CHASE_TYPE.AVOID:
-		await  get_tree().create_timer(0.2).timeout
+		await  get_tree().create_timer(0.3).timeout
 		change_state.emit("moving")

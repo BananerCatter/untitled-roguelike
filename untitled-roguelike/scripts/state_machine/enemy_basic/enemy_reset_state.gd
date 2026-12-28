@@ -5,7 +5,7 @@ var weapon_type: HeldItem.ITEM_TYPE
 
 func enter_state() ->void:
 
-
+	print ("reset")
 	await get_tree().physics_frame
 	weapon_type = character.held_item.item_type
 	decide_attack()

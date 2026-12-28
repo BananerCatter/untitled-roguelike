@@ -2,6 +2,7 @@ extends State
 var hitbox:Hitbox
 
 
+
 # Called when the node enters the scene tree for the first time.
 func enter_state() ->void:
 
@@ -17,6 +18,7 @@ func enter_state() ->void:
 func update(delta:float) -> void:
 	if character.held_item.animation_manager:
 		await character.held_item.animation_manager.anim_over
+
 	change_state.emit("reset")
 
 	
@@ -26,8 +28,6 @@ func physics_update(delta:float) -> void:
 
 
 func _on_got_parried():
-	print("Should Parry")
+	await  get_tree().physics_frame
 	change_state.emit("parried")
-
-func exit_state() -> void:
-	character.held_item.parried.disconnect(_on_got_parried)
+	print("Should Parry")

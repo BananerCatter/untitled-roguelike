@@ -1,3 +1,6 @@
+@icon("res://addons/at-icons/node/gears.svg")
+
+
 class_name StateMachine extends Node
 @export var initial_state: State
 @export var character: CharacterBody2D
@@ -14,6 +17,7 @@ func _ready() -> void:
 	if initial_state:
 		initial_state.enter_state()
 		current_state=initial_state
+	print (state_dict)
 
 
 func _on_change_state(new_state_name: String, reset_state: bool = false) ->void:
