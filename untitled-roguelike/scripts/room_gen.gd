@@ -1533,7 +1533,7 @@ func create_minimap() -> void:
 	)
 	var open_doors_button = Button.new()
 	open_doors_button.name = "OpenDoorsButton"
-	open_doors_button.text = "OPEN DOORS"
+	open_doors_button.text = "Kill all Enemies"
 	open_doors_button.position = Vector2(8, 40)
 	canvas_layer.add_child(open_doors_button)
 
@@ -1584,9 +1584,7 @@ func _on_room_entered(room: Node2D) -> void:
 func open_active_room() -> void:
 	if active_encounter_room == null:
 		return
-
-	active_encounter_room.open_doors()
-	active_encounter_room = null
+	active_encounter_room.kill_all_enemies()
 
 
 @export var locked_door_count: int = 2
@@ -2189,8 +2187,10 @@ func spawn_npcs() -> void:
 		NPC.NPCType.BUYER
 	]
 	available_npc_types.shuffle()
-
+	
+	target_count = mini(target_count, 2)
 	target_count = mini(target_count, available_npc_types.size())
+	target_count = mini(target_count, eligible_rooms.size())
 
 	var walkable_tiles: Array[Vector2i] = []
 

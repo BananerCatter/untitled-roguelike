@@ -26,7 +26,7 @@ var hitbox: Hitbox
 @export var dash_cooldown: Timer
 @export var status_handler: StatusHandler
 var can_dash:bool = true
-
+var unlimited_stamina_timer: Timer
 
 @export var hitbox_shape: Shape2D
 
@@ -50,6 +50,13 @@ func _ready() -> void:
 	@warning_ignore("integer_division")
 	stamina_changed.emit((stats.stamina*100/stats.current_stamina))
 	stats.start_stamina_timer.connect(_start_stamina_timer)
+	
+	unlimited_stamina_timer = Timer.new()
+	unlimited_stamina_timer.one_shot = true
+	add_child(unlimited_stamina_timer)
+	unlimited_stamina_timer.timeout.connect(_on_unlimited_stamina_timeout)
+	stats.unlimited_stamina_requested.connect(_start_unlimited_stamina)
+	
 	inventory.get_slots()
 	stamina_timer.set_wait_time(stats.stamina_cooldown)
 	stamina_timer.one_shot = true
@@ -208,3 +215,9 @@ func _on_movement_state_machine_changed_state(state_name: String) -> void:
 
 func _on_attack_state_machine_changed_state(state_name: String) -> void:
 	current_attacking_state = state_name
+
+func _start_unlimited_stamina(duration: float) -> void:
+	unlimited_stamina_timer.start(duration)
+
+func _on_unlimited_stamina_timeout() -> void:
+	stats.unlimited_stamina = false

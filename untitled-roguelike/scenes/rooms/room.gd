@@ -115,15 +115,6 @@ func open_doors() -> void:
 	if not encounter_active:
 		return
 
-	var enemies: Array[Node] = []
-
-	for child in get_children():
-		if child.is_in_group("enemy"):
-			enemies.append(child)
-
-	for enemy in enemies:
-		enemy.force_death()
-
 	for direction in door_blockers.keys():
 		if locked_doors.has(direction):
 			continue
