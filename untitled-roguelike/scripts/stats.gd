@@ -182,3 +182,7 @@ func  _on_defence_level_set(new_value:int) ->void:
 func use_consumable(consumable_func:Dictionary[String,Array]) -> void:
 		for key in consumable_func:
 				callv(key, consumable_func[key]) 
+
+func reveal_full_dungeon_map(duration: float = 10.0) -> void:
+	reveal_full_dungeon_map_requested.emit(duration)
+	

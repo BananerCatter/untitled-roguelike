@@ -1543,6 +1543,7 @@ func create_minimap() -> void:
 	minimap.size = Vector2(320,320)
 	minimap.position.x-=8
 	minimap.set_dungeon_data(spawned_rooms,room_connections, player)
+	player.reveal_full_dungeon_map_requested.connect(minimap.reveal_full_dungeon_map)
 	minimap.room_discovered.connect(_on_room_discovered)
 	for room in spawned_rooms.values():
 		room.room_entered.connect(_on_room_entered)
