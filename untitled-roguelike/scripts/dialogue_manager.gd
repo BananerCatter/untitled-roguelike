@@ -76,6 +76,7 @@ func start_dialogue(interactable: Interactable) -> void:
 	waiting_for_choice = false
 
 	var start_id := current_conversation.start_node_id
+
 	if start_id.is_empty():
 		push_warning("The conversation has no start node ID.")
 		close_dialogue()
@@ -86,11 +87,11 @@ func start_dialogue(interactable: Interactable) -> void:
 func find_node(node_id: String) -> DialogueNode:
 	if current_conversation == null:
 		return null
-	
+
 	for node in current_conversation.nodes:
 		if node != null and node.node_id == node_id:
 			return node
-	
+
 	return null
 
 func go_to_node(node_id: String) -> void:
@@ -278,7 +279,7 @@ func close_dialogue() -> void:
 		if interactable.dialogue_state == Interactable.DialogueState.FIRST_MEETING:
 			interactable.set_dialogue_state(Interactable.DialogueState.NORMAL)
 
-	merchant_menu_generation +=1
+	merchant_menu_generation += 1
 	dialogue_open = false
 	waiting_for_choice = false
 	current_conversation = null
@@ -366,7 +367,6 @@ func get_active_buyer() -> NPC:
 
 	return active_interactable.get_parent() as NPC
 
-
 func create_merchant_choice(
 	text: String,
 	action: int,
@@ -396,11 +396,6 @@ func display_merchant_menu(message: String) -> void:
 	displayed_choices.clear()
 
 	var available_items: Array[Dictionary] = []
-	
-	print("Merchant menu type: ", merchant_menu_type)
-	print("Generated stock: ", buyer.current_merchant_stock)
-	print("Merchant stock resource: ", buyer.merchant_stock)
-	print("Player inventory slots: ", player.inventory.get_slots())
 
 	if merchant_menu_type == DialogueChoice.MerchantAction.OPEN_BUY:
 		for stock_entry in buyer.current_merchant_stock:
@@ -503,12 +498,14 @@ func display_merchant_menu(message: String) -> void:
 	display_merchant_choices(message)
 
 func get_merchant_sell_price(buyer: NPC, item: Item) -> int:
+	if buyer == null or buyer.merchant_stock == null:
+		return -1
+
 	for entry in buyer.merchant_stock.possible_items:
 		if entry != null and entry.item == item:
 			return entry.sell_price
 
 	return -1
-
 
 func display_merchant_refusal() -> void:
 	displayed_choices.clear()

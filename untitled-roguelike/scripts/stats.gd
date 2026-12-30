@@ -7,6 +7,9 @@ signal  stamina_changed(new_stamina:float, max_stamina:float)
 signal  _add_status_effect(status_effect: StatusEffect)
 
 signal  start_stamina_timer()
+signal reveal_full_dungeon_map_requested(duration: float)
+signal unlimited_stamina_requested(duration: float)
+
 enum  buffable_stats{
 	MAX_HEALTH,
 	DAMAGE,
@@ -140,7 +143,7 @@ func recalculate_stats() ->void:
 		print ("added")
 	for stat_name:String in stat_adds:
 		var current_property_name: String = str("current_"+stat_name)
-		set(current_property_name, get(current_property_name) + stat_mults[stat_name]) 
+		set(current_property_name, get(current_property_name) + stat_adds[stat_name]) 
 
 	
 func _on_health_set(new_value:int) -> void:

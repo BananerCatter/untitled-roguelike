@@ -1,41 +1,44 @@
 class_name Player extends CharacterBody2D
 
 signal hp_changed(hp_value: float)
-signal stamina_changed(stamina_value:float)
+signal stamina_changed(stamina_value: float)
 signal update_inventory
 signal open_chest
 signal currency_changed(amount: int)
 signal small_keys_changed(amount: int)
-signal update_stats(stats:Stats)
+signal update_stats(stats: Stats)
+signal reveal_full_dungeon_map_requested(duration: float)
+signal unlimited_stamina_requested(duration: float)
+
 var currency: int = 0
 var small_keys: int = 0
 
 @export var stats: Stats
-@export var inventory:Inventory
-var facing_direction : Vector2 = Vector2.DOWN
+@export var inventory: Inventory
+var facing_direction: Vector2 = Vector2.DOWN
 
 @export var max_speed: float
 @export var speed: float
-@export var dash_mult: float 
-var hp: int 
+@export var dash_mult: float
+var hp: int
 var max_hp: int
 var hitbox: Hitbox
 
 @export var acceleration: float
-@export var timer: Timer 
+@export var timer: Timer
 @export var dash_cooldown: Timer
 @export var status_handler: StatusHandler
-var can_dash:bool = true
-
+var can_dash: bool = true
+var unlimited_stamina_timer: Timer
 
 @export var hitbox_shape: Shape2D
 
 var held_item: HeldItem
-@export var stamina_timer: Timer 
+@export var stamina_timer: Timer
 @export var debug_status: PackedScene
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var invulnerability_timer: Timer = $InvulnerabilityTimer
-var can_heavy:bool
+var can_heavy: bool
 
 var selected_preview_item: Item
 var preview_throw_speed: float = 100.0
@@ -48,63 +51,58 @@ var current_attacking_state: String
 func _ready() -> void:
 	can_heavy = true
 	print(inventory)
-	max_hp=stats.current_max_health
+	max_hp = stats.current_max_health
 	@warning_ignore("integer_division")
 	stats.call_deferred("take_damage", 0)
 	hp_changed.emit(100)
 	@warning_ignore("integer_division")
-	stamina_changed.emit((stats.stamina*100/stats.current_stamina))
+	stamina_changed.emit((stats.stamina * 100 / stats.current_stamina))
+
 	stats.start_stamina_timer.connect(_start_stamina_timer)
+	stats.reveal_full_dungeon_map_requested.connect(_on_reveal_full_dungeon_map_requested)
+	stats.unlimited_stamina_requested.connect(_start_unlimited_stamina)
+
+	unlimited_stamina_timer = Timer.new()
+	unlimited_stamina_timer.one_shot = true
+	add_child(unlimited_stamina_timer)
+	unlimited_stamina_timer.timeout.connect(_on_unlimited_stamina_timeout)
+
 	inventory.get_slots()
 	stamina_timer.set_wait_time(stats.stamina_cooldown)
 	stamina_timer.one_shot = true
 	print(stamina_timer.wait_time)
-	await (get_tree().physics_frame)
+
+	await get_tree().physics_frame
+
 	if debug_status:
 		stats._add_status_effect.emit(debug_status.instantiate())
-	
-	
-func take_damage(damage:int) -> void:
-	stats.take_damage(damage)
-	
-	
-	
-func heal(damage:int) -> void:
 
+func take_damage(damage: int) -> void:
+	stats.take_damage(damage)
+
+func heal(damage: int) -> void:
 	stats.take_damage(-damage)
 
 func _input(event: InputEvent) -> void:
-#Debug lines to test out the hp ui, remember to remove these lines and change the key actions for "1" and "2" once we have some real enemies !!!
-		if event.is_action_pressed("debug_add_hp"):
-			heal(10)
-		if event.is_action_pressed("debug_deal_damage"):
-			take_damage(10)
+	if event.is_action_pressed("debug_add_hp"):
+		heal(10)
 
-		if event.is_action_released("interact"):
-			open_chest.emit(inventory)
-			
+	if event.is_action_pressed("debug_deal_damage"):
+		take_damage(10)
+
+	if event.is_action_released("interact"):
+		open_chest.emit(inventory)
+
 func get_input() -> Vector2:
 	var direction = Input.get_vector("left", "right", "up", "down")
-	if direction!= Vector2.ZERO:
+
+	if direction != Vector2.ZERO:
 		facing_direction = direction
+
 	return direction
 
 func on_item_picked_up(item: Item):
 	inventory.add_item(item)
-	
-	
-func _on_item_selected(item:Item):
-	if item:
-		if item.item_type== Item.TYPE.consumable_item:
-			if inventory.has_item(item):
-				if item.has_method("_on_use"):
-					stats.use_consumable(item._on_use())
-					inventory.remove_item(item)
-					update_inventory.emit()
-			
-		if item.item_type == Item.TYPE.weapon_item:
-			if held_item && inventory.has_item(item):
-				held_item.queue_free()
 
 func _on_item_selected(item: Item) -> void:
 	if not item or not inventory.has_item(item):
@@ -125,10 +123,14 @@ func _on_item_selected(item: Item) -> void:
 				bomb.global_position = global_position
 
 				var direction := get_global_mouse_position() - global_position
-				var target_distance := minf(direction.length(), preview_throw_speed * preview_flight_duration)
 
 				if direction.is_zero_approx():
 					direction = facing_direction
+
+				var target_distance := minf(
+					direction.length(),
+					preview_throw_speed * preview_flight_duration
+				)
 
 				var weapon_damage := stats.current_damage
 
@@ -158,30 +160,33 @@ func _on_item_selected(item: Item) -> void:
 			if held_item.has_signal("give_projectile"):
 				held_item.give_projectile.connect(_shoot_projectile)
 
-
-
-func get_items_from_chest(item_dict:Dictionary[Item,int], key_item:Item):
+func get_items_from_chest(item_dict: Dictionary[Item, int], key_item: Item):
 	if inventory.has_item(key_item):
 		inventory.remove_item(key_item)
+
 	inventory.get_items_from_dict(item_dict)
 
-func lose_stamina(lost_stamina:int):
+func lose_stamina(lost_stamina: int):
 	stats.lose_stamina(lost_stamina)
 
-func weapon_orbit_mouse(delta:float):
+func weapon_orbit_mouse(delta: float):
 	if held_item.animation_manager.state_machine.get_current_node().to_lower() == "reset" or held_item.animation_manager.state_machine.get_current_node().to_lower() == "pull":
 		var direction = get_global_mouse_position() - held_item.global_position
-		if direction.length() >8:
-			held_item.global_rotation = lerp_angle(held_item.global_rotation, direction.angle(), delta*held_item.rotation_speed)
 
-func _shoot_projectile(projectile:Projectile):
+		if direction.length() > 8:
+			held_item.global_rotation = lerp_angle(
+				held_item.global_rotation,
+				direction.angle(),
+				delta * held_item.rotation_speed
+			)
+
+func _shoot_projectile(projectile: Projectile):
 	projectile.direction = held_item.transform.get_scale()
 	owner.add_child(projectile)
 	projectile.global_transform = held_item.muzzle.global_transform
 
 func _physics_process(delta: float) -> void:
-	
-	if(stats.health<=0):
+	if stats.health <= 0:
 		SignalBus.game_over.emit()
 
 	if DialogueManager.dialogue_open:
@@ -192,13 +197,9 @@ func _physics_process(delta: float) -> void:
 	if stats.stamina_cooldown_over && stats.stamina <= stats.current_stamina:
 		stats.recover_stamina(delta)
 
-	if DialogueManager.dialogue_open:
-		velocity = Vector2.ZERO
-		move_and_slide()
-		return
-
 	if held_item:
 		weapon_orbit_mouse(delta)
+
 	update_stats.emit(stats)
 	move_and_slide()
 
@@ -210,7 +211,7 @@ func _start_stamina_timer() -> void:
 	stamina_timer.start()
 	await stamina_timer.timeout
 	stats.stamina_cooldown_over = true
-	
+
 func add_currency(amount: int) -> void:
 	if amount <= 0:
 		return
@@ -230,7 +231,6 @@ func spend_currency(amount: int) -> bool:
 func _on_hurtbox_hit_received(_damage: float) -> void:
 	hurtbox.disable()
 	invulnerability_timer.start()
-
 
 func _on_invulnerability_timer_timeout() -> void:
 	hurtbox.enable()
@@ -252,10 +252,8 @@ func use_small_key() -> bool:
 	print("Small keys: ", small_keys)
 	return true
 
-
 func _on_movement_state_machine_changed_state(state_name: String) -> void:
 	current_movement_state = state_name
-
 
 func _on_attack_state_machine_changed_state(state_name: String) -> void:
 	current_attacking_state = state_name
@@ -286,10 +284,8 @@ func _on_selected_item_changed(item: Item) -> void:
 
 	queue_redraw()
 
-
 func _process(_delta: float) -> void:
 	queue_redraw()
-
 
 func _draw() -> void:
 	if not selected_preview_item:
@@ -305,13 +301,13 @@ func _draw() -> void:
 
 	if not consumable.use_scene:
 		return
-	
+
 	var mouse_vector := to_local(get_global_mouse_position())
 	var direction := mouse_vector.normalized()
 
 	if direction.is_zero_approx():
 		direction = facing_direction
-	
+
 	var max_distance := preview_throw_speed * preview_flight_duration
 	var travel_distance := minf(mouse_vector.length(), max_distance)
 
@@ -327,40 +323,20 @@ func _draw() -> void:
 	query.exclude = [get_rid(), hurtbox.get_rid()]
 
 	var space := get_world_2d().direct_space_state
-	
-	var clearance_distance := 0.0
-	var found_clear_position := false
-	var clearance_step := 2.0
-	
-	while clearance_distance <= travel_distance:
-		query.transform = Transform2D(
-			0.0,
-			global_position + direction * clearance_distance
-		)
+	var starting_overlaps := space.intersect_shape(query, 8)
 
-		var overlaps := space.intersect_shape(query, 8)
-
-		if overlaps.is_empty():
-			found_clear_position = true
-			break
-
-		clearance_distance += clearance_step
-	
-	if found_clear_position:
-		var remaining_distance := travel_distance - clearance_distance
-		query.motion = direction * remaining_distance
-		var collisions := space.cast_motion(query)
-		if not collisions.is_empty():
-			remaining_distance *= collisions[0]
-
-		travel_distance = clearance_distance + remaining_distance
-
-	else:
+	if not starting_overlaps.is_empty():
 		travel_distance = 0.0
-	
+	else:
+		query.motion = direction * travel_distance
+		var collisions := space.cast_motion(query)
+
+		if not collisions.is_empty():
+			travel_distance *= collisions[0]
+
 	var points := PackedVector2Array()
 	var segments := 24
-	
+
 	for i in range(segments + 1):
 		var progress := float(i) / float(segments)
 		var horizontal_position := direction * travel_distance * progress
