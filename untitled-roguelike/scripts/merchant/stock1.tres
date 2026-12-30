@@ -24,5 +24,6 @@
 [resource]
 script = ExtResource("2_bhdrv")
 possible_items = Array[ExtResource("1_jnifs")]([ExtResource("2_cegks"), ExtResource("3_o8dvl"), ExtResource("4_71uqr"), ExtResource("5_nrrro"), ExtResource("6_4pcgb"), ExtResource("7_kglrd"), ExtResource("8_heh85"), ExtResource("9_f61wl"), ExtResource("10_yiwd3"), ExtResource("11_225hn"), ExtResource("12_826oc"), ExtResource("13_73hqr"), ExtResource("14_kglrd"), ExtResource("15_heh85"), ExtResource("16_f61wl"), ExtResource("17_yiwd3"), ExtResource("18_225hn"), ExtResource("19_heh85")])
-min_unique_items = 5
+min_unique_items = 10
+max_unique_items = 18
 metadata/_custom_type_script = "uid://cyoxp1e0q681i"

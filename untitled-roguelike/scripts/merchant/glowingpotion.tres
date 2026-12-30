@@ -6,10 +6,12 @@
 
 [sub_resource type="Resource" id="Resource_unl31"]
 script = ExtResource("2_skaii")
+_stats_function = "reveal_full_dungeon_map"
+_stats_function_args = [10.0]
 name = "Glowing Potion"
 icon = ExtResource("1_avk3n")
 max_stack_size = 3
-description = "This weird elixir reveals undiscovered adjacent rooms for 30 seconds on the minimap. "
+description = "This weird elixir reveals the whole dungeon layout for 10 seconds on the minimap. "
 metadata/_custom_type_script = "uid://bwjee2merqgod"
 
 [resource]

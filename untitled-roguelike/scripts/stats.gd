@@ -8,6 +8,9 @@ signal  _add_status_effect(status_effect: StatusEffect)
 signal unlimited_stamina_requested(duration: float)
 
 signal  start_stamina_timer()
+
+signal reveal_full_dungeon_map_requested(duration: float)
+
 enum  buffable_stats{
 	MAX_HEALTH,
 	DAMAGE,
@@ -193,3 +196,6 @@ func restore_stamina_and_enable_unlimited_stamina(duration: float = 60.0) -> voi
 	restore_stamina()
 	unlimited_stamina = true
 	unlimited_stamina_requested.emit(duration)
+
+func reveal_full_dungeon_map(duration: float = 10.0) -> void:
+	reveal_full_dungeon_map_requested.emit(duration)

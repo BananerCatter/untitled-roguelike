@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ctp0uaqw3how3"]
+
+[ext_resource type="Script" uid="uid://v7abtncux015" path="res://scripts/bomb.gd" id="1_524yw"]
+[ext_resource type="Texture2D" uid="uid://dvmesqihdb6e0" path="res://assets/img/itempngs/bomb.png" id="1_is7k3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_74vaa"]
+radius = 16.0
+
+[node name="Bomb" type="Area2D" unique_id=1048067213]
+script = ExtResource("1_524yw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1948619633]
+texture = ExtResource("1_is7k3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910000035]
+shape = SubResource("CircleShape2D_74vaa")
+
+[node name="FuseTimer" type="Timer" parent="." unique_id=1508747600]
+wait_time = 2.5
+one_shot = true

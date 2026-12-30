@@ -61,6 +61,10 @@ signal room_discovered(cell: Vector2i)
 
 var room_visibility: Dictionary = {}
 
+var full_map_reveal_active: bool = false
+var full_map_reveal_expiry: int = 0
+var original_room_visibility: Dictionary = {}
+
 func _ready() -> void:
 	chest_sheet = preload("res://assets/img/interactable/betterchest.png")
 	print("Chest texture size: ", chest_sheet.get_size())
@@ -142,6 +146,9 @@ func _draw() -> void:
 		)
 
 		var visibility = room_visibility[cell]
+		
+		if full_map_reveal_active:
+			visibility = RoomVisibility.DISCOVERED
 
 		if visibility == RoomVisibility.HIDDEN:
 			continue
@@ -170,9 +177,10 @@ func _draw() -> void:
 
 			if not room_data.has(cell) or not room_data.has(neighbor_cell):
 				continue
-
-			if room_visibility[cell] != RoomVisibility.DISCOVERED and room_visibility[neighbor_cell] != RoomVisibility.DISCOVERED:
-				continue
+			
+			if not full_map_reveal_active:
+				if room_visibility[cell] != RoomVisibility.DISCOVERED and room_visibility[neighbor_cell] != RoomVisibility.DISCOVERED:
+					continue
 
 			var room_a = room_data[cell]
 			var room_b = room_data[neighbor_cell]
@@ -306,6 +314,7 @@ func _draw() -> void:
 
 func _process(_delta: float) -> void:
 	update_room_visibility()
+	update_full_map_reveal()
 	queue_redraw()
 
 func get_door_name(direction: Vector2i) -> String:
@@ -723,3 +732,34 @@ func get_room_at_world_position(world_position: Vector2) -> Vector2i:
 			return cell
 
 	return Vector2i(-1, -1)
+
+func reveal_full_dungeon_map(duration: float = 10.0) -> void:
+	if not full_map_reveal_active:
+		original_room_visibility.clear()
+
+		for cell in room_data:
+			original_room_visibility[cell] = room_visibility.get(cell, RoomVisibility.HIDDEN)
+
+	full_map_reveal_active = true
+	full_map_reveal_expiry = Time.get_ticks_msec() + int(duration * 1000.0)
+
+	for cell in room_data:
+		if room_visibility.get(cell, RoomVisibility.HIDDEN) != RoomVisibility.DISCOVERED:
+			room_visibility[cell] = RoomVisibility.UNDISCOVERED
+
+	queue_redraw()
+
+func update_full_map_reveal() -> void:
+	if not full_map_reveal_active:
+		return
+
+	if Time.get_ticks_msec() < full_map_reveal_expiry:
+		return
+
+	for cell in original_room_visibility:
+		if room_visibility.get(cell, RoomVisibility.HIDDEN) != RoomVisibility.DISCOVERED:
+			room_visibility[cell] = original_room_visibility[cell]
+
+	original_room_visibility.clear()
+	full_map_reveal_active = false
+	queue_redraw()

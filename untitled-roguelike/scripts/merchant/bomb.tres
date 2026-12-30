@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dvmesqihdb6e0" path="res://assets/img/itempngs/bomb.png" id="1_4hem6"]
 [ext_resource type="Script" uid="uid://bwjee2merqgod" path="res://scripts/items/item_types/consumable.gd" id="2_4hem6"]
 [ext_resource type="Script" uid="uid://c5d88kj2baql" path="res://scripts/merchant/MerchantItemEntry.gd" id="3_da1ab"]
+[ext_resource type="PackedScene" uid="uid://ctp0uaqw3how3" path="res://scenes/projectiles/bomb.tscn" id="3_ihk8b"]
 
 [sub_resource type="Resource" id="Resource_87776"]
 script = ExtResource("2_4hem6")
+use_scene = ExtResource("3_ihk8b")
 name = "Bomb"
 icon = ExtResource("1_4hem6")
 max_stack_size = 5
