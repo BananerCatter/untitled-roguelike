@@ -23,8 +23,6 @@ var hitbox: Hitbox
 @export var dash_brake: Timer
 var can_dash:bool = true
 
-var is_dead: bool = false
-
 @export var stamina: float 
 @export var max_stamina: float 
 @export var stamina_cooldown: Timer
@@ -128,15 +126,12 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 	if body == player:
 		can_attack = false
 		
-func on_death() -> void:
-	if is_dead:
-		return
-
-	is_dead = true
+func on_death() ->void:
 	enemy_died.emit(enemy_id)
 	QuestManager.record_enemy_defeated(enemy_id)
 	spawn_money()
 	queue_free()
+	
 	
 func _on_movement_state_machine_changed_state(state_name: String) -> void:
 	current_movement_state = state_name
@@ -158,9 +153,3 @@ func _on_exit_area_player_detected(_can_see:bool) -> void:
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	if body==player:
 		player_found=false
-
-func force_death() -> void:
-	if is_dead:
-		return
-
-	on_death()
