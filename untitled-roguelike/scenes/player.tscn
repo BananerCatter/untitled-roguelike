@@ -148,6 +148,7 @@ scale = Vector2(0.125, 0.125)
 sprite_frames = SubResource("SpriteFrames_b013q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457482273 groups=["player"]]
+visible = false
 shape = SubResource("CircleShape2D_lpp5k")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1699145894]

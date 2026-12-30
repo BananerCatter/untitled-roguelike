@@ -3,6 +3,7 @@ extends PanelContainer
 signal icon_selected(item:Item, icon:HotbarIcon)
 signal icon_unselected(item:Item,icon:HotbarIcon)
 signal item_selected(item:Item)
+signal selected_item_changed(item: Item)
 var hotbar_icons: Array[HotbarIcon] = []
 var initialized: bool = false
 var currently_selected: int =0
@@ -64,6 +65,7 @@ func toggle(inventory:Inventory):
 func on_slot_clicked(item:Item, icon_index:int):
 	_move_selector(icon_index)
 	selected_item = item
+	selected_item_changed.emit(item)
 	
 	
 

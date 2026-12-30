@@ -39,6 +39,11 @@ var held_item: HeldItem
 @onready var invulnerability_timer: Timer = $InvulnerabilityTimer
 var can_heavy:bool
 
+var selected_preview_item: Item
+var preview_throw_speed: float = 100.0
+var preview_flight_duration: float = 0.9
+var preview_throw_height: float = 36.0
+
 var current_movement_state: String
 var current_attacking_state: String
 
@@ -118,6 +123,7 @@ func _on_item_selected(item: Item) -> void:
 				bomb.global_position = global_position
 
 				var direction := get_global_mouse_position() - global_position
+				var target_distance := minf(direction.length(), preview_throw_speed * preview_flight_duration)
 
 				if direction.is_zero_approx():
 					direction = facing_direction
@@ -127,7 +133,7 @@ func _on_item_selected(item: Item) -> void:
 				if held_item is HeldWeapon:
 					weapon_damage += held_item.damage
 
-				bomb.launch(direction, stats, weapon_damage)
+				bomb.launch(direction, stats, weapon_damage, target_distance)
 
 				inventory.remove_item(item)
 				update_inventory.emit()
@@ -260,3 +266,105 @@ func _on_unlimited_stamina_timeout() -> void:
 
 func _on_reveal_full_dungeon_map_requested(duration: float) -> void:
 	reveal_full_dungeon_map_requested.emit(duration)
+
+func _on_selected_item_changed(item: Item) -> void:
+	selected_preview_item = item
+
+	if item is ConsumableItem:
+		var consumable := item as ConsumableItem
+
+		if consumable.use_scene:
+			var bomb := consumable.use_scene.instantiate() as Bomb
+
+			if bomb:
+				preview_throw_speed = bomb.throw_speed
+				preview_flight_duration = bomb.flight_duration
+				preview_throw_height = bomb.throw_height
+				bomb.free()
+
+	queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	queue_redraw()
+
+
+func _draw() -> void:
+	if not selected_preview_item:
+		return
+
+	if not inventory.has_item(selected_preview_item):
+		return
+
+	if not selected_preview_item is ConsumableItem:
+		return
+
+	var consumable := selected_preview_item as ConsumableItem
+
+	if not consumable.use_scene:
+		return
+	
+	var mouse_vector := to_local(get_global_mouse_position())
+	var direction := mouse_vector.normalized()
+
+	if direction.is_zero_approx():
+		direction = facing_direction
+	
+	var max_distance := preview_throw_speed * preview_flight_duration
+	var travel_distance := minf(mouse_vector.length(), max_distance)
+
+	var bomb_shape := CircleShape2D.new()
+	bomb_shape.radius = 4.0
+
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = bomb_shape
+	query.transform = Transform2D(0.0, global_position)
+	query.collision_mask = 1
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.exclude = [get_rid(), hurtbox.get_rid()]
+
+	var space := get_world_2d().direct_space_state
+	
+	var clearance_distance := 0.0
+	var found_clear_position := false
+	var clearance_step := 2.0
+	
+	while clearance_distance <= travel_distance:
+		query.transform = Transform2D(
+			0.0,
+			global_position + direction * clearance_distance
+		)
+
+		var overlaps := space.intersect_shape(query, 8)
+
+		if overlaps.is_empty():
+			found_clear_position = true
+			break
+
+		clearance_distance += clearance_step
+	
+	if found_clear_position:
+		var remaining_distance := travel_distance - clearance_distance
+		query.motion = direction * remaining_distance
+		var collisions := space.cast_motion(query)
+		if not collisions.is_empty():
+			remaining_distance *= collisions[0]
+
+		travel_distance = clearance_distance + remaining_distance
+
+	else:
+		travel_distance = 0.0
+	
+	var points := PackedVector2Array()
+	var segments := 24
+	
+	for i in range(segments + 1):
+		var progress := float(i) / float(segments)
+		var horizontal_position := direction * travel_distance * progress
+		var height := sin(progress * PI) * preview_throw_height
+
+		points.append(horizontal_position + Vector2.UP * height)
+
+	draw_polyline(points, Color(1.0, 0.75, 0.25, 0.85), 2.0, true)
+	draw_circle(points[segments], 4.0, Color(1.0, 0.45, 0.1, 0.9))

@@ -39,6 +39,7 @@ func init_player() -> void:
 	player.stats.health_changed.emit(player.stats.health, player.stats.current_max_health)
 	player.stats.stamina_changed.emit(player.stats.stamina, player.stats.current_stamina)
 	game_ui.inventory_dialogue.item_selected.connect(player._on_item_selected)
+	game_ui.inventory_dialogue.selected_item_changed.connect(player._on_selected_item_changed)
 	game_ui.init_player(player)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

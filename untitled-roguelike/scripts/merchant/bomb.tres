@@ -19,5 +19,6 @@ script = ExtResource("3_da1ab")
 item = SubResource("Resource_87776")
 buy_price = 75
 sell_price = 40
-max_stock = 3
+min_stock = 15
+max_stock = 20
 metadata/_custom_type_script = "uid://c5d88kj2baql"
