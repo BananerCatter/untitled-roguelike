@@ -1,3 +1,7 @@
+@icon("res://addons/at-icons/node/cog.svg")
+
+
+
 class_name State extends Node
 @export var character: CharacterBody2D
 

@@ -1,7 +1,6 @@
 class_name ConsumableItem extends Item
 @export var _stats_function: String
 @export var _stats_function_args: Array
-@export var use_scene: PackedScene
 var stats_function:String 
 var stats_function_args: Array
 

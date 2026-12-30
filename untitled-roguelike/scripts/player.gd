@@ -7,8 +7,6 @@ signal open_chest
 signal currency_changed(amount: int)
 signal small_keys_changed(amount: int)
 signal update_stats(stats:Stats)
-signal reveal_full_dungeon_map_requested(duration: float)
-
 var currency: int = 0
 var small_keys: int = 0
 
@@ -28,7 +26,7 @@ var hitbox: Hitbox
 @export var dash_cooldown: Timer
 @export var status_handler: StatusHandler
 var can_dash:bool = true
-var unlimited_stamina_timer: Timer
+
 
 @export var hitbox_shape: Shape2D
 
@@ -57,14 +55,6 @@ func _ready() -> void:
 	@warning_ignore("integer_division")
 	stamina_changed.emit((stats.stamina*100/stats.current_stamina))
 	stats.start_stamina_timer.connect(_start_stamina_timer)
-	stats.reveal_full_dungeon_map_requested.connect(_on_reveal_full_dungeon_map_requested)
-	
-	unlimited_stamina_timer = Timer.new()
-	unlimited_stamina_timer.one_shot = true
-	add_child(unlimited_stamina_timer)
-	unlimited_stamina_timer.timeout.connect(_on_unlimited_stamina_timeout)
-	stats.unlimited_stamina_requested.connect(_start_unlimited_stamina)
-	
 	inventory.get_slots()
 	stamina_timer.set_wait_time(stats.stamina_cooldown)
 	stamina_timer.one_shot = true
@@ -103,6 +93,18 @@ func on_item_picked_up(item: Item):
 	inventory.add_item(item)
 	
 	
+func _on_item_selected(item:Item):
+	if item:
+		if item.item_type== Item.TYPE.consumable_item:
+			if inventory.has_item(item):
+				if item.has_method("_on_use"):
+					stats.use_consumable(item._on_use())
+					inventory.remove_item(item)
+					update_inventory.emit()
+			
+		if item.item_type == Item.TYPE.weapon_item:
+			if held_item && inventory.has_item(item):
+				held_item.queue_free()
 
 func _on_item_selected(item: Item) -> void:
 	if not item or not inventory.has_item(item):
