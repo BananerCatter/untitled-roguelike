@@ -240,11 +240,22 @@ func _on_choice_selected(index: int) -> void:
 			if is_instance_valid(active_interactable):
 				if active_interactable.player != null:
 					active_interactable.interact(active_interactable.player)
-					active_interactable.set_dialogue_state(Interactable.DialogueState.QUEST_COMPLETED)
 			close_dialogue()
 
 		DialogueChoice.DestinationType.END:
 			close_dialogue()
+
+		DialogueChoice.DestinationType.ACCEPT_QUEST:
+			if selected_choice.quest == null:
+				push_warning("Quest choice has no quest assigned.")
+				close_dialogue()
+				return
+
+			if QuestManager.accept_quest(selected_choice.quest):
+				change_dialogue_state(selected_choice)
+			else:
+				push_warning("Could not accept quest: " + selected_choice.quest.title)
+				close_dialogue()
 
 func change_dialogue_state(choice: DialogueChoice) -> void:
 	if not is_instance_valid(active_interactable):

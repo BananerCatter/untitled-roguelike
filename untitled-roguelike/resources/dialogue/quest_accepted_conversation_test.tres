@@ -7,18 +7,12 @@
 [sub_resource type="Resource" id="Resource_jm5o0"]
 script = ExtResource("1_tgmti")
 node_id = "quest_intro"
-dialogue_text = "Excellent.[pause=0.5] I have a task for you."
+dialogue_text = "Please try to hurry....I'm really worried."
 next_node_id = "quest_details"
-metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
-
-[sub_resource type="Resource" id="Resource_l2sfq"]
-script = ExtResource("1_tgmti")
-node_id = "quest_details"
-dialogue_text = "Meet me [gold]outside the village[/gold] tomorrow!"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [resource]
 script = ExtResource("2_v6sd0")
 start_node_id = "quest_intro"
-nodes = Array[ExtResource("1_tgmti")]([SubResource("Resource_jm5o0"), SubResource("Resource_l2sfq")])
+nodes = Array[ExtResource("1_tgmti")]([SubResource("Resource_jm5o0")])
 metadata/_custom_type_script = "uid://c4mukunk1jmvk"

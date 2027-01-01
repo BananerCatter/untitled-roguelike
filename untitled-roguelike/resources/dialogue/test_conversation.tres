@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cr7ggyvgn7fay" path="res://resources/dialogue/dialogue_node.gd" id="1_cdweq"]
 [ext_resource type="Script" uid="uid://c4mukunk1jmvk" path="res://resources/dialogue/dialogue_conversation.gd" id="2_6qwmq"]
 [ext_resource type="Script" uid="uid://bgvhgtfe1hch7" path="res://resources/dialogue/dialogue_choice.gd" id="2_8ev0s"]
+[ext_resource type="Resource" uid="uid://dp4jg4uhihhxt" path="res://resources/quests/thirsty_villager.tres" id="3_8ev0s"]
 
 [sub_resource type="Resource" id="Resource_8ev0s"]
 script = ExtResource("1_cdweq")
@@ -20,9 +21,8 @@ metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 
 [sub_resource type="Resource" id="Resource_8af2w"]
 script = ExtResource("2_8ev0s")
-choice_text = "I could help you with something"
-destination_type = 1
-target_state = 3
+choice_text = "Anything I can help you out with?"
+target_node_id = "Work"
 metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
 
 [sub_resource type="Resource" id="Resource_6qwmq"]
@@ -38,6 +38,35 @@ dialogue_text = "What would you like to know?"
 choices = Array[ExtResource("2_8ev0s")]([SubResource("Resource_s8mx8"), SubResource("Resource_8af2w"), SubResource("Resource_6qwmq")])
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
+[sub_resource type="Resource" id="Resource_o5oea"]
+script = ExtResource("1_cdweq")
+node_id = "Work"
+dialogue_text = "Actually, I have a favor to ask of you."
+next_node_id = "Work2"
+typing_speed = 15.0
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_mttn5"]
+script = ExtResource("2_8ev0s")
+choice_text = "I'll try"
+destination_type = 5
+target_state = 3
+quest = ExtResource("3_8ev0s")
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_e3hpa"]
+script = ExtResource("2_8ev0s")
+choice_text = "Sorry, but I don't have time"
+destination_type = 3
+metadata/_custom_type_script = "uid://bgvhgtfe1hch7"
+
+[sub_resource type="Resource" id="Resource_w8tna"]
+script = ExtResource("1_cdweq")
+node_id = "Work2"
+dialogue_text = "You see, my family has been hiding inside a ruined tower now, but my sister has been shot by an arrow in the abdomen and has been bleeding profusely. Could you try to find and bring me 2 health potions?"
+choices = Array[ExtResource("2_8ev0s")]([SubResource("Resource_mttn5"), SubResource("Resource_e3hpa")])
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
 [sub_resource type="Resource" id="Resource_7jcqo"]
 script = ExtResource("1_cdweq")
 node_id = "Village"
@@ -45,22 +74,50 @@ dialogue_text = "This village has stood here for centuries."
 next_node_id = "Village_followup"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
-[sub_resource type="Resource" id="Resource_o5oea"]
-script = ExtResource("1_cdweq")
-node_id = "Work"
-dialogue_text = "Actually, I have a favor to ask of you."
-typing_speed = 15.0
-metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
-
 [sub_resource type="Resource" id="Resource_6xvi5"]
 script = ExtResource("1_cdweq")
 node_id = "Village_followup"
-dialogue_text = "Unfortunately,[pause=0.5] things have become [gold]rather dififcult[/gold] lately."
+dialogue_text = "Unfortunately,[pause=0.5] things have become rather dififcult lately."
+next_node_id = "Village_followup2"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_lj7mc"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup2"
+dialogue_text = "Ever since the Mad King took over nothing has been the same.[pause=0.5] Absolutely everything changed. The economy went down in flames and people quickly wanted to escape by any means possible.[pause=0.2] This resulted in half the region's population running away everywhere they could."
+next_node_id = "Village_followup3"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_o13pn"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup3"
+dialogue_text = "But when the King took notice, he ordered all of his troops to kill anybody who tries to run away and not \"rightfully\" serve under his command.[pause=0.6] "
+next_node_id = "Village_followup4"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_4v8nv"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup4"
+dialogue_text = "Ruled by determination to show the potential of necromancy and scare off any king that wanted to steal his money, He hid all his riches inside of a dungeon filled with the reanimated corpses of the fallen bodies."
+next_node_id = "Village_followup5"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_dsx0k"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup5"
+dialogue_text = "The other regions started growing impatient from having no information about the Mad King's region and so they teamed up in order to defeat His frightening army but they didn't prevail."
+next_node_id = "Village_followup6"
+metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
+
+[sub_resource type="Resource" id="Resource_aa00y"]
+script = ExtResource("1_cdweq")
+node_id = "Village_followup6"
+dialogue_text = "How could they prevail?[pause=0.7] After all, they were fighting themselves as always. It's all they know.[pause=0.3] And now,[pause=0.3] the army just keeps getting bigger and stronger with no end in sight."
 next_node_id = "Question"
 metadata/_custom_type_script = "uid://cr7ggyvgn7fay"
 
 [resource]
 script = ExtResource("2_6qwmq")
 start_node_id = "Greeting"
-nodes = Array[ExtResource("1_cdweq")]([SubResource("Resource_8ev0s"), SubResource("Resource_xyn1i"), SubResource("Resource_7jcqo"), SubResource("Resource_o5oea"), SubResource("Resource_6xvi5")])
+nodes = Array[ExtResource("1_cdweq")]([SubResource("Resource_8ev0s"), SubResource("Resource_xyn1i"), SubResource("Resource_o5oea"), SubResource("Resource_w8tna"), SubResource("Resource_7jcqo"), SubResource("Resource_6xvi5"), SubResource("Resource_lj7mc"), SubResource("Resource_o13pn"), SubResource("Resource_4v8nv"), SubResource("Resource_dsx0k"), SubResource("Resource_aa00y")])
 metadata/_custom_type_script = "uid://c4mukunk1jmvk"

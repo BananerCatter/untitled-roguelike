@@ -1514,23 +1514,34 @@ func fix_failed_connections() -> void:
 func create_minimap() -> void:
 	var minimap_scene = preload("res://scenes/minimap.tscn")
 	minimap = minimap_scene.instantiate()
-	
+
 	var canvas_layer = CanvasLayer.new()
-	canvas_layer.layer=10
+	canvas_layer.layer = 10
 	get_tree().current_scene.add_child(canvas_layer)
 	canvas_layer.add_child(minimap)
-	
+
+	var quest_tracker_scene = preload("res://scenes/quest_tracker.tscn")
+	var quest_tracker = quest_tracker_scene.instantiate()
+	canvas_layer.add_child(quest_tracker)
+
+	quest_tracker.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	quest_tracker.size = Vector2(320, 130)
+	quest_tracker.position.x -= 8
+	quest_tracker.position.y = 328
+
 	var minimap_button = Button.new()
 	minimap_button.text = "Hide Map"
 	canvas_layer.add_child(minimap_button)
-	
+
 	minimap_button.pressed.connect(func():
 		minimap.visible = not minimap.visible
 		if minimap.visible:
 			minimap_button.text = "Hide Map"
 		else:
 			minimap_button.text = "Show Map"
+		quest_tracker.visible = minimap.visible and not QuestManager.active_quests.is_empty()
 	)
+
 	var open_doors_button = Button.new()
 	open_doors_button.name = "OpenDoorsButton"
 	open_doors_button.text = "OPEN DOORS"
@@ -1538,13 +1549,15 @@ func create_minimap() -> void:
 	canvas_layer.add_child(open_doors_button)
 
 	open_doors_button.pressed.connect(open_active_room)
-	
+
 	minimap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	minimap.size = Vector2(320,320)
-	minimap.position.x-=8
-	minimap.set_dungeon_data(spawned_rooms,room_connections, player)
+	minimap.size = Vector2(320, 320)
+	minimap.position.x -= 8
+	minimap.set_dungeon_data(spawned_rooms, room_connections, player)
+
 	player.reveal_full_dungeon_map_requested.connect(minimap.reveal_full_dungeon_map)
 	minimap.room_discovered.connect(_on_room_discovered)
+
 	for room in spawned_rooms.values():
 		room.room_entered.connect(_on_room_entered)
 

@@ -17,7 +17,6 @@ height = 86.0
 
 [node name="Npc" type="Node2D" unique_id=1775890083]
 script = ExtResource("1_jnjht")
-npc_type = 1
 merchant_stock = ExtResource("2_slm4e")
 villager_conversations = ExtResource("2_x6c3r")
 buyer_conversations = ExtResource("3_slm4e")

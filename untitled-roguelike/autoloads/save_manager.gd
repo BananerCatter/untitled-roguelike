@@ -28,13 +28,18 @@ func save_json_data(path:String) ->void:
 	print ("Settings saved to %s !" %[path])
 	#Ok so you DO work!
 
-func save_resource_data(path:String) -> void:
-	ResourceSaver.save(save_file, path)
-	if save_file != null:
-		print ("Game saved to %s !" %[path])	
+func save_resource_data(path: String) -> void:
+	if save_file == null:
+		print("Not an error, just nothing to save!")
+		return
+
+	var error := ResourceSaver.save(save_file, path)
+
+	if error == OK:
+		print("Game saved to %s !" % path)
 	else:
-		print("Not an error, just nothing to save! ")
-	
+		push_error("Failed to save game data. Error: " + str(error))
+
 func load_json_data(path:String)->void:
 	if FileAccess.file_exists(path):
 		var file = FileAccess.open(path, FileAccess.READ)

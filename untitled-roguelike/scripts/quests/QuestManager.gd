@@ -6,9 +6,11 @@ signal quest_completed(quest: Quest)
 
 var active_quests: Dictionary = {}
 var completed_quests: Dictionary = {}
+var claimed_quests: Dictionary = {}
 
 func _ready() -> void:
-	test_quest_system()
+	SaveManager.data_loaded.connect(load_quest_data)
+	load_quest_data()
 
 func accept_quest(quest: Quest) -> bool:
 	if quest == null:
@@ -18,7 +20,7 @@ func accept_quest(quest: Quest) -> bool:
 		push_warning("Cannot accept a quest without a quest ID.")
 		return false
 
-	if active_quests.has(quest.quest_id) or completed_quests.has(quest.quest_id):
+	if active_quests.has(quest.quest_id) or completed_quests.has(quest.quest_id) or claimed_quests.has(quest.quest_id):
 		return false
 
 	if quest.objectives.is_empty():
@@ -41,10 +43,9 @@ func accept_quest(quest: Quest) -> bool:
 		"progress": progress,
 		"completed": completed
 	}
-
+	
+	_save_quest_data()
 	quest_updated.emit(quest)
-
-	print("Quest accepted: ", quest.title)
 
 	return true
 
@@ -101,7 +102,6 @@ func deliver_item(
 		player.inventory.remove_item(objective.target_item)
 
 	_update_objective_progress(quest_id, objective_index, remaining)
-
 	return true
 
 func record_enemy_defeated(enemy_id: StringName) -> void:
@@ -176,19 +176,8 @@ func _update_objective_progress(
 
 	quest_updated.emit(quest)
 
-	print(
-		"Quest progress: ",
-		quest.title,
-		" - ",
-		objective.description,
-		" (",
-		progress[objective_index],
-		"/",
-		objective.required_amount,
-		")"
-	)
-
 	_check_quest_completion(quest_id)
+	_save_quest_data()
 
 func _check_quest_completion(quest_id: StringName) -> void:
 	if not active_quests.has(quest_id):
@@ -205,10 +194,42 @@ func _check_quest_completion(quest_id: StringName) -> void:
 
 	completed_quests[quest_id] = quest_state
 	active_quests.erase(quest_id)
-
-	print("Quest completed: ", quest.title)
-
+	
+	_save_quest_data()
 	quest_completed.emit(quest)
+
+func is_quest_active(quest_id: StringName) -> bool:
+	return active_quests.has(quest_id)
+
+func is_quest_completed(quest_id: StringName) -> bool:
+	return completed_quests.has(quest_id)
+
+func is_quest_claimed(quest_id: StringName) -> bool:
+	return claimed_quests.has(quest_id)
+
+func _save_quest_data() -> void:
+	SaveManager.save_file.quest_data = {
+		"active_quests": active_quests,
+		"completed_quests": completed_quests,
+		"claimed_quests": claimed_quests
+	}
+
+	SaveManager.save_resource_data(SaveManager.SAVE_DIR + SaveManager.SAVE_FILE_NAME)
+
+func load_quest_data() -> void:
+	var data: Dictionary = SaveManager.save_file.quest_data
+
+	active_quests = data.get("active_quests", {})
+	completed_quests = data.get("completed_quests", {})
+	claimed_quests = data.get("claimed_quests", {})
+
+	for quest_state in active_quests.values():
+		var quest: Quest = quest_state["quest"]
+		quest_updated.emit(quest)
+
+	for quest_state in completed_quests.values():
+		var quest: Quest = quest_state["quest"]
+		quest_updated.emit(quest)
 
 func test_quest_system() -> void:
 	var threat_quest: Quest = preload("res://resources/quests/dangerous_threat.tres")

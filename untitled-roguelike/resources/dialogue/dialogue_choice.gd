@@ -6,7 +6,8 @@ enum DestinationType {
 	CHANGE_STATE,
 	INTERACT,
 	END,
-	MERCHANT_ACTION
+	MERCHANT_ACTION,
+	ACCEPT_QUEST
 }
 
 enum MerchantAction {
@@ -33,6 +34,9 @@ enum MerchantAction {
 var target_state: int = 0
 
 @export var target_state_node_id: String = ""
+
+@export_group("Quest Settings")
+@export var quest: Quest
 
 @export_group("Merchant Settings")
 @export var merchant_action: MerchantAction = MerchantAction.OPEN_BUY
