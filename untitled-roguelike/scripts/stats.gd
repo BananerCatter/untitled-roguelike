@@ -5,7 +5,7 @@ signal  on_death()
 signal  health_changed(current_health: int, max_health: int)
 signal  stamina_changed(new_stamina:float, max_stamina:float)
 signal  _add_status_effect(status_effect: StatusEffect)
-
+signal _took_damage(damage:int)
 signal  start_stamina_timer()
 signal reveal_full_dungeon_map_requested(duration: float)
 signal unlimited_stamina_requested(duration: float)
@@ -79,6 +79,7 @@ func setup_stats() -> void:
 	
 func take_damage(dmg:int) -> void:
 	_on_health_set(health-dmg)
+	_took_damage.emit(dmg)
 	
 	
 func take_damage_fractional(fraction:float) -> void:

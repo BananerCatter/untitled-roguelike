@@ -57,6 +57,7 @@ var player_seen: bool
 func _ready() -> void:
 	stats._init()
 	stats.health_changed.connect(damage_bar._get_value)
+	stats._took_damage.connect(_on_hit)
 	stats.on_death.connect(on_death)
 	stats.health_changed.emit(stats.health, stats.current_damage)
 	#add to state machine when done
@@ -153,3 +154,6 @@ func _on_exit_area_player_detected(_can_see:bool) -> void:
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	if body==player:
 		player_found=false
+		
+func _on_hit(damage: int) -> void:
+	$DamagePopupHandler.spawn(damage, global_position+ Vector2(0,-20), true)

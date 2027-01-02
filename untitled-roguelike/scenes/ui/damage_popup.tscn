@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://5km1ggw05f07"]
+
+[ext_resource type="FontFile" uid="uid://hg8bg4cr0lay" path="res://resources/dialogue/PixelPurl.ttf" id="1_6m41x"]
+[ext_resource type="Script" uid="uid://dyty47ywr3e1f" path="res://scripts/ui/damage_popup.gd" id="2_t3hhc"]
+
+[node name="DamagePopup" type="Label" unique_id=1415304822]
+theme_override_fonts/font = ExtResource("1_6m41x")
+theme_override_font_sizes/font_size = 16
+text = "ghfghfgh"
+script = ExtResource("2_t3hhc")
